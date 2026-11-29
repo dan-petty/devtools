@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.3](https://github.com/dan-petty/devtools/compare/v1.5.2...v1.5.3) (2026-11-29)
+
+
+### Bug Fixes
+
+* **deps:** update glob to v14.0.7 ([#127](https://github.com/dan-petty/devtools/issues/127)) ([6ec2bf2](https://github.com/dan-petty/devtools/commit/6ec2bf207b23380aaed4d4719483d053a402edf6))
+
 ## [1.5.2](https://github.com/dan-petty/devtools/compare/v1.5.1...v1.5.2) (2026-11-29)
 
 
