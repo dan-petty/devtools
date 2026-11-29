@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/dan-petty/devtools/compare/v1.5.1...v1.5.2) (2026-11-29)
+
+
+### Bug Fixes
+
+* **deps:** update jdxcode/mise Docker tag to v2026.11.15 ([#124](https://github.com/dan-petty/devtools/issues/124)) ([8cdb202](https://github.com/dan-petty/devtools/commit/8cdb202f5a4e3780fef75ef496068475fe6fd6d5))
+
 ## [1.5.1](https://github.com/dan-petty/devtools/compare/v1.5.0...v1.5.1) (2026-11-28)
 
 
