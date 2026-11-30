@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/dan-petty/devtools/compare/v1.5.4...v1.6.0) (2026-11-30)
+
+
+### Features
+
+* replace popeye with polaris ([#137](https://github.com/dan-petty/devtools/issues/137)) ([2be9885](https://github.com/dan-petty/devtools/commit/2be9885ca2585f4378dab7e44f5d785aae6e637d)), closes [#136](https://github.com/dan-petty/devtools/issues/136)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#138](https://github.com/dan-petty/devtools/issues/138)) ([2b4eb61](https://github.com/dan-petty/devtools/commit/2b4eb611cf32af40714d4c0bd3719872cc7d96f4))
+
 ## [1.5.4](https://github.com/dan-petty/devtools/compare/v1.5.3...v1.5.4) (2026-11-30)
 
 
