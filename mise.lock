@@ -385,20 +385,22 @@ url = "https://github.com/FairwindsOps/pluto/releases/download/v5.24.6/pluto_5.2
 url_api = "https://api.github.com/repos/FairwindsOps/pluto/releases/assets/791635068"
 provenance = "cosign"
 
-[[tools.popeye]]
-version = "0.22.1"
-backend = "aqua:derailed/popeye"
-specifiers = ["0.22.1"]
+[[tools.polaris]]
+version = "10.2.7"
+backend = "aqua:FairwindsOps/polaris"
+specifiers = ["10.2.7"]
 
-[tools.popeye."platforms.linux-arm64"]
-checksum = "sha256:5188b0b521966113580f0fef7769173af6303061dee10df247536f9bb55fe988"
-url = "https://github.com/derailed/popeye/releases/download/v0.22.1/popeye_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/derailed/popeye/releases/assets/224311014"
+[tools.polaris."platforms.linux-arm64"]
+checksum = "sha256:8ea41fc82399d19e784155cec5962d2924ba0b2aee3f929d9a515548b916571e"
+url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.7/polaris_10.2.7_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/791638869"
+provenance = "cosign"
 
-[tools.popeye."platforms.linux-x64"]
-checksum = "sha256:d58a3c0ba45805d452c32628320eecdcb5172fd5f42c82e12aeecc7a17eb930b"
-url = "https://github.com/derailed/popeye/releases/download/v0.22.1/popeye_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/derailed/popeye/releases/assets/224311016"
+[tools.polaris."platforms.linux-x64"]
+checksum = "sha256:ff861fcadb56563dbe7524835384bb4c5813c913ffa3fbe081e4fd1b6037fe81"
+url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.7/polaris_10.2.7_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/791638870"
+provenance = "cosign"
 
 [[tools.promtool]]
 version = "3.16.0"

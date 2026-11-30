@@ -78,7 +78,7 @@ run kustomize version
 run minikube version
 run osv-scanner --version
 run pluto version
-run popeye version
+run polaris version
 run promtool --version
 run pv-migrate --version
 run tflint --version
