@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.2](https://github.com/dan-petty/devtools/compare/v1.6.1...v1.6.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** update minimatch to v11.0.10 ([#150](https://github.com/dan-petty/devtools/issues/150)) ([26161f1](https://github.com/dan-petty/devtools/commit/26161f19b0fb5690c904123acf901216e28c2d90))
+
 ## [1.6.1](https://github.com/dan-petty/devtools/compare/v1.6.0...v1.6.1) (2026-11-30)
 
 
