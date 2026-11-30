@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.4](https://github.com/dan-petty/devtools/compare/v1.5.3...v1.5.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#129](https://github.com/dan-petty/devtools/issues/129)) ([a43122d](https://github.com/dan-petty/devtools/commit/a43122d676b102322223409d53524a8f28344f65))
+* **deps:** Refresh pip-compile outputs ([#130](https://github.com/dan-petty/devtools/issues/130)) ([0c036eb](https://github.com/dan-petty/devtools/commit/0c036ebb40aa10a20e3a7cede69e9f60701b1367))
+* **deps:** renew osv-scanner ignores to 2026-12-03 ([#134](https://github.com/dan-petty/devtools/issues/134)) ([0b13220](https://github.com/dan-petty/devtools/commit/0b13220374280c6d033dc24f26a61b8071a08f0d))
+* **deps:** update jdxcode/mise Docker tag to v2026.11.16 ([#132](https://github.com/dan-petty/devtools/issues/132)) ([aed600c](https://github.com/dan-petty/devtools/commit/aed600ce98d8b4086826e5aeab4ddf5df32bb4d5))
+
 ## [1.5.3](https://github.com/dan-petty/devtools/compare/v1.5.2...v1.5.3) (2026-11-29)
 
 
