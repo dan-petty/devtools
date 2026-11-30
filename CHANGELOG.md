@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/dan-petty/devtools/compare/v1.6.2...v1.6.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** Refresh pip-compile outputs ([#157](https://github.com/dan-petty/devtools/issues/157)) ([97f9e7f](https://github.com/dan-petty/devtools/commit/97f9e7f4e0c22f5f0c5254f9f3b6c6ffef3d197e))
+
 ## [1.6.2](https://github.com/dan-petty/devtools/compare/v1.6.1...v1.6.2) (2026-11-30)
 
 
