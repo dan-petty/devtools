@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.1](https://github.com/dan-petty/devtools/compare/v1.6.0...v1.6.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** Refresh pip-compile outputs ([#141](https://github.com/dan-petty/devtools/issues/141)) ([8af5147](https://github.com/dan-petty/devtools/commit/8af514747bf88c969443abcd21e8924b64aa3b1c))
+* **deps:** update opentofu to v1.13.11 ([#140](https://github.com/dan-petty/devtools/issues/140)) ([58f0392](https://github.com/dan-petty/devtools/commit/58f0392f06399b87fe9ea8b8ee3ef94f54783d59))
+
 ## [1.6.0](https://github.com/dan-petty/devtools/compare/v1.5.4...v1.6.0) (2026-11-30)
 
 
