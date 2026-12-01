@@ -4,7 +4,7 @@
 
 `.github/workflows/image.yml` gives no one check that a ruleset can require, and a push to `main` can lose its run (#162).
 
-- The ruleset `main` of the repository requires each job of the workflow by its own name: `Find the release`, `Build, test and scan (linux/amd64)` and `Build, test and scan (linux/arm64)`. A changed job name or matrix value leaves a required check that no job reports. A job that the list does not name is not required.
+- The ruleset `main` of the repository requires jobs of the workflow by their own names: `Find the release`, `Build, test and scan (linux/amd64)` and `Build, test and scan (linux/arm64)`. A changed job name or matrix value leaves a required check that no job reports. A job that the list does not name is not required.
 - `github/repository.yaml` declares only `PR title / Semantic PR title` as a required check.
 - A push to `main` shares the concurrency group `image-refs/heads/main` with the scheduled run and with each other push to `main`. GitHub keeps one waiting run in a group, so a newer run cancels it, and its commit gets no check of the workflow.
 
@@ -32,8 +32,8 @@ None.
 - Code: `.github/workflows/image.yml`, `.copier-answers.yml` and `github/repository.yaml`.
 - Documents: `README.md`.
 - Checks: `CI gate` is new. No job name changes, so each check that the ruleset requires today still reports, and the change needs no ruleset step before it merges.
-- Ruleset: a change of `github/repository.yaml` changes no live setting. `devops repos onboard` adds a declared check and keeps each live one, so a person removes the old names ("Workflow follow-up" of the tasks).
-- Runs: each run of the workflow gets one more short job. Push runs of `main` can run at the same time.
+- Ruleset: a change of `github/repository.yaml` changes no live setting. `devops repos onboard` adds a declared check and keeps each live one, so a person removes the three job names and `Trivy`, and keeps `Analyze (actions)` and `CodeQL` beside `CI gate` and the title check ("Workflow follow-up" of the tasks).
+- Runs: each run of the workflow gets one more short job. A cancelled run also runs it, and it fails on the commit of that run. Push runs of `main` can run at the same time.
 - Trivy databases: two runs on `main` can save the same cache key. `actions/cache` reports the second reservation as information, and the step does not fail.
 - Code scanning: a slow push run of an older commit can upload its Trivy SARIF after the run of a newer commit. The scan is report-only.
 
@@ -47,9 +47,11 @@ Confirmed on 2026-12-01:
 - GitHub documents that a job that its condition skips reports a success ([required status checks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks)). So the gate must also run after a failure.
 - A skipped matrix job reports its name with the expression: commit `e78bceca` of the pull request #161 has the check `Push by digest (${{ matrix.platform }})`. So a ruleset cannot require a leg of `push` or `verify` on a run that publishes nothing.
 - The job `release` gives no version for a push to `main`, and `push`, `verify` and `publish` need a version. So such a run publishes nothing.
+- GitHub documents three cases in which the rule `code_scanning` blocks a merge: an alert of a set severity, an analysis in progress, and a tool that is not configured ([rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)).
+- Check runs of commit `e78bceca`: the app of GitHub Actions (15368) reports `Analyze (actions)`, and the app of code scanning (57789) reports `CodeQL` and `Trivy`.
 - The tag `v1.3.0` of [re-actors/alls-green](https://github.com/re-actors/alls-green) is the commit b5b5b37504aa4183270bd3d855c52a67f212be35. At that commit, `action.yml` runs one Python module of the action with `python` and calls no other action. With the default `allowed-failures`, which is empty, `src/job_outcome.py` accepts `success` for each job, and `skipped` only for a job of `allowed-skips`.
 - The runner image `ubuntu-26.04` has the package `python-is-python3` ([image readme](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md)), so the command `python` exists.
-- A local run of the module of that commit, with the `needs` list of the changed workflow, gave the expected exit code in 36 of 36 cases: a run that publishes and a run that publishes nothing, with a success, a failure, a cancel and a skip of the jobs. The run set `allowed-skips` to the value that the expression of the workflow gives for each of the two run types.
+- A local run of the module of that commit gave the expected exit code in 2048 of 2048 cases: each result (success, failure, cancel and skip) of each of the five needed jobs, in a run that publishes and in a run that publishes nothing. Each run set `allowed-skips` to the value that the expression of the workflow gives for its run type.
 
 ## Existing Tool Considered
 
