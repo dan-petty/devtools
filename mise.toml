@@ -3,6 +3,12 @@
 # them with `mise install --locked`. Renovate updates the versions here and runs `mise lock`, which
 # keeps the platforms that are in mise.lock.
 # A tool that has no short name in the mise registry uses the github backend.
+# Renovate can write a pin with a v prefix, such as v4.27.0. mise reads that as a version request
+# and not as an exact pin, so its default release age of 24 hours applies, and `mise lock` then
+# refuses a newer release (#166). An update comes as soon as it is released, so the age is off.
+[settings]
+minimum_release_age = "0s"
+
 [tools]
 argo = "4.1.7"
 argo-rollouts = "1.10.2"
