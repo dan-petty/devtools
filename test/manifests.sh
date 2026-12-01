@@ -6,6 +6,8 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+echo "MUST NOT MERGE: a proof of the CI gate fails this check." >&2
+exit 1
 
 # The tool keys of mise.toml. tomllib is in the standard library of Python 3.11 and later.
 keys=$(python3 -c 'import sys, tomllib; print(*tomllib.load(open(sys.argv[1], "rb"))["tools"], sep="\n")' mise.toml)
