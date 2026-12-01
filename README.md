@@ -134,6 +134,8 @@ The workflow [`image.yml`](.github/workflows/image.yml) runs for each pull reque
 
 Each later job checks out the commit of the release, or the commit of the event when the run publishes nothing.
 
+A push to `main` publishes nothing, so each such run has a concurrency group of its own: a different run does not make it wait or cancel it. Each other run shares the group of its ref. For example, the daily run and a manual run on `main` share one group. In a group, one run runs and at most one run waits: a newer run cancels the waiting run. A new run of a pull request also cancels the running one.
+
 The test job runs for each event, once for each platform, on a runner of that architecture. Its token cannot write packages.
 
 1. Run `test/manifests.sh`, which fails when the copy loop of the `Dockerfile` does not name a tool of `mise.toml`.
@@ -174,6 +176,10 @@ The command exits 0, which proves that the attestation in the registry still rea
 The gate is on the lock files: osv-scanner fails the job on a finding in the npm and Python locks. The Trivy scan of the image is report-only (owner decision of 2026-11-19 in #1), because the Go binaries of upstream tools at their newest release hold HIGH and CRITICAL findings that no change here can fix. The daily rebuild and the Renovate updates close the alerts in code scanning. Trivy finds no OS package findings on Debian sid, because sid has no security tracker data. The owner approved this gap on 2026-11-19.
 
 An ignore of a finding that has no released fix has a reason, a tracking issue and an end date. `python/osv-scanner.toml` holds the ignores of the Python lock files.
+
+The check `CI gate` reports the result of the workflow. Its job needs each other job of `image.yml` and runs also after a failure or a cancel. [re-actors/alls-green](https://github.com/re-actors/alls-green) fails it when one of these jobs fails or is cancelled. A run that publishes nothing passes with the push, verify and publish jobs skipped. In a run that publishes, each job must succeed. Add each new job to the `needs` of `CI gate`. When only some runs run the new job, `allowed-skips` must name it for each other run.
+
+`github/repository.yaml` declares `CI gate` and the title check `PR title / Semantic PR title` as required checks of the ruleset `main`. Require also `Analyze (actions)` and `CodeQL` of the CodeQL default setup. The rule `code_scanning` of the ruleset blocks a pull request on an alert and during an analysis, and [its documents](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) name no block for a failed analysis. Do not require `Trivy`: its scan is report-only, and the test job fails when the scan or its upload fails.
 
 ## Releases
 

@@ -16,8 +16,11 @@ on:
 
 permissions: {}
 
+# A push to main publishes nothing, so each such run has a group of its own: no other run makes it
+# wait or cancels it. Each other run shares the group of its ref: the runs of a pull request, the
+# run of a release tag, and the scheduled and manual runs on main.
 concurrency:
-  group: image-${{ github.ref }}
+  group: image-${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -586,3 +589,23 @@ jobs:
           docker buildx imagetools inspect "$IMAGE@$DIGEST"
           tags=$(jq -r '[.tags[] | sub(".*:"; "")] | join(", ")' <<< "$DOCKER_METADATA_OUTPUT_JSON")
           echo "Published $IMAGE@$DIGEST with the tags $tags" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # One check for the whole workflow, which a ruleset can require in place of the name of each job
+  # (github/repository.yaml). It needs each other job, so add each new job to `needs`. It runs also
+  # after a failure or a cancel, because GitHub gives a skipped job the status of a success. The
+  # push, verify and publish jobs run only for a release, so a skip of one of them passes only in a
+  # run that publishes nothing.
+  gate:
+    name: CI gate
+    needs: [release, test, push, verify, publish]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Report the result of each job
+        timeout-minutes: 2
+        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+        with:
+          allowed-skips: ${{ needs.release.outputs.version == '' && 'push, verify, publish' || '' }}
+          jobs: ${{ toJSON(needs) }}
