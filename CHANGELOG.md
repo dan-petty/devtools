@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.6.5](https://github.com/dan-petty/devtools/compare/v1.6.4...v1.6.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** Refresh pip-compile outputs ([#172](https://github.com/dan-petty/devtools/issues/172)) ([8f8292a](https://github.com/dan-petty/devtools/commit/8f8292a1fed8168919a4b1703c69d4aed6728357))
+* **deps:** update @github/copilot to v1.0.118 ([#165](https://github.com/dan-petty/devtools/issues/165)) ([996f3d7](https://github.com/dan-petty/devtools/commit/996f3d7d2d0f85f6d2422cb887fdee8fb1371d3d))
+* **deps:** update glob to v15 ([#171](https://github.com/dan-petty/devtools/issues/171)) ([fa38eec](https://github.com/dan-petty/devtools/commit/fa38eec079d301aa2c2e7a264be4a28bdd1233c7))
+* **deps:** update jdxcode/mise Docker tag to v2026.12.0 ([#170](https://github.com/dan-petty/devtools/issues/170)) ([5e6f067](https://github.com/dan-petty/devtools/commit/5e6f0674270aab5dd6e4ff2915f887437721b466))
+* **security:** pin cross-spawn 7.1.2 in the image tools ([#168](https://github.com/dan-petty/devtools/issues/168)) ([834464b](https://github.com/dan-petty/devtools/commit/834464b93595ca1fb8848464606e9e6d929261b7)), closes [#164](https://github.com/dan-petty/devtools/issues/164)
+
 ## [1.6.4](https://github.com/dan-petty/devtools/compare/v1.6.3...v1.6.4) (2026-12-01)
 
 
