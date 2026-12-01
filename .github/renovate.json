@@ -19,6 +19,12 @@
       "groupName": "tools"
     },
     {
+      "description": "Renovate writes the release tag of a github backend tool, such as v4.27.0. mise holds a release for 24 hours unless the pin is exact, such as 4.27.0, so mise lock refused the tag form of a new release (#166). The safe mode in which Renovate runs mise ignores the [settings] of mise.toml, so this rule writes the exact pin.",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["/^github:/"],
+      "extractVersion": "^v?(?<version>.+)$"
+    },
+    {
       "description": "semgrep pins mcp==1.29.0, also in its newest release (1.186.0 on 2026-11-18), so uv finds no lock with the security fix. The hold ends when the lock takes the fix.",
       "matchManagers": ["pip-compile"],
       "matchFileNames": ["python/semgrep.in"],

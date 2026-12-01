@@ -4,10 +4,10 @@
 
 Kind: other.
 
-- [x] 1.1 Set `minimum_release_age = "0s"` in `mise.toml`, with the reason in a comment
-  - Verification: `$ bash test/manifests.sh` exits 0
-  - Verification: manual check: set a pin to a `v` form of a release that is less than 24 hours old, and run `mise lock <tool>`. It writes the new entry
+- [x] 1.1 Add the rule to `.github/renovate.json` that sets `extractVersion` for each `github:` tool of the mise manager
+  - Verification: `$ npx --yes --package renovate@45.6.4 -- renovate-config-validator --strict` exits 0
+  - Verification: manual check: set a pin to a release that is less than 24 hours old, without a `v`, and run `MISE_SAFE=1 mise lock <tool>`. It writes the new entry
 
 ## Workflow follow-up
 
-- Pending a person or an agent: after the merge, ask Renovate to rebase #156 (the rebase box, because the branch holds a merge commit), and see that its commit changes `mise.lock`.
+- Pending a person or an agent: after the merge, see Renovate write the pins of #156 without a `v`, and see its commit change `mise.lock`.
