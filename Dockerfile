@@ -32,7 +32,7 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
     export MISE_DATA_DIR=/tmp/mise MISE_CACHE_DIR=/tmp/mise/cache MISE_YES=1 \
     && mise install --locked \
     && mkdir -p /out/bin \
-    && for command in actionlint argo argocd cloudflared gh gh-dash gitleaks golangci-lint \
+    && for command in actionlint argo argocd cloudflared conftest gh gh-dash gitleaks golangci-lint \
          hadolint helm k9s kube-linter kubeconform kubectl kubectl-argo-rollouts kustomize \
          minikube osv-scanner pluto polaris promtool pv-migrate tflint tofu trivy tuicr untt vale \
          weaver yq zizmor; do \

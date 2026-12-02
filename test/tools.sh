@@ -64,6 +64,7 @@ run actionlint --version
 run argo version --short
 run argocd version --client --short
 run cloudflared --version
+run conftest --version
 run gh --version
 run gh-dash --version
 run gitleaks version
