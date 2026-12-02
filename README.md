@@ -139,7 +139,7 @@ A push to `main` publishes nothing, so each such run has a concurrency group of 
 The test job runs for each event, once for each platform, on a runner of that architecture. Its token cannot write packages.
 
 1. Run `test/manifests.sh`, which fails when the copy loop of the `Dockerfile` does not name a tool of `mise.toml`.
-2. On `linux/amd64` only: lint the workflows with zizmor, offline. zizmor comes from its official image at a pinned digest, because the image has no zizmor. A finding fails the job.
+2. On `linux/amd64` only: lint the workflows with zizmor, offline. zizmor comes from its official image at a pinned digest, because the step runs before the build of the image. A finding fails the job.
 3. Build the image with the docker driver of the default builder. The image goes into the image store of Docker with no export. The daily rebuild uses `--pull --no-cache`.
 4. On `linux/amd64` only: lint each Dockerfile with hadolint, the workflows with actionlint (which also runs shellcheck on each `run` script), and `test/*.sh` with shellcheck. The three tools come from the image that the job built, so a pull request that updates one of them lints with the new version. A finding fails the job.
 5. Build `test/tools.Dockerfile`, which starts each tool once with no network and checks the state of the image.

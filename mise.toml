@@ -11,6 +11,7 @@ cloudflared = "2026.11.2"
 gh = "2.106.0"
 "github:agavra/tuicr" = "v0.30.0"
 "github:dlvhdr/gh-dash" = "4.26.3"
+"github:helm-unittest/helm-unittest" = "v1.3.0"
 # The maintained fork of actionlint, which knows the current runner labels. The registry
 # name `actionlint` is the upstream rhysd/actionlint, which has had no release since 1.7.12.
 "github:kjanat/actionlint" = "1.17.1"
@@ -36,3 +37,5 @@ promtool = "3.16.0"
 tflint = "0.66.0"
 trivy = "0.76.2"
 vale = "3.29.0"
+yq = "4.54.3"
+zizmor = "1.33.1"

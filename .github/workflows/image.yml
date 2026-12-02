@@ -112,8 +112,8 @@ jobs:
         run: bash test/manifests.sh
 
       # The lint steps run on one platform, because their result is the same on each platform.
-      # The image has no zizmor, so zizmor comes from its official image at a pinned digest. It runs
-      # offline and gets no token.
+      # This step runs before the build, so zizmor comes from its official image at a pinned digest.
+      # It runs offline and gets no token.
       - name: Lint the workflows with zizmor
         if: ${{ matrix.arch == 'amd64' }}
         timeout-minutes: 2

@@ -11,12 +11,13 @@ cd "$(dirname "$0")/.."
 keys=$(python3 -c 'import sys, tomllib; print(*tomllib.load(open(sys.argv[1], "rb"))["tools"], sep="\n")' mise.toml)
 
 # The command of each tool. A key with a backend ("github:owner/name") gives the name after the
-# last slash. Two tools have a command with a different name.
+# last slash. Three tools have a command with a different name.
 expected=$(
   while read -r key; do
     command=${key##*[:/]}
     case $command in
       argo-rollouts) command=kubectl-argo-rollouts ;;
+      helm-unittest) command=untt ;;
       opentofu) command=tofu ;;
     esac
     echo "$command"

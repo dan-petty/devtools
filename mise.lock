@@ -121,6 +121,23 @@ checksum_source = "mise-versions"
 url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.26.3/gh-dash_v4.26.3_linux-amd64"
 url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/744392932"
 
+[[tools."github:helm-unittest/helm-unittest"]]
+version = "1.3.0"
+backend = "github:helm-unittest/helm-unittest"
+specifiers = ["v1.3.0"]
+
+[tools."github:helm-unittest/helm-unittest"."platforms.linux-arm64"]
+checksum = "sha256:166bb056a03bd3d06bd7621157c01a3d386b17461a0a0f776311fe2670346e52"
+checksum_source = "mise-versions"
+url = "https://github.com/helm-unittest/helm-unittest/releases/download/v1.3.0/helm-unittest-linux-arm64-1.3.0.tgz"
+url_api = "https://api.github.com/repos/helm-unittest/helm-unittest/releases/assets/801365104"
+
+[tools."github:helm-unittest/helm-unittest"."platforms.linux-x64"]
+checksum = "sha256:086174ce86e866266a70d1144764a8eac7dc04b9825141df09df0900773b040a"
+checksum_source = "mise-versions"
+url = "https://github.com/helm-unittest/helm-unittest/releases/download/v1.3.0/helm-unittest-linux-amd64-1.3.0.tgz"
+url_api = "https://api.github.com/repos/helm-unittest/helm-unittest/releases/assets/801365105"
+
 [[tools."github:kjanat/actionlint"]]
 version = "1.17.1"
 backend = "github:kjanat/actionlint"
@@ -469,3 +486,37 @@ checksum = "sha256:00356ae1bacd1160aa415664f3ed0d34ce9ef5319c61d31123a97366ea1a2
 checksum_source = "mise-versions"
 url = "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Linux_64-bit.tar.gz"
 url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/796243509"
+
+[[tools.yq]]
+version = "4.54.3"
+backend = "aqua:mikefarah/yq"
+specifiers = ["4.54.3"]
+
+[tools.yq."platforms.linux-arm64"]
+checksum = "sha256:89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67"
+url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_arm64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219924"
+provenance = "cosign"
+
+[tools.yq."platforms.linux-x64"]
+checksum = "sha256:129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973"
+url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219936"
+provenance = "cosign"
+
+[[tools.zizmor]]
+version = "1.33.1"
+backend = "aqua:zizmorcore/zizmor"
+specifiers = ["1.33.1"]
+
+[tools.zizmor."platforms.linux-arm64"]
+checksum = "sha256:aa487c792a7cbbe86e4f8dccd3b66de33b3b51813c090aaa0842d7ea08a3fc35"
+url = "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655950"
+provenance = "github-attestations"
+
+[tools.zizmor."platforms.linux-x64"]
+checksum = "sha256:3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43"
+url = "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655958"
+provenance = "github-attestations"
