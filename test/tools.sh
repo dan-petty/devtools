@@ -47,6 +47,7 @@ run tcpdump --version
 run tracepath -V
 run traceroute --version
 run unzip -v
+run yamllint --version
 run zsh --version
 # These commands have no version option. `containers-storage version` needs privileges that the
 # build does not have, so the test checks only that the command is present.
@@ -85,8 +86,12 @@ run tflint --version
 run tofu --version
 run trivy --version
 run tuicr --version
+# untt, the command of helm-unittest, has no version option.
+run untt --help
 run vale --version
 run weaver --version
+run yq --version
+run zizmor --version
 
 # mise, uv and uvx, each from its official image
 run mise --version
