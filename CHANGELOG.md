@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.7.0](https://github.com/dan-petty/devtools/compare/v1.6.5...v1.7.0) (2026-12-02)
+
+
+### Features
+
+* **image:** add zizmor, yq, helm-unittest, yamllint ([#178](https://github.com/dan-petty/devtools/issues/178)) ([b3e5a9a](https://github.com/dan-petty/devtools/commit/b3e5a9a296af92cc72d17f08b7fdea86ca69cdef))
+
+
+### Bug Fixes
+
+* **deps:** override tar to 8.0.4 ([#180](https://github.com/dan-petty/devtools/issues/180)) ([c609225](https://github.com/dan-petty/devtools/commit/c609225b77dc7afb082dbbb350950537f4e0c776)), closes [#179](https://github.com/dan-petty/devtools/issues/179)
+
 ## [1.6.5](https://github.com/dan-petty/devtools/compare/v1.6.4...v1.6.5) (2026-12-01)
 
 
