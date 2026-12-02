@@ -13,7 +13,8 @@
     "style-dictionary": {
       "glob": "15.0.0",
       "minimatch": "11.0.10"
-    }
+    },
+    "tar": "8.0.4"
   },
   "allowScripts": {
     "@anthropic-ai/claude-code": true
