@@ -88,6 +88,7 @@ RUN apt-get update \
        traceroute \
        uidmap \
        unzip \
+       yamllint \
        zsh \
     && rm -rf /var/lib/apt/lists/*
 
