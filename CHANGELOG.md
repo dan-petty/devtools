@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/dan-petty/devtools/compare/v1.7.0...v1.7.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update github:dlvhdr/gh-dash to v4.27.0 ([#156](https://github.com/dan-petty/devtools/issues/156)) ([57aa0d7](https://github.com/dan-petty/devtools/commit/57aa0d7c8a79f0187c1dedddf69e33f3b93528e6))
+
 ## [1.7.0](https://github.com/dan-petty/devtools/compare/v1.6.5...v1.7.0) (2026-12-02)
 
 
