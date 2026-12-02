@@ -85,8 +85,12 @@ run tflint --version
 run tofu --version
 run trivy --version
 run tuicr --version
+# untt, the command of helm-unittest, has no version option.
+run untt --help
 run vale --version
 run weaver --version
+run yq --version
+run zizmor --version
 
 # mise, uv and uvx, each from its official image
 run mise --version
