@@ -83,6 +83,7 @@ run pluto version
 run polaris version
 run promtool --version
 run pv-migrate --version
+run tfcmt --version
 run tflint --version
 run tofu --version
 run trivy --version
