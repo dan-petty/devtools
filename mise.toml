@@ -2,7 +2,7 @@
 # download URL and the checksum of each one for linux-x64 and linux-arm64, and the image installs
 # them with `mise install --locked`. Renovate updates the versions here and runs `mise lock`, which
 # keeps the platforms that are in mise.lock.
-# A tool that has no short name in the mise registry uses the github backend.
+# A tool that has no short name in the mise registry uses the aqua or the github backend.
 [tools]
 argo = "4.1.7"
 argo-rollouts = "1.10.2"
@@ -20,6 +20,9 @@ gh = "2.106.0"
 "github:open-telemetry/weaver" = "0.28.0"
 # pv-migrate copies the data of a claim for `devops k8s volume move` of dan-petty/devops-cli.
 "github:utkuozdemir/pv-migrate" = "3.8.0"
+# tfcmt posts the plan of OpenTofu as one comment on a pull request. It has no short name in the
+# registry, so the key names the aqua package.
+"aqua:suzuki-shunsuke/tfcmt" = "4.14.21"
 gitleaks = "8.30.1"
 golangci-lint = "2.15.0"
 hadolint = "2.15.1"
