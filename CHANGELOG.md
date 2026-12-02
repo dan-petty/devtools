@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/dan-petty/devtools/compare/v1.8.0...v1.9.0) (2026-12-02)
+
+
+### Features
+
+* **image:** add tfcmt ([#200](https://github.com/dan-petty/devtools/issues/200)) ([44175fe](https://github.com/dan-petty/devtools/commit/44175fead3b60a5914cd4d9728dd20d5b11fc662)), closes [#199](https://github.com/dan-petty/devtools/issues/199)
+
 ## [1.8.0](https://github.com/dan-petty/devtools/compare/v1.7.5...v1.8.0) (2026-12-02)
 
 
