@@ -1,0 +1,10 @@
+# Tasks
+
+## 1. Override tar
+
+Kind: other.
+
+- [ ] 1.1 Add the override `"tar": "8.0.4"` to `npm/package.json` and run `npm install --package-lock-only --ignore-scripts` in `npm/` with an empty `HOME`
+  - Verification: `$ osv-scanner scan source --lockfile npm/package-lock.json` exits 0
+- [ ] 1.2 Check the installed tree and the OpenSpec command in a copy of `npm/package.json` and `npm/package-lock.json`
+  - Verification: `$ npm ci --ignore-scripts && npm ls tar && node_modules/.bin/openspec --version` exits 0 and prints `tar@8.0.4`
