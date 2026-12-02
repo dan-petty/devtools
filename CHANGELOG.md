@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.8.0](https://github.com/dan-petty/devtools/compare/v1.7.5...v1.8.0) (2026-12-02)
+
+
+### Features
+
+* **image:** add conftest ([#196](https://github.com/dan-petty/devtools/issues/196)) ([1ac9320](https://github.com/dan-petty/devtools/commit/1ac93205ad151dd78cb01b422d3977094fda569b)), closes [#195](https://github.com/dan-petty/devtools/issues/195)
+
+
+### Bug Fixes
+
+* **deps:** update tar to v8.1.0 ([#198](https://github.com/dan-petty/devtools/issues/198)) ([761cffd](https://github.com/dan-petty/devtools/commit/761cffd100630828698e9fa68fbfbee1cce9aabd))
+
 ## [1.7.5](https://github.com/dan-petty/devtools/compare/v1.7.4...v1.7.5) (2026-12-02)
 
 
