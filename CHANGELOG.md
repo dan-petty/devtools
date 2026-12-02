@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.7.2](https://github.com/dan-petty/devtools/compare/v1.7.1...v1.7.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** Refresh pip-compile outputs ([#183](https://github.com/dan-petty/devtools/issues/183)) ([468cd71](https://github.com/dan-petty/devtools/commit/468cd7145ef06ffbee20c3f9bce84e37dc445899))
+* **deps:** update astral-sh/uv Docker tag to v0.13.12 ([#174](https://github.com/dan-petty/devtools/issues/174)) ([71c1557](https://github.com/dan-petty/devtools/commit/71c1557802f8dd944079beebbb1f53cba7d7e700))
+* **deps:** update cross-spawn to v8 ([#176](https://github.com/dan-petty/devtools/issues/176)) ([4da4523](https://github.com/dan-petty/devtools/commit/4da452313e4ddeab62fb5feec0cee4e9d873b147))
+* **deps:** update tools (patch) ([#175](https://github.com/dan-petty/devtools/issues/175)) ([a70c835](https://github.com/dan-petty/devtools/commit/a70c8359c0bbfa8490200de7d8d262fd5cad0071))
+
 ## [1.7.1](https://github.com/dan-petty/devtools/compare/v1.7.0...v1.7.1) (2026-12-02)
 
 
