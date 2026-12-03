@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/dan-petty/devtools/compare/v1.10.0...v1.10.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update cloudflared to v2026.12.0 ([#218](https://github.com/dan-petty/devtools/issues/218)) ([3343988](https://github.com/dan-petty/devtools/commit/3343988902b09ac3faae7ee3e424f6def5a3bef9))
+
 ## [1.10.0](https://github.com/dan-petty/devtools/compare/v1.9.2...v1.10.0) (2026-12-03)
 
 
