@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/dan-petty/devtools/compare/v1.9.2...v1.10.0) (2026-12-03)
+
+
+### Features
+
+* **image:** add the Kilo CLI ([#215](https://github.com/dan-petty/devtools/issues/215)) ([d859e41](https://github.com/dan-petty/devtools/commit/d859e41ec4f3bb9e5566024d5789dbd77114cf02))
+
 ## [1.9.2](https://github.com/dan-petty/devtools/compare/v1.9.1...v1.9.2) (2026-12-03)
 
 
