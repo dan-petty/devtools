@@ -7,7 +7,7 @@
 argo = "4.1.7"
 argo-rollouts = "1.10.2"
 argocd = "3.6.4"
-cloudflared = "2026.11.2"
+cloudflared = "2026.12.0"
 conftest = "0.71.1"
 gh = "2.106.0"
 "github:agavra/tuicr" = "v0.30.0"
