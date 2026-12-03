@@ -15,7 +15,7 @@
       "glob": "15.0.0",
       "minimatch": "11.0.10"
     },
-    "tar": "8.1.1"
+    "tar": "8.1.2"
   },
   "allowScripts": {
     "@anthropic-ai/claude-code": true
