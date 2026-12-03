@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.3](https://github.com/dan-petty/devtools/compare/v1.10.2...v1.10.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update github:open-telemetry/weaver to v0.29.0 ([#221](https://github.com/dan-petty/devtools/issues/221)) ([6dc3efb](https://github.com/dan-petty/devtools/commit/6dc3efb871c62c31c31684d1ac0d89a2cf8a9f8c))
+
 ## [1.10.2](https://github.com/dan-petty/devtools/compare/v1.10.1...v1.10.2) (2026-12-03)
 
 
