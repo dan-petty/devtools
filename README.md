@@ -31,7 +31,7 @@ docker buildx imagetools inspect ghcr.io/dan-petty/devtools:1.0.0
 
 Renovate keeps the pin current: it updates the digest after each daily rebuild, and the tag after each release (see [Versions](#versions)).
 
-The image sets environment variables that stop the telemetry, the update notices and the self-update of its tools: `DO_NOT_TRACK`, and the variables of OpenSpec, gh, npm, Copilot, Claude Code, mise and Semgrep. A tool of the image gets a new version only with a new image. The `ENV` block of the last stage of the `Dockerfile` sets them, and a consumer image gets them from the base image. `MISE_USE_VERSIONS_HOST_TRACK=0` stops the install report that mise sends for each tool that it installs, in the build and for each user of the image. `mise self-update` is off: the file `/usr/local/lib/mise/mise-self-update-instructions.toml` tells mise that the image installs it. Copilot downloads no newer version by itself. It still writes one copy of its package for each version to `~/.cache/copilot/pkg`, when that version starts for the first time.
+The image sets environment variables that stop the telemetry, the update notices and the self-update of its tools: `DO_NOT_TRACK`, and the variables of OpenSpec, gh, npm, Copilot, Claude Code, Kilo, mise and Semgrep. Kilo has only `KILO_TELEMETRY_LEVEL=off`: it shows an update notice at most and never installs an update by itself (its published config schema says so). A tool of the image gets a new version only with a new image. The `ENV` block of the last stage of the `Dockerfile` sets them, and a consumer image gets them from the base image. `MISE_USE_VERSIONS_HOST_TRACK=0` stops the install report that mise sends for each tool that it installs, in the build and for each user of the image. `mise self-update` is off: the file `/usr/local/lib/mise/mise-self-update-instructions.toml` tells mise that the image installs it. Copilot downloads no newer version by itself. It still writes one copy of its package for each version to `~/.cache/copilot/pkg`, when that version starts for the first time.
 
 Each published image has a build provenance attestation. To verify it:
 
@@ -64,7 +64,7 @@ Tools with no `linux/arm64` build: none (2026-11-19). If a tool has no build for
 
 - `mise install --locked` refuses a tool that has no URL for the platform in `mise.lock`.
 - `uv pip sync` with `UV_NO_BUILD=1` refuses to build a Python package from source when it has no wheel for the platform.
-- The build runs `claude --version`, because the install script of Claude Code does not fail when the native package is missing.
+- The build runs `claude --version`, because the install script of Claude Code does not fail when the native package is missing. It runs `kilo --version` too, to find a missing native package of Kilo.
 - The tool test runs each tool once on each platform.
 
 ## Tool sources
@@ -92,7 +92,7 @@ The image has two Python versions from apt. `python3.14` is the `python3` of sid
 
 Each Python tool has a virtual environment of its own in `/usr/local/lib/devtools`. `uv pip sync --require-hashes` refuses a distribution that the lock file does not name with its hash. The lock files of `python/` are universal: they hold the hash of the wheel of each platform.
 
-The Node tools are in `/usr/local/lib/devtools/npm`. `npm ci --ignore-scripts` checks the sha512 of each package and runs no install script. npm installs only the native package of the build platform from the optional dependencies of a package. Then `npm rebuild` runs one install script, that of Claude Code, which `allowScripts` in `npm/package.json` approves. The script links the native binary of the platform in place of the placeholder of the `claude` command.
+The Node tools are in `/usr/local/lib/devtools/npm`. `npm ci --ignore-scripts` checks the sha512 of each package and runs no install script. npm installs only the native package of the build platform from the optional dependencies of a package. Then `npm rebuild` runs one install script, that of Claude Code, which `allowScripts` in `npm/package.json` approves. The script links the native binary of the platform in place of the placeholder of the `claude` command. Kilo has an install script too, which `allowScripts` does not approve: the `kilo` launcher finds the native package in `node_modules` and needs no script. The image holds the `x64` and the `x64-baseline` native packages of Kilo on `linux/amd64`, about 320 MB each.
 
 ## Change a tool
 

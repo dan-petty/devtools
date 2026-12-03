@@ -115,14 +115,18 @@ RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
 # installs only the native package of the build platform. Then `npm rebuild` runs one install
 # script, that of Claude Code, which `allowScripts` of package.json approves: the script links the
 # native binary of the platform in place of the bin/claude.exe placeholder. The script does not
-# fail when the native package is missing, so `claude --version` fails the build.
+# fail when the native package is missing, so `claude --version` fails the build. Kilo has an
+# install script too, but the script is not needed: the bin/kilo launcher finds the native package
+# in node_modules. `allowScripts` does not approve it, and `npm rebuild` does not run it. The
+# launcher fails when the native package is missing, so `kilo --version` fails the build.
 FROM base AS npm-tools
 WORKDIR /usr/local/lib/devtools/npm
 COPY npm/package.json npm/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --ignore-scripts --no-audit --no-fund \
     && npm rebuild @anthropic-ai/claude-code \
-    && node_modules/.bin/claude --version
+    && node_modules/.bin/claude --version \
+    && node_modules/.bin/kilo --version
 
 FROM base AS devtools
 # The settings of the tools for each consumer image: no telemetry, no update notice and no
@@ -135,6 +139,7 @@ ENV DO_NOT_TRACK=1 \
     npm_config_update_notifier=false \
     COPILOT_AUTO_UPDATE=false \
     DISABLE_AUTOUPDATER=1 \
+    KILO_TELEMETRY_LEVEL=off \
     MISE_USE_VERSIONS_HOST_TRACK=0 \
     MISE_DISABLE_UPDATE_WARNING=1 \
     SEMGREP_SEND_METRICS=off \
@@ -160,6 +165,7 @@ RUN ln -s ../lib/devtools/ansible-lint/bin/ansible-lint \
           ../lib/devtools/npm/node_modules/.bin/claude \
           ../lib/devtools/npm/node_modules/.bin/copilot \
           ../lib/devtools/npm/node_modules/.bin/devcontainer \
+          ../lib/devtools/npm/node_modules/.bin/kilo \
           ../lib/devtools/npm/node_modules/.bin/openspec \
           ../lib/devtools/npm/node_modules/.bin/style-dictionary \
           /usr/local/bin/
