@@ -25,7 +25,7 @@ concurrency:
 jobs:
   release:
     name: Release
-    uses: dan-petty/github-workflows/.github/workflows/release.yml@ce14105e8194ee5f86a272ab2374c229f3df2423 # v0.7.0
+    uses: dan-petty/github-workflows/.github/workflows/release.yml@e76720983fbc691bee6c5d86f3b466771d32102c # v0.8.5
     # The token of the release App writes the release; the job token gets no permission.
     permissions: {}
     secrets:
