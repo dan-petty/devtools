@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/dan-petty/devtools/compare/v1.9.0...v1.9.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** renew osv-scanner ignores to 2026-12-17 ([#208](https://github.com/dan-petty/devtools/issues/208)) ([89e600f](https://github.com/dan-petty/devtools/commit/89e600f622389d0ddc2ec77be5019f9c4cfa7691))
+
 ## [1.9.0](https://github.com/dan-petty/devtools/compare/v1.8.0...v1.9.0) (2026-12-02)
 
 
