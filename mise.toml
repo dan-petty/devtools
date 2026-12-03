@@ -17,7 +17,7 @@ gh = "2.106.0"
 # name `actionlint` is the upstream rhysd/actionlint, which has had no release since 1.7.12.
 "github:kjanat/actionlint" = "1.17.1"
 # OpenTelemetry Weaver, the CLI of the semantic conventions.
-"github:open-telemetry/weaver" = "0.28.0"
+"github:open-telemetry/weaver" = "v0.29.0"
 # pv-migrate copies the data of a claim for `devops k8s volume move` of dan-petty/devops-cli.
 "github:utkuozdemir/pv-migrate" = "3.8.1"
 # tfcmt posts the plan of OpenTofu as one comment on a pull request. It has no short name in the
