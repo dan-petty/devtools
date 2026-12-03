@@ -1,8 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate updates each version of the image with a built-in manager: dockerfile (the sid, mise and uv images), mise (mise.toml and mise.lock), npm (npm/), pip-compile (python/) and github-actions. The apt packages float with sid, and the daily rebuild takes their updates. The copier manager updates the files of the repository template of dan-petty/github-workflows (.copier-answers.yml) to each new release tag, with the commit pins of the callers pr-title.yml and release.yml.",
+  "description": "Renovate updates each version of the image with a built-in manager: dockerfile (the sid, mise and uv images), mise (mise.toml and mise.lock), npm (npm/), pip-compile (python/), pre-commit (.pre-commit-config.yaml) and github-actions. The apt packages float with sid, and the daily rebuild takes their updates. The copier manager updates the files of the repository template of dan-petty/github-workflows (.copier-answers.yml) to each new release tag, with the commit pins of the callers pr-title.yml and release.yml.",
   "extends": ["github>dan-petty/infra//renovate/base"],
-  "enabledManagers": ["copier", "dockerfile", "github-actions", "mise", "npm", "pip-compile"],
+  "enabledManagers": ["copier", "dockerfile", "github-actions", "mise", "npm", "pip-compile", "pre-commit"],
   "pip-compile": {
     "managerFilePatterns": ["/^python/[^/]+\\.txt$/"]
   },

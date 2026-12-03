@@ -6,7 +6,7 @@ Renovate does not update the hook revisions of `.pre-commit-config.yaml` (#145),
 
 ## What Changes
 
-- Add `pre-commit` to `enabledManagers` in `.github/renovate.json`, in alphabetical order after `npm`.
+- Add `pre-commit` to `enabledManagers` in `.github/renovate.json`, in alphabetical order after `pip-compile`.
 - Name the `pre-commit` manager and `.pre-commit-config.yaml` in the `description` field of `.github/renovate.json`.
 - Carry no spec delta: the repository holds no living spec, and the change alters only the Renovate config. The archived change of #143 did the same for the `copier` manager. A Renovate validator and a local Renovate run prove the change, not a test.
 - The change fits one pull request.
