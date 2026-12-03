@@ -108,6 +108,7 @@ run semgrep --disable-version-check --version
 # npm
 run claude --version
 run copilot --version
+run kilo --version
 run devcontainer --version
 run openspec --version
 run style-dictionary --version
