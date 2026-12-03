@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.9.2](https://github.com/dan-petty/devtools/compare/v1.9.1...v1.9.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#210](https://github.com/dan-petty/devtools/issues/210)) ([32950f2](https://github.com/dan-petty/devtools/commit/32950f27db7d321e0d1e6718de1502815736aac9))
+* **deps:** Refresh pip-compile outputs ([#211](https://github.com/dan-petty/devtools/issues/211)) ([2029b0a](https://github.com/dan-petty/devtools/commit/2029b0a9c4feccbf479db448e50473896d11f3ae))
+* **deps:** update @fission-ai/openspec to v2.3.0 ([#203](https://github.com/dan-petty/devtools/issues/203)) ([483e371](https://github.com/dan-petty/devtools/commit/483e3714c84f87e1a6e4ea132aa240b794d3e70f))
+* **deps:** update jdxcode/mise to v2026.12.2 ([#204](https://github.com/dan-petty/devtools/issues/204)) ([92f2780](https://github.com/dan-petty/devtools/commit/92f278073b91f028f00b61089c1fdf87a45ec0dd))
+* **deps:** update tools (patch) ([#205](https://github.com/dan-petty/devtools/issues/205)) ([2b8ab6c](https://github.com/dan-petty/devtools/commit/2b8ab6cac25f5626e688021e6e631e9a6360841b))
+
 ## [1.9.1](https://github.com/dan-petty/devtools/compare/v1.9.0...v1.9.1) (2026-12-03)
 
 
