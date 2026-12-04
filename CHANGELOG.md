@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.10.8](https://github.com/dan-petty/devtools/compare/v1.10.7...v1.10.8) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** Refresh pip-compile outputs ([#243](https://github.com/dan-petty/devtools/issues/243)) ([b32420b](https://github.com/dan-petty/devtools/commit/b32420b53f8d7070177063a5bc8d0bf97be0dd6a))
+* **deps:** update astral-sh/uv Docker tag to v0.13.13 ([#242](https://github.com/dan-petty/devtools/issues/242)) ([59943c7](https://github.com/dan-petty/devtools/commit/59943c7ec6d70bbc74faa4916f4da24381090c23))
+* **deps:** update jdxcode/mise to v2026.12.3 ([#238](https://github.com/dan-petty/devtools/issues/238)) ([317a966](https://github.com/dan-petty/devtools/commit/317a9662c90b73fb89dc6140518146e4f286ef60))
+
 ## [1.10.7](https://github.com/dan-petty/devtools/compare/v1.10.6...v1.10.7) (2026-12-04)
 
 
