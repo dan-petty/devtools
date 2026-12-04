@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.10.9](https://github.com/dan-petty/devtools/compare/v1.10.8...v1.10.9) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** update @devcontainers/cli to v0.92.0 ([#245](https://github.com/dan-petty/devtools/issues/245)) ([a313f4f](https://github.com/dan-petty/devtools/commit/a313f4ff7da9bd01527b85b74a4097f31358c22c))
+* **deps:** update @github/copilot to v1.0.121 ([#244](https://github.com/dan-petty/devtools/issues/244)) ([4ff798f](https://github.com/dan-petty/devtools/commit/4ff798f9ae5646a50e46bc418d0a1502fce98b76))
+
 ## [1.10.8](https://github.com/dan-petty/devtools/compare/v1.10.7...v1.10.8) (2026-12-04)
 
 
