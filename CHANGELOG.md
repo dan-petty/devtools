@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.13](https://github.com/dan-petty/devtools/compare/v1.10.12...v1.10.13) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update tools (patch) ([#258](https://github.com/dan-petty/devtools/issues/258)) ([38aebe8](https://github.com/dan-petty/devtools/commit/38aebe8da118b10d17a082a4687de299fc2f1762))
+
 ## [1.10.12](https://github.com/dan-petty/devtools/compare/v1.10.11...v1.10.12) (2026-12-06)
 
 
