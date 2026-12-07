@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.10.14](https://github.com/dan-petty/devtools/compare/v1.10.13...v1.10.14) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#262](https://github.com/dan-petty/devtools/issues/262)) ([19fc6b9](https://github.com/dan-petty/devtools/commit/19fc6b9666a019cf75587728759a8d6371765600))
+* **deps:** Refresh pip-compile outputs ([#264](https://github.com/dan-petty/devtools/issues/264)) ([e3da1bb](https://github.com/dan-petty/devtools/commit/e3da1bb71f91bd73c74acdc3cb8740ff20cf3587))
+* **deps:** update jdxcode/mise to v2026.12.5 ([#266](https://github.com/dan-petty/devtools/issues/266)) ([a53ca9c](https://github.com/dan-petty/devtools/commit/a53ca9cbec3081c26a614f34117a8349eb9f1aea))
+* **deps:** update tools (patch) ([#268](https://github.com/dan-petty/devtools/issues/268)) ([9bf4280](https://github.com/dan-petty/devtools/commit/9bf4280fd500a61414b3eb2e08d9934effeebe1b))
+
 ## [1.10.13](https://github.com/dan-petty/devtools/compare/v1.10.12...v1.10.13) (2026-12-07)
 
 
