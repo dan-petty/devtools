@@ -13,9 +13,9 @@
     "cross-spawn": "8.0.0",
     "style-dictionary": {
       "glob": "15.0.2",
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.11"
     },
-    "tar": "8.1.4"
+    "tar": "8.1.5"
   },
   "allowScripts": {
     "@anthropic-ai/claude-code": true
