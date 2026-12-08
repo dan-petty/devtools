@@ -23,6 +23,8 @@ Or copy one command into a different image. Each command that mise installs is a
 COPY --from=ghcr.io/dan-petty/devtools:1.0.0@sha256:<digest> /usr/local/bin/gh /usr/local/bin/gh
 ```
 
+The Go toolchain is the one tool of `mise.toml` whose command is not a file of `/usr/local/bin`: its install tree lives at `/usr/local/go` with `/usr/local/go/bin` first on `PATH`, so a consumer copies the whole `/usr/local/go` tree.
+
 The digest is the digest of the manifest list. The line `Digest:` of this command shows it:
 
 ```sh
@@ -71,7 +73,7 @@ Tools with no `linux/arm64` build: none (2026-11-19). If a tool has no build for
 
 Each tool comes from one source. No version of a tool is copied into code: a version is only in the standard file of its source, and Renovate updates that file with a built-in manager.
 
-The rule for apt: **use apt only where sid is current.** If sid does not have a tool, or has an old version of it, a different source of the table below installs the tool: mise for a binary tool, the hashed lock of `python/` for a Python tool, and npm for a Node tool. On 2026-11-19, sid had gh 2.46.0 (upstream 2.105.0), kubectl 1.36.4 (1.37.2), promtool 3.5.3 (3.16.0), kustomize 5.8.1 (5.8.3) and gitleaks 8.26.0 (8.30.1). On 2026-11-22, sid had no copier package (upstream 9.19.1). On 2026-11-27, sid had ansible-lint 26.4.0 (upstream 26.11.1).
+The rule for apt: **use apt only where sid is current.** If sid does not have a tool, or has an old version of it, or if a tool's version must match another tool of the image (as `go` must match the language version of `golangci-lint`), a different source of the table below installs the tool: mise for a binary tool, the hashed lock of `python/` for a Python tool, and npm for a Node tool. On 2026-11-19, sid had gh 2.46.0 (upstream 2.105.0), kubectl 1.36.4 (1.37.2), promtool 3.5.3 (3.16.0), kustomize 5.8.1 (5.8.3) and gitleaks 8.26.0 (8.30.1). On 2026-11-22, sid had no copier package (upstream 9.19.1). On 2026-11-27, sid had ansible-lint 26.4.0 (upstream 26.11.1).
 
 The manifests are the lists of the tools. This README does not copy them:
 
@@ -86,7 +88,7 @@ The manifests are the lists of the tools. This README does not copy them:
 
 `test/tools.sh` runs each command of the image. Podman takes the place of Docker. The image has no Docker engine.
 
-`mise.lock` holds the download URL and the sha256 checksum of each mise tool for `linux-x64` and `linux-arm64`. The build runs `mise install --locked`, which refuses a tool that has no locked URL. The copy loop of the `Dockerfile` copies each command of a mise tool, and `test/manifests.sh` fails when the loop does not name a tool of `mise.toml`. mise, uv and uvx come from their official images at a pinned digest: the last stage copies them into `/usr/local/bin` with `COPY --from`. The build uses that mise, and the image has it for the repositories that pin their tools in a `mise.toml` of their own: `mise install --locked` and `mise exec` of such a repository need only the `mise` command from the image. The image does not activate mise in a shell, so mise changes no `PATH`.
+`mise.lock` holds the download URL and the sha256 checksum of each mise tool for `linux-x64` and `linux-arm64`. The build runs `mise install --locked`, which refuses a tool that has no locked URL. The copy loop of the `Dockerfile` copies each command of a mise tool to `/usr/local/bin`, or copies the whole install tree when a tool needs its tree (such as `/usr/local/go` for `go`), and `test/manifests.sh` fails when the loop does not name a tool of `mise.toml`. `GOTOOLCHAIN=local` keeps `go` to the toolchain of `mise.lock`. mise, uv and uvx come from their official images at a pinned digest: the last stage copies them into `/usr/local/bin` with `COPY --from`. The build uses that mise, and the image has it for the repositories that pin their tools in a `mise.toml` of their own: `mise install --locked` and `mise exec` of such a repository need only the `mise` command from the image. The image does not activate mise in a shell, so mise changes no `PATH`.
 
 The image has two Python versions from apt. `python3.14` is the `python3` of sid, and the tool environments use it. `python3.15` is for the projects that require Python 3.15: uv uses it and downloads no Python for them.
 
@@ -97,7 +99,7 @@ The Node tools are in `/usr/local/lib/devtools/npm`. `npm ci --ignore-scripts` c
 ## Change a tool
 
 - **apt**: add the package to the apt step of the `Dockerfile` only if sid has a current version.
-- **mise**: run `mise use <tool>@<version>`, then `mise lock --platform linux-x64,linux-arm64`. Add the command name to the copy loop of the `Dockerfile`. If the command name is not the tool name of `mise.toml`, add the two names to `test/manifests.sh`.
+- **mise**: run `mise use <tool>@<version>`, then `mise lock --platform linux-x64,linux-arm64`. Add the command name to the copy loop of the `Dockerfile` (for a tool that needs its whole tree, copy `mise where <tool>` into `/usr/local/<tool>`, as `/usr/local/go` does, in the `case` of the loop). If the command name is not the tool name of `mise.toml`, add the two names to `test/manifests.sh`.
 - **Python**: write `python/<tool>.in` with `<tool>==<version>`. In `python/`, run `uv pip compile --universal --generate-hashes --python-version=3.14 <tool>.in --output-file=<tool>.txt`. Add the tool to the loop of the `python-tools` stage and its command to the links of the last stage. Add `--lockfile requirements.txt:python/<tool>.txt` to the `osv-scanner` step of `.github/workflows/image.yml`.
 - **npm**: in `npm/`, run `npm install --package-lock-only --ignore-scripts <package>@<version>` with `HOME` set to an empty folder, so that your `~/.npmrc` cannot change the registry URLs of the lock file. Add the command to the links of the last stage.
 
