@@ -79,10 +79,12 @@ run kubectl-argo-rollouts version --short
 run kustomize version
 run minikube version
 run osv-scanner --version
+run pint version
 run pluto version
 run polaris version
 run promtool --version
 run pv-migrate --version
+run sloth version
 run tfcmt --version
 run tflint --version
 run tofu --version
