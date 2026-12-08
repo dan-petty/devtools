@@ -1,0 +1,120 @@
+name: Build, test, and scan devtools image
+description: Build, lint, smoke-test, and scan the devtools image on one platform.
+
+inputs:
+  platform:
+    description: Target platform (linux/amd64 or linux/arm64).
+    required: true
+  arch:
+    description: Target architecture (amd64 or arm64).
+    required: true
+  rebuild:
+    description: Whether to pull fresh base images and skip BuildKit cache.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Check that the copy loop names each tool of mise.toml
+      shell: bash
+      run: bash test/manifests.sh
+
+    - name: Lint the workflows with zizmor
+      if: ${{ inputs.arch == 'amd64' }}
+      uses: docker://ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516
+      with:
+        args: --offline .github/workflows
+
+    - name: Build
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      with:
+        builder: default
+        context: .
+        load: true
+        tags: devtools:test
+        pull: ${{ inputs.rebuild }}
+        no-cache: ${{ inputs.rebuild }}
+
+    - name: Show the image size
+      shell: bash
+      env:
+        PLATFORM: ${{ inputs.platform }}
+      run: |
+        size=$(docker history --human=false --format '{{.Size}}' devtools:test | awk '{ sum += $1 } END { print sum }')
+        echo "Image size ($PLATFORM): $(numfmt --to=si "$size")B, the sum of the uncompressed layers" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    - name: Lint the Dockerfiles with hadolint
+      if: ${{ inputs.arch == 'amd64' }}
+      shell: bash
+      run: >-
+        docker run --rm -v "$PWD:/src:ro" -w /src devtools:test
+        hadolint Dockerfile test/*.Dockerfile
+
+    - name: Lint the workflows with actionlint
+      if: ${{ inputs.arch == 'amd64' }}
+      shell: bash
+      run: docker run --rm -v "$PWD:/src:ro" -w /src devtools:test actionlint
+
+    - name: Lint the test scripts with shellcheck
+      if: ${{ inputs.arch == 'amd64' }}
+      shell: bash
+      run: docker run --rm -v "$PWD:/src:ro" -w /src devtools:test shellcheck test/*.sh
+
+    - name: Test the version of each tool
+      shell: bash
+      run: >-
+        docker buildx build --builder default --no-cache --output type=cacheonly
+        --build-arg DEVTOOLS=devtools:test --file test/tools.Dockerfile test
+
+    - name: Test a COPY --from of one command into Debian trixie
+      shell: bash
+      run: >-
+        docker buildx build --builder default --build-arg DEVTOOLS=devtools:test
+        --file test/copy-probe.Dockerfile test
+
+    - name: Scan the lock files with osv-scanner
+      shell: bash
+      run: >-
+        docker run --rm -v "$PWD:/src:ro" -w /src devtools:test
+        osv-scanner scan source
+        --lockfile npm/package-lock.json
+        --lockfile requirements.txt:python/copier.txt
+        --lockfile requirements.txt:python/pre-commit.txt
+        --lockfile requirements.txt:python/semgrep.txt
+        --lockfile requirements.txt:python/ansible-lint.txt
+
+    - name: Get the date for the Trivy cache key
+      id: date
+      shell: bash
+      run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+    - name: Restore the Trivy databases
+      id: trivy-cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ${{ runner.temp }}/trivy/db
+          ${{ runner.temp }}/trivy/java-db
+        key: trivy-db-${{ steps.date.outputs.day }}
+        restore-keys: trivy-db-
+
+    - name: Scan the image with Trivy
+      shell: bash
+      run: bash test/trivy.sh devtools:test
+
+    - name: Upload the Trivy SARIF
+      if: ${{ !cancelled() && hashFiles('trivy.sarif') != '' }}
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      with:
+        sarif_file: trivy.sarif
+        category: trivy-image-${{ inputs.arch }}
+
+    - name: Save the Trivy databases
+      if: ${{ github.ref == 'refs/heads/main' && inputs.arch == 'amd64' && steps.trivy-cache.outputs.cache-hit != 'true' }}
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ${{ runner.temp }}/trivy/db
+          ${{ runner.temp }}/trivy/java-db
+        key: ${{ steps.trivy-cache.outputs.cache-primary-key }}

@@ -90,7 +90,7 @@ The manifests are the lists of the tools. This README does not copy them:
 
 `mise.lock` holds the download URL and the sha256 checksum of each mise tool for `linux-x64` and `linux-arm64`. The build runs `mise install --locked`, which refuses a tool that has no locked URL. The copy loop of the `Dockerfile` copies each command of a mise tool to `/usr/local/bin`, or copies the whole install tree when a tool needs its tree (such as `/usr/local/go` for `go`), and `test/manifests.sh` fails when the loop does not name a tool of `mise.toml`. `GOTOOLCHAIN=local` keeps `go` to the toolchain of `mise.lock`. mise, uv and uvx come from their official images at a pinned digest: the last stage copies them into `/usr/local/bin` with `COPY --from`. The build uses that mise, and the image has it for the repositories that pin their tools in a `mise.toml` of their own: `mise install --locked` and `mise exec` of such a repository need only the `mise` command from the image. The image does not activate mise in a shell, so mise changes no `PATH`.
 
-The image has two Python versions from apt. `python3.14` is the `python3` of sid, and the tool environments use it. `python3.15` is for the projects that require Python 3.15: uv uses it and downloads no Python for them.
+The image has two Python versions from apt. `python3.15` is the primary Python for projects and tool environments (`ansible-lint`, `copier`, `pre-commit`). `python3.14` stays isolated for `semgrep` only until upstream publishes Python 3.15 wheels.
 
 Each Python tool has a virtual environment of its own in `/usr/local/lib/devtools`. `uv pip sync --require-hashes` refuses a distribution that the lock file does not name with its hash. The lock files of `python/` are universal: they hold the hash of the wheel of each platform.
 
@@ -100,7 +100,7 @@ The Node tools are in `/usr/local/lib/devtools/npm`. `npm ci --ignore-scripts` c
 
 - **apt**: add the package to the apt step of the `Dockerfile` only if sid has a current version.
 - **mise**: run `mise use <tool>@<version>`, then `mise lock --platform linux-x64,linux-arm64`. Add the command name to the copy loop of the `Dockerfile` (for a tool that needs its whole tree, copy `mise where <tool>` into `/usr/local/<tool>`, as `/usr/local/go` does, in the `case` of the loop). If the command name is not the tool name of `mise.toml`, add the two names to `test/manifests.sh`.
-- **Python**: write `python/<tool>.in` with `<tool>==<version>`. In `python/`, run `uv pip compile --universal --generate-hashes --python-version=3.14 <tool>.in --output-file=<tool>.txt`. Add the tool to the loop of the `python-tools` stage and its command to the links of the last stage. Add `--lockfile requirements.txt:python/<tool>.txt` to the `osv-scanner` step of `.github/workflows/image.yml`.
+- **Python**: write `python/<tool>.in` with `<tool>==<version>`. In `python/`, run `uv pip compile --universal --generate-hashes --python-version=3.15 <tool>.in --output-file=<tool>.txt`. Add the tool to the loop of the `python-tools` stage and its command to the links of the last stage. Add `--lockfile requirements.txt:python/<tool>.txt` to the `osv-scanner` step of `.github/workflows/image.yml`.
 - **npm**: in `npm/`, run `npm install --package-lock-only --ignore-scripts <package>@<version>` with `HOME` set to an empty folder, so that your `~/.npmrc` cannot change the registry URLs of the lock file. Add the command to the links of the last stage.
 
 Then add `run <command> --version` to `test/tools.sh`.
@@ -145,7 +145,7 @@ The test job runs for each event, once for each platform, on a runner of that ar
 3. Build the image with the docker driver of the default builder. The image goes into the image store of Docker with no export. The daily rebuild uses `--pull --no-cache`.
 4. On `linux/amd64` only: lint each Dockerfile with hadolint, the workflows with actionlint (which also runs shellcheck on each `run` script), and `test/*.sh` with shellcheck. The three tools come from the image that the job built, so a pull request that updates one of them lints with the new version. A finding fails the job.
 5. Build `test/tools.Dockerfile`, which starts each tool once with no network and checks the state of the image.
-6. Build `test/copy-probe.Dockerfile`, which copies `gh` into `python:3.14-slim-trixie` and runs it.
+6. Build `test/copy-probe.Dockerfile`, which copies `gh` into `python:3.15-slim-trixie` and runs it.
 7. Scan the npm and Python lock files with osv-scanner. A finding fails the job.
 8. Scan the image with Trivy (`test/trivy.sh`), report-only. The SARIF goes to code scanning in the category `trivy-image-amd64` or `trivy-image-arm64`, and the job summary names the image size, the detected OS and the finding counts. The Trivy databases come from the cache that the newest run on `main` saved.
 
