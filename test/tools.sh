@@ -68,6 +68,7 @@ run conftest --version
 run gh --version
 run gh-dash --version
 run gitleaks version
+run go version
 run golangci-lint --version
 run hadolint --version
 run helm version
@@ -96,6 +97,41 @@ run vale --version
 run weaver --version
 run yq --version
 run zizmor --version
+
+# Go toolchain and offline golangci-lint check
+echo "+ command -v gofmt"
+gofmt_path=$(command -v gofmt || true)
+echo "$gofmt_path"
+if [ "$gofmt_path" != "/usr/local/go/bin/gofmt" ]; then
+  echo "FAIL: gofmt path is '$gofmt_path', expected '/usr/local/go/bin/gofmt'" >&2
+  exit 1
+fi
+echo "+ go env GOTOOLCHAIN"
+toolchain=$(timeout --kill-after=5s 60s go env GOTOOLCHAIN)
+echo "$toolchain"
+if [ "$toolchain" != "local" ]; then
+  echo "FAIL: GOTOOLCHAIN is '$toolchain', expected 'local'" >&2
+  exit 1
+fi
+echo "+ golangci-lint offline one-file module check"
+go_mod_dir=$(mktemp -d)
+trap 'rm -rf "$go_mod_dir"' EXIT
+printf 'module example.com/one\n\ngo 1.21\n' > "$go_mod_dir/go.mod"
+printf 'package main\n\nfunc main() {}\n' > "$go_mod_dir/main.go"
+lint_out=$(cd "$go_mod_dir" && GOPROXY=off GOCACHE="$go_mod_dir/go-cache" GOLANGCI_LINT_CACHE="$go_mod_dir/lint-cache" \
+  timeout --kill-after=5s 60s golangci-lint run --output.sarif.path=stdout)
+sarif_count=$(printf '%s\n' "$lint_out" | grep -c '^{"version":"2\.1\.0"' || true)
+if [ "$sarif_count" -ne 1 ]; then
+  echo "FAIL: expected 1 SARIF document from golangci-lint, got $sarif_count" >&2
+  printf '%s\n' "$lint_out" >&2
+  exit 1
+fi
+if printf '%s\n' "$lint_out" | grep -q 'go command required'; then
+  echo "FAIL: golangci-lint reported missing go command" >&2
+  exit 1
+fi
+rm -rf "$go_mod_dir"
+trap - EXIT
 
 # mise, uv and uvx, each from its official image
 run mise --version

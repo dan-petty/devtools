@@ -15,8 +15,9 @@ FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b10886893
 
 # The binary tools of mise.toml. `mise install --locked` downloads each tool from the URL in
 # mise.lock and checks its checksum, with the retries of the mise `http_retries` setting
-# (`MISE_HTTP_RETRIES=4`). The step copies each command as a real file to /out/bin, so that a
-# consumer can `COPY --from` one command.
+# (`MISE_HTTP_RETRIES=4`). A tool whose command needs its whole install tree, as `go` does for its
+# `GOROOT`, goes to `/out/<tool>`, and each other command is copied as a real file to `/out/bin` so
+# that a consumer can `COPY --from` one command.
 # An archive can hold more than its command (prometheus beside promtool), so the step copies the
 # commands by name, and test/manifests.sh checks that the loop names each tool of mise.toml.
 # The step makes no GitHub API request, so it gets no credential. The step mounts mise from the
@@ -35,11 +36,14 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
     export MISE_DATA_DIR=/tmp/mise MISE_CACHE_DIR=/tmp/mise/cache MISE_YES=1 \
     && mise install --locked \
     && mkdir -p /out/bin \
-    && for command in actionlint argo argocd cloudflared conftest gh gh-dash gitleaks golangci-lint \
-         hadolint helm k9s kube-linter kubeconform kubectl kubectl-argo-rollouts kustomize \
-         minikube osv-scanner pint pluto polaris promtool pv-migrate sloth tfcmt tflint tofu trivy tuicr untt \
-         vale weaver yq zizmor; do \
-         install -m 0755 "$(mise which "$command")" "/out/bin/$command" || exit 1; \
+    && for command in actionlint argo argocd cloudflared conftest gh gh-dash gitleaks go \
+         golangci-lint hadolint helm k9s kube-linter kubeconform kubectl kubectl-argo-rollouts \
+         kustomize minikube osv-scanner pint pluto polaris promtool pv-migrate sloth tfcmt tflint \
+         tofu trivy tuicr untt vale weaver yq zizmor; do \
+         case $command in \
+           go) cp -a "$(mise where go)" "/out/$command" ;; \
+           *) install -m 0755 "$(mise which "$command")" "/out/bin/$command" ;; \
+         esac || exit 1; \
        done \
     && rm -rf /tmp/mise
 
@@ -157,6 +161,12 @@ RUN mkdir /usr/local/lib/mise \
     && printf 'message = "The devtools image installs mise. To get a newer mise, use a newer image."\n' \
        > /usr/local/lib/mise/mise-self-update-instructions.toml
 COPY --from=mise-tools /out/bin/ /usr/local/bin/
+COPY --from=mise-tools /out/go/ /usr/local/go/
+# /usr/local/go/bin goes first on PATH. `go` finds its GOROOT from the path of its own file, so the
+# image sets no GOROOT: a global GOROOT overrides the tree of a Go that a repository installs with its
+# own mise.toml. GOTOOLCHAIN=local stops `go` from the download of a different toolchain.
+ENV PATH=/usr/local/go/bin:$PATH \
+    GOTOOLCHAIN=local
 COPY --from=python-tools /usr/local/lib/devtools/ /usr/local/lib/devtools/
 COPY --from=npm-tools /usr/local/lib/devtools/npm/ /usr/local/lib/devtools/npm/
 # The commands of the Python and Node tools go on PATH.
