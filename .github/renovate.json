@@ -1,25 +1,147 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate updates each version of the image with a built-in manager: dockerfile (the sid, mise and uv images), mise (mise.toml and mise.lock), npm (npm/), pip-compile (python/), pre-commit (.pre-commit-config.yaml) and github-actions. The Renovate job sets MISE_MINIMUM_RELEASE_AGE=0s (dan-petty/homelab, k8s/renovate/values.yaml), so mise lock accepts a new release of a github: tool in each repository, and this file holds no rule for it. The apt packages float with sid, and the daily rebuild takes their updates. The copier manager updates the files of the repository template of dan-petty/github-workflows (.copier-answers.yml) to each new release tag, with the commit pins of the callers pr-title.yml and release.yml.",
-  "extends": ["github>dan-petty/infra//renovate/base"],
-  "enabledManagers": ["copier", "dockerfile", "github-actions", "mise", "npm", "pip-compile", "pre-commit"],
+  "description": "Self-contained Renovate config for dan-petty/devtools (#273). Keeping this file independent of shared repository presets keeps devtools as a Layer 0 leaf repository with no circular dependency on github-workflows or infra. Renovate updates Dockerfile base images, mise tools, npm and pip-compile locks, pre-commit hooks, and GitHub Actions.",
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "dockerfile",
+    "github-actions",
+    "mise",
+    "npm",
+    "pip-compile",
+    "pre-commit"
+  ],
+  "timezone": "UTC",
+  "separateMinorPatch": true,
+  "rangeStrategy": "bump",
+  "labels": ["type/chore", "scope/deps"],
+  "commitMessagePrefix": "chore(deps):",
+  "commitMessageAction": "update",
+  "commitMessageTopic": "{{{depName}}}",
+  "platformCommit": "enabled",
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{notes}}}{{{changelogs}}}{{{configDescription}}}",
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "Dependency Dashboard",
+    "labels": ["type/chore", "scope/deps"],
+    "osvVulnerabilitySummary": "unresolved",
+    "reportAbandonment": true
+  },
+  "abandonmentThreshold": "18 months",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["type/security", "scope/deps"],
+    "commitMessagePrefix": "fix(deps):",
+    "commitMessageSuffix": "",
+    "prConcurrentLimit": 4,
+    "vulnerabilityFixStrategy": "highest",
+    "separateMajorMinor": false,
+    "automerge": true,
+    "automergeType": "pr",
+    "platformAutomerge": false,
+    "reviewers": ["dan-petty"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "commitMessageAction": "lock file maintenance",
+    "automerge": true,
+    "reviewers": ["dan-petty"]
+  },
+  "pin": {
+    "commitMessageAction": "pin"
+  },
+  "pinDigest": {
+    "commitMessageAction": "pin"
+  },
+  "replacement": {
+    "commitMessageAction": "replace"
+  },
+  "rollback": {
+    "commitMessageAction": "roll back"
+  },
+  "pre-commit": {
+    "enabled": true
+  },
   "pip-compile": {
     "managerFilePatterns": ["/^python/[^/]+\\.txt$/"]
   },
   "packageRules": [
     {
-      "description": "An update of a tool or a base image of the image changes the image, so its commit type is fix: release-please makes no release for the type chore of the shared preset (README.md, \"Releases\"). An update of a GitHub action or of a test image does not change the image and keeps the type chore.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "github actions"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "container images"
+    },
+    {
+      "matchManagers": ["pre-commit"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "pre-commit hooks"
+    },
+    {
+      "description": "Every update merges itself after all of its checks pass.",
+      "matchPackageNames": ["*"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false,
+      "reviewers": ["dan-petty"]
+    },
+    {
+      "description": "An image with a registry host is named by the last two parts of its reference so the title stays within 60 characters.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^[^/]*\\.[^/]*\\//"],
+      "commitMessageTopic": "{{{replace '^(.*/)?([^/]+/[^/]+)$' '$2' depName}}} {{#if (equals updateType 'digest')}}Docker digest{{else}}Docker tag{{/if}}"
+    },
+    {
+      "description": "An image on Docker Hub leaves out the words Docker tag so the title stays within 60 characters.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^[^/.]+(\\/[^/]+)?$/"],
+      "commitMessageTopic": "{{{depName}}}"
+    },
+    {
+      "description": "An action dependency names itself without the word action so the title stays within 60 characters.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "commitMessageTopic": "{{{depName}}}"
+    },
+    {
+      "matchManagers": ["github-actions", "pre-commit"],
+      "addLabels": ["scope/ci"]
+    },
+    {
+      "matchManagers": ["dockerfile"],
+      "addLabels": ["scope/infra"]
+    },
+    {
+      "matchManagers": ["github-actions", "dockerfile"],
+      "pinDigests": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "pinDigests": false
+    },
+    {
+      "description": "An update of a tool or a base image changes the image, so its commit type is fix: release-please makes no release for chore.",
       "matchFileNames": ["Dockerfile", "mise.toml", "npm/**", "python/**"],
       "commitMessagePrefix": "fix(deps):"
     },
     {
-      "description": "The tools of the image come in one pull request for their non-major updates.",
+      "description": "Non-major tool updates move in one pull request.",
       "matchManagers": ["mise", "npm", "pip-compile"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "tools"
     },
     {
-      "description": "semgrep pins mcp==1.29.0, also in its newest release (1.186.0 on 2026-11-18), so uv finds no lock with the security fix. The hold ends when the lock takes the fix.",
+      "description": "semgrep pins mcp==1.29.0, so uv finds no lock with the security fix. The hold ends when the lock takes the fix.",
       "matchManagers": ["pip-compile"],
       "matchFileNames": ["python/semgrep.in"],
       "matchDepTypes": ["indirect"],
@@ -28,7 +150,7 @@
       "enabled": false
     },
     {
-      "description": "semgrep pins opentelemetry-api~=1.37.0, also in its newest release (1.186.0 on 2026-11-18), so uv finds no lock with the security fix. The hold ends when the lock takes the fix.",
+      "description": "semgrep pins opentelemetry-api~=1.37.0, so uv finds no lock with the security fix. The hold ends when the lock takes the fix.",
       "matchManagers": ["pip-compile"],
       "matchFileNames": ["python/semgrep.in"],
       "matchDepTypes": ["indirect"],
@@ -37,7 +159,7 @@
       "enabled": false
     },
     {
-      "description": "semgrep requires wcmatch~=8.3, also in its newest release (1.186.0 on 2026-11-21), and only wcmatch 11.2 has the fix of GHSA-53pm-wgxf-c6qf, so uv finds no lock with it. The hold ends when the lock takes the fix.",
+      "description": "semgrep requires wcmatch~=8.3, and only wcmatch 11.2 has the fix of GHSA-53pm-wgxf-c6qf, so uv finds no lock with it. The hold ends when the lock takes the fix.",
       "matchManagers": ["pip-compile"],
       "matchFileNames": ["python/semgrep.in"],
       "matchDepTypes": ["indirect"],
