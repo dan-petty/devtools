@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.1](https://github.com/dan-petty/devtools/compare/v1.11.0...v1.11.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **image:** add Go toolchain for golangci-lint ([#263](https://github.com/dan-petty/devtools/issues/263)) ([7456448](https://github.com/dan-petty/devtools/commit/74564488c24469c8ad3a9c3295b13de7341e662f))
+
 ## [1.11.0](https://github.com/dan-petty/devtools/compare/v1.10.14...v1.11.0) (2026-12-08)
 
 
