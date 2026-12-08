@@ -109,12 +109,15 @@ RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=bind,source=python,target=/tmp/python \
     --mount=type=cache,target=/root/.cache/uv \
     export UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1 UV_NO_BUILD=1 \
-    && for tool in ansible-lint copier pre-commit semgrep; do \
-         uv venv --python /usr/bin/python3.14 "/usr/local/lib/devtools/$tool" \
+    && for tool in ansible-lint copier pre-commit; do \
+         uv venv --python /usr/bin/python3.15 "/usr/local/lib/devtools/$tool" \
          && uv pip sync --require-hashes --python "/usr/local/lib/devtools/$tool/bin/python" \
               "/tmp/python/$tool.txt" \
          || exit 1; \
        done \
+    && uv venv --python /usr/bin/python3.14 /usr/local/lib/devtools/semgrep \
+    && uv pip sync --require-hashes --python /usr/local/lib/devtools/semgrep/bin/python \
+         /tmp/python/semgrep.txt \
     && rm -f /usr/local/lib/devtools/*/.lock
 
 # The Node tools. `npm ci` installs the lockfile, and npm checks the sha512 of each package.
