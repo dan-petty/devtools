@@ -14,8 +14,9 @@ FROM jdxcode/mise:2026.12.5@sha256:afb28a46627138fce24ecdb91bf0747ace1f2b23285c2
 FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 # The binary tools of mise.toml. `mise install --locked` downloads each tool from the URL in
-# mise.lock and checks its checksum, with the retries of the mise `http_retries` setting. The step
-# copies each command as a real file to /out/bin, so that a consumer can `COPY --from` one command.
+# mise.lock and checks its checksum, with the retries of the mise `http_retries` setting
+# (`MISE_HTTP_RETRIES=4`). The step copies each command as a real file to /out/bin, so that a
+# consumer can `COPY --from` one command.
 # An archive can hold more than its command (prometheus beside promtool), so the step copies the
 # commands by name, and test/manifests.sh checks that the loop names each tool of mise.toml.
 # The step makes no GitHub API request, so it gets no credential. The step mounts mise from the
@@ -24,8 +25,10 @@ FROM sid AS mise-tools
 COPY --from=mise /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 WORKDIR /src
 # mise sends a request to mise-versions.jdx.dev for each tool that it installs. DO_NOT_TRACK does
-# not stop these requests; MISE_USE_VERSIONS_HOST_TRACK=0 stops them.
-ENV MISE_USE_VERSIONS_HOST_TRACK=0
+# not stop these requests; MISE_USE_VERSIONS_HOST_TRACK=0 stops them. MISE_HTTP_RETRIES=4 adds
+# the fourth retry (~15 s backoff) so transient HTTP 5xx bursts (~20 s) do not fail the build.
+ENV MISE_USE_VERSIONS_HOST_TRACK=0 \
+    MISE_HTTP_RETRIES=4
 RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin/mise \
     --mount=type=bind,source=mise.toml,target=/src/mise.toml \
     --mount=type=bind,source=mise.lock,target=/src/mise.lock \
