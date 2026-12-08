@@ -8,7 +8,7 @@ The `base` stage of the `Dockerfile` fails on both platforms: `apt-get install` 
 
 - Remove `nodejs` and `npm` from the apt step of the `Dockerfile`, so the step installs no Node package.
 - Add the mise `node` tool to `mise.toml` (`node = "26.14.0"`, the newest LTS line), and its URL and sha256 for `linux-x64` and `linux-arm64` to `mise.lock`.
-- Name `node` and `npm` in the copy loop of the `mise-tools` stage, copy the npm package tree of the node tool to `/out/lib/node_modules/npm`, and `COPY` the two commands and that tree into the `base` stage, which the `npm-tools` stage and the image inherit.
+- Name `node` and `npm` in the copy loop of the `mise-tools` stage, build `mise-tools` from `base` so `core:node` has `libatomic1` and `libstdc++6`, copy the npm package tree of the node tool to `/out/lib/node_modules/npm`, and `COPY` the two commands and that tree into `npm-tools` and `devtools`.
 - Link `npx` into `/usr/local/bin`, and set `MISE_SKIP_RESHIM=1` so that the npm command that mise installs runs npm as upstream npm does.
 - Teach `test/manifests.sh` that the `node` tool gives the two commands `node` and `npm`, and that the apt step of the `Dockerfile` names neither `nodejs` nor `npm`.
 - Move `run node --version` and `run npm --version` to the mise section of `test/tools.sh`, and add `run npx --version`.
@@ -45,6 +45,7 @@ Checked against the real system on 2026-12-06:
 - `install -m 0755` follows a symbolic link, so the `npx` entry of the tarball, which is a link, must be linked in the image rather than copied.
 - `npm ci --dry-run --ignore-scripts --no-audit --no-fund` of `npm/package-lock.json` (lockfileVersion 3) resolves 171 packages with that node and npm, so the `npm-tools` stage keeps its behavior.
 - Not run here: `docker buildx build`, the `linux/arm64` build, and `apt-get install` in `debian:sid`. This host runs no container engine: `podman info` ends with `cannot clone: Operation not permitted`. The test job of `image.yml` proves both platforms in the pull request, and `test/tools.sh` proves each command in the image.
+- Update (2026-12-08): Debian `sid` subsequently published `node-minimatch` 11.0.10-3 and `node-path-scurry` 3.0.3-3, unblocking `apt-get install npm`; moving `node` and `npm` to `mise` (`node = "26.14.0"`) permanently prevents future `sid` dependency skew and pins the newest LTS line with sha256 checksums. Container builds showed that `core:node@26.14.0` links dynamically against `libatomic.so.1` and `libstdc++.so.6` during `mise install --locked`, so `mise-tools` builds `FROM base AS mise-tools` (where `base` already installs both libraries) and `npm-tools` and `devtools` copy `/out/bin/node`, `/out/bin/npm`, and `/out/lib/node_modules/npm/`.
 
 ## Existing Tool Considered
 

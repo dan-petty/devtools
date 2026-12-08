@@ -31,8 +31,6 @@ run gnome-keyring-daemon --version
 run jq --version
 run make --version
 run mtr --version
-run node --version
-run npm --version
 run passt --version
 run ping -V
 run podman --version
@@ -59,7 +57,7 @@ for command in containers-storage dbus-launch nc newgidmap newuidmap; do
   fi
 done
 
-# The tools of mise.lock
+# The tools of mise.lock (node provides node, npm, and npx)
 run actionlint --version
 run argo version --short
 run argocd version --client --short
@@ -78,6 +76,9 @@ run kubectl version --client
 run kubectl-argo-rollouts version --short
 run kustomize version
 run minikube version
+run node --version
+run npm --version
+run npx --version
 run osv-scanner --version
 run pint version
 run pluto version

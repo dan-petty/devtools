@@ -13,16 +13,68 @@ FROM debian:sid@sha256:06889db0e48042b40d026b4505858812e4cb29f5cf7822189bb5be652
 FROM jdxcode/mise:2026.12.5@sha256:afb28a46627138fce24ecdb91bf0747ace1f2b23285c2fa3a4d1c2d537036b50 AS mise
 FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
+# The apt packages. Each one floats with sid, and the scheduled rebuild takes their updates:
+# `apt-get upgrade` also updates the packages of the base image. The packages have no version pins
+# (hadolint DL3008). The step removes the package lists in its layer, and the docker-clean
+# configuration of the Debian image removes the downloaded packages. The step has no cache mount: a
+# cache mount on /var/lib/apt keeps /var/lib/apt/extended_states out of the layer, and apt then
+# marks each package as manual. The CI keeps no build cache, so a cache mount makes no build faster.
+# Podman takes the place of Docker, so the image has no Docker engine. dbus-x11 gives gnome-keyring
+# its session bus. The mise node tool provides Node.js and npm; test/manifests.sh refuses nodejs
+# and npm in the apt step.
+FROM sid AS base
+ARG DEBIAN_FRONTEND=noninteractive
+# hadolint ignore=DL3008
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends \
+    ansible-core \
+    bandit \
+    bubblewrap \
+    buildah \
+    ca-certificates \
+    containers-storage \
+    crun \
+    curl \
+    dbus-x11 \
+    fuse-overlayfs \
+    git \
+    gnome-keyring \
+    iputils-ping \
+    iputils-tracepath \
+    jq \
+    make \
+    mtr-tiny \
+    netcat-openbsd \
+    passt \
+    podman \
+    python-is-python3 \
+    python3-ansible-runner \
+    python3.14 \
+    python3.15 \
+    shellcheck \
+    skopeo \
+    socat \
+    sudo \
+    tcpdump \
+    traceroute \
+    uidmap \
+    unzip \
+    yamllint \
+    zsh \
+    && rm -rf /var/lib/apt/lists/*
+
 # The binary tools of mise.toml. `mise install --locked` downloads each tool from the URL in
 # mise.lock and checks its checksum, with the retries of the mise `http_retries` setting
-# (`MISE_HTTP_RETRIES=4`). The step copies each command as a real file to /out/bin, so that a
-# consumer can `COPY --from` one command.
+# (`MISE_HTTP_RETRIES=4`). The stage builds from base so `core:node` has `libatomic1` and
+# `libstdc++6` when `mise install --locked` runs `node -v`. The step copies each command as a real
+# file to /out/bin, so that a consumer can `COPY --from` one command, and copies the npm package
+# tree of the node tool to /out/lib/node_modules/npm.
 # An archive can hold more than its command (prometheus beside promtool), so the step copies the
 # commands by name, and test/manifests.sh checks that the loop names each tool of mise.toml.
 # The step makes no GitHub API request, so it gets no credential. The step mounts mise from the
 # mise image.
-FROM sid AS mise-tools
-COPY --from=mise /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+FROM base AS mise-tools
 WORKDIR /src
 # mise sends a request to mise-versions.jdx.dev for each tool that it installs. DO_NOT_TRACK does
 # not stop these requests; MISE_USE_VERSIONS_HOST_TRACK=0 stops them. MISE_HTTP_RETRIES=4 adds
@@ -37,63 +89,13 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
     && mkdir -p /out/bin \
     && for command in actionlint argo argocd cloudflared conftest gh gh-dash gitleaks golangci-lint \
          hadolint helm k9s kube-linter kubeconform kubectl kubectl-argo-rollouts kustomize \
-         minikube osv-scanner pint pluto polaris promtool pv-migrate sloth tfcmt tflint tofu trivy tuicr untt \
+         minikube node npm osv-scanner pint pluto polaris promtool pv-migrate sloth tfcmt tflint tofu trivy tuicr untt \
          vale weaver yq zizmor; do \
          install -m 0755 "$(mise which "$command")" "/out/bin/$command" || exit 1; \
        done \
+    && mkdir -p /out/lib/node_modules \
+    && cp -a "$(mise where node)/lib/node_modules/npm" /out/lib/node_modules/ \
     && rm -rf /tmp/mise
-
-# The apt packages. Each one floats with sid, and the scheduled rebuild takes their updates:
-# `apt-get upgrade` also updates the packages of the base image. The packages have no version pins
-# (hadolint DL3008). The step removes the package lists in its layer, and the docker-clean
-# configuration of the Debian image removes the downloaded packages. The step has no cache mount: a
-# cache mount on /var/lib/apt keeps /var/lib/apt/extended_states out of the layer, and apt then
-# marks each package as manual. The CI keeps no build cache, so a cache mount makes no build faster.
-# Podman takes the place of Docker, so the image has no Docker engine. dbus-x11 gives gnome-keyring
-# its session bus.
-FROM sid AS base
-ARG DEBIAN_FRONTEND=noninteractive
-# hadolint ignore=DL3008
-RUN apt-get update \
-    && apt-get upgrade -y \
-    && apt-get install -y --no-install-recommends \
-       ansible-core \
-       bandit \
-       bubblewrap \
-       buildah \
-       ca-certificates \
-       containers-storage \
-       crun \
-       curl \
-       dbus-x11 \
-       fuse-overlayfs \
-       git \
-       gnome-keyring \
-       iputils-ping \
-       iputils-tracepath \
-       jq \
-       make \
-       mtr-tiny \
-       netcat-openbsd \
-       nodejs \
-       npm \
-       passt \
-       podman \
-       python-is-python3 \
-       python3-ansible-runner \
-       python3.14 \
-       python3.15 \
-       shellcheck \
-       skopeo \
-       socat \
-       sudo \
-       tcpdump \
-       traceroute \
-       uidmap \
-       unzip \
-       yamllint \
-       zsh \
-    && rm -rf /var/lib/apt/lists/*
 
 # The Python tools, each in a virtual environment of its own. `--require-hashes` refuses a
 # distribution that the requirement file does not name with its hash. `UV_NO_BUILD` refuses to
@@ -106,11 +108,11 @@ RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     export UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1 UV_NO_BUILD=1 \
     && for tool in ansible-lint copier pre-commit semgrep; do \
-         uv venv --python /usr/bin/python3.14 "/usr/local/lib/devtools/$tool" \
-         && uv pip sync --require-hashes --python "/usr/local/lib/devtools/$tool/bin/python" \
-              "/tmp/python/$tool.txt" \
-         || exit 1; \
-       done \
+    uv venv --python /usr/bin/python3.14 "/usr/local/lib/devtools/$tool" \
+    && uv pip sync --require-hashes --python "/usr/local/lib/devtools/$tool/bin/python" \
+    "/tmp/python/$tool.txt" \
+    || exit 1; \
+    done \
     && rm -f /usr/local/lib/devtools/*/.lock
 
 # The Node tools. `npm ci` installs the lockfile, and npm checks the sha512 of each package.
@@ -123,6 +125,8 @@ RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
 # in node_modules. `allowScripts` does not approve it, and `npm rebuild` does not run it. The
 # launcher fails when the native package is missing, so `kilo --version` fails the build.
 FROM base AS npm-tools
+COPY --from=mise-tools /out/bin/node /out/bin/npm /usr/local/bin/
+COPY --from=mise-tools /out/lib/node_modules/npm/ /usr/local/lib/node_modules/npm/
 WORKDIR /usr/local/lib/devtools/npm
 COPY npm/package.json npm/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
@@ -145,6 +149,8 @@ ENV DO_NOT_TRACK=1 \
     KILO_TELEMETRY_LEVEL=off \
     MISE_USE_VERSIONS_HOST_TRACK=0 \
     MISE_DISABLE_UPDATE_WARNING=1 \
+    # Stop the npm wrapper that mise installs from running `mise reshim` after global installs.
+    MISE_SKIP_RESHIM=1 \
     SEMGREP_SEND_METRICS=off \
     SEMGREP_ENABLE_VERSION_CHECK=0
 COPY --from=uv /uv /uvx /usr/local/bin/
@@ -155,20 +161,22 @@ COPY --from=uv /uv /uvx /usr/local/bin/
 COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
 RUN mkdir /usr/local/lib/mise \
     && printf 'message = "The devtools image installs mise. To get a newer mise, use a newer image."\n' \
-       > /usr/local/lib/mise/mise-self-update-instructions.toml
+    > /usr/local/lib/mise/mise-self-update-instructions.toml
 COPY --from=mise-tools /out/bin/ /usr/local/bin/
+COPY --from=mise-tools /out/lib/node_modules/npm/ /usr/local/lib/node_modules/npm/
 COPY --from=python-tools /usr/local/lib/devtools/ /usr/local/lib/devtools/
 COPY --from=npm-tools /usr/local/lib/devtools/npm/ /usr/local/lib/devtools/npm/
 # The commands of the Python and Node tools go on PATH.
 RUN ln -s ../lib/devtools/ansible-lint/bin/ansible-lint \
-          ../lib/devtools/copier/bin/copier \
-          ../lib/devtools/pre-commit/bin/pre-commit \
-          ../lib/devtools/semgrep/bin/semgrep \
-          ../lib/devtools/semgrep/bin/pysemgrep \
-          ../lib/devtools/npm/node_modules/.bin/claude \
-          ../lib/devtools/npm/node_modules/.bin/copilot \
-          ../lib/devtools/npm/node_modules/.bin/devcontainer \
-          ../lib/devtools/npm/node_modules/.bin/kilo \
-          ../lib/devtools/npm/node_modules/.bin/openspec \
-          ../lib/devtools/npm/node_modules/.bin/style-dictionary \
-          /usr/local/bin/
+    ../lib/devtools/copier/bin/copier \
+    ../lib/devtools/pre-commit/bin/pre-commit \
+    ../lib/devtools/semgrep/bin/semgrep \
+    ../lib/devtools/semgrep/bin/pysemgrep \
+    ../lib/devtools/npm/node_modules/.bin/claude \
+    ../lib/devtools/npm/node_modules/.bin/copilot \
+    ../lib/devtools/npm/node_modules/.bin/devcontainer \
+    ../lib/devtools/npm/node_modules/.bin/kilo \
+    ../lib/devtools/npm/node_modules/.bin/openspec \
+    ../lib/devtools/npm/node_modules/.bin/style-dictionary \
+    /usr/local/bin/ \
+    && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
