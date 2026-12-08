@@ -35,7 +35,7 @@ Kind: documents. Reads: `README.md`, `Dockerfile`, `mise.toml`. Changes: `README
 Kind: other. Reads: `.github/workflows/image.yml`, `Dockerfile`. Changes: the body of the pull request.
 
 - [x] 5.1 Build the image of `origin/main` in a worktree of that commit and the image of the change, and give both sizes in the body of the pull request with the growth and the bound of 7,000,000,000 bytes (`docs/CLUSTER.md:80` of dan-petty/devops-cli). The Go tree is 244,338,457 bytes on linux/amd64, so the growth is about that. When the growth does not fit the bound, stop, comment the evidence on #256 and change nothing here.
-  - Verification: `$ docker history --human=false --format '{{.Size}}' devtools:test | awk '{ sum += $1 } END { print sum }'` prints the size of the image of the change, 244,338,457 bytes above the size of the image of `origin/main`
+  - Verification: `$ docker history --human=false --format '{{.Size}}' devtools:test | awk '{ sum += $1 } END { print sum }'` prints the size of the image of the change. The growth over the image of `origin/main` is near the 244,338,457 bytes of the Go tree, and the pull request body gives both sizes
 
 ## Criteria
 

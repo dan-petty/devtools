@@ -162,8 +162,9 @@ RUN mkdir /usr/local/lib/mise \
        > /usr/local/lib/mise/mise-self-update-instructions.toml
 COPY --from=mise-tools /out/bin/ /usr/local/bin/
 COPY --from=mise-tools /out/go/ /usr/local/go/
-# Put /usr/local/go/bin first on PATH so `go` finds its GOROOT without setting GOROOT (which would
-# override a repository's own mise Go toolchain), and keep GOTOOLCHAIN=local so `go` downloads none.
+# /usr/local/go/bin goes first on PATH. `go` finds its GOROOT from the path of its own file, so the
+# image sets no GOROOT: a global GOROOT overrides the tree of a Go that a repository installs with its
+# own mise.toml. GOTOOLCHAIN=local stops `go` from the download of a different toolchain.
 ENV PATH=/usr/local/go/bin:$PATH \
     GOTOOLCHAIN=local
 COPY --from=python-tools /usr/local/lib/devtools/ /usr/local/lib/devtools/
