@@ -20,10 +20,11 @@ See the proposal's Why. The facts of this checkout on 2026-12-08:
   in mise tool registry`), and the aqua backend has no package for it (`mise ls-remote
   aqua:guettli/konmon`: `registry not available: no aqua-registry found for guettli/konmon`). The
   `github:` backend is the only mise source.
-- Renovate writes the release tag, such as `v0.1.2`, for a `github:` tool of `mise.toml`, and its
-  job runs `mise lock` with `MISE_MINIMUM_RELEASE_AGE=0s` (the 2026-12-03 change that dropped the
-  `extractVersion` rule). A `mise lock` in a developer shell keeps the default 24-hour hold, so only
-  a release older than 24 hours locks there.
+- Renovate writes the release tag, such as `v0.1.2`, for a `github:` tool of `mise.toml`. The
+  archived change `openspec/changes/archive/2026-12-03-762-drop-the-extractversion-rule` states that
+  the Renovate job sets `MISE_MINIMUM_RELEASE_AGE=0s`. That setting is in the cluster, not in this
+  repository, so this change does not depend on it. A `mise lock` in a developer shell keeps the
+  default 24-hour hold, so only a release older than 24 hours locks there.
 
 ## Goals / Non-Goals
 
@@ -56,8 +57,7 @@ Non-Goals:
    - Rejected: pin the newest release `v0.1.10` (published 2026-12-08T06:08:14Z). Evidence: `mise
      lock` fails with `refusing to install github:guettli/konmon@0.1.10: minimum_release_age chose
      0.1.10 by a release older than the cutoff`, because the cutoff of this shell is
-     2026-12-07T17:55:39Z. `v0.1.1` locks now, and Renovate brings the newer releases, because its
-     job sets `MISE_MINIMUM_RELEASE_AGE=0s`.
+     2026-12-07T17:55:39Z. `v0.1.1` locks now, and Renovate brings the newer releases.
    - Rejected: the pin `0.1.1` without the `v`. Renovate writes the release tag for a `github:` tool,
      so the tag form is the form that its update keeps.
 
@@ -94,9 +94,9 @@ Non-Goals:
   no build fails** → `test/manifests.sh` fails the test job before the build, and the image test
   would fail too.
 - **The image grows by about 78,272,664 bytes, the size of the binary** → the runner smoke test of
-  dan-petty/devops-cli allows 7,000,000,000 bytes (`image-go-toolchain`), and the Trivy step of the
-  pull request run writes the size of the built image to its job summary (`test/trivy.sh`), so the
-  reviewer sees the growth before the merge.
+  dan-petty/devops-cli allows 7,000,000,000 bytes (`image-go-toolchain`), and the `test-image` action
+  (`.github/actions/test-image/action.yml`) writes `Image size (<platform>)` to the job summary of the
+  pull request run, so the reviewer sees the growth before the merge.
 - **Another pull request on the same four files at the same time** → the owner decision of
   2026-12-01 allows no two such pull requests. The tools of #240 (`pint`, `sloth`) and #256 (`go`)
   are in the tree, so their work has merged, and the blocking condition of the issue is gone.

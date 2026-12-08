@@ -20,8 +20,8 @@ Kind: manifests. Reads: `mise.toml`, `mise.lock`, `test/manifests.sh`. Changes: 
   the platforms `linux-arm64` and `linux-x64`, each with `checksum_source = "mise-versions"`, a
   sha256 checksum, `url_api`, and the URL
   `https://github.com/guettli/konmon/releases/download/v0.1.1/konmon-linux-arm64` or
-  `.../konmon-linux-amd64`. Keep every other field that `mise lock` writes for a `github` tool, such
-  as `provenance`. Keep `lockfile_version = 4`, and do not run `mise lock --upgrade`, which
+  `.../konmon-linux-amd64`. Keep every field that `mise lock` writes and add none by hand. For konmon
+  these are `checksum`, `checksum_source`, `url` and `url_api` for each platform. Keep `lockfile_version = 4`, and do not run `mise lock --upgrade`, which
   rewrites the whole file.
   - Verification: `$ mise install --locked github:guettli/konmon && mise exec -- konmon version` prints `v0.1.1`
   - Verification: the two checksums in the new block equal the two Linux lines of `checksums.txt` of release v0.1.1 of `guettli/konmon`
