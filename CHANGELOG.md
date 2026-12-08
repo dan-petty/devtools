@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.11.0](https://github.com/dan-petty/devtools/compare/v1.10.14...v1.11.0) (2026-12-08)
+
+
+### Features
+
+* **image:** add pint and sloth ([#271](https://github.com/dan-petty/devtools/issues/271)) ([0c85d6f](https://github.com/dan-petty/devtools/commit/0c85d6fff82d4adb1f3196a9a3def4381a054204)), closes [#240](https://github.com/dan-petty/devtools/issues/240)
+
+
+### Bug Fixes
+
+* **image:** increase mise download retries to 4 ([#270](https://github.com/dan-petty/devtools/issues/270)) ([58bb4db](https://github.com/dan-petty/devtools/commit/58bb4dbbe694d7fbf0047728a1b8fcdc9eafede0))
+
 ## [1.10.14](https://github.com/dan-petty/devtools/compare/v1.10.13...v1.10.14) (2026-12-07)
 
 
