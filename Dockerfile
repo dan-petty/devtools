@@ -37,7 +37,7 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
     && mkdir -p /out/bin \
     && for command in actionlint argo argocd cloudflared conftest gh gh-dash gitleaks golangci-lint \
          hadolint helm k9s kube-linter kubeconform kubectl kubectl-argo-rollouts kustomize \
-         minikube osv-scanner pluto polaris promtool pv-migrate tfcmt tflint tofu trivy tuicr untt \
+         minikube osv-scanner pint pluto polaris promtool pv-migrate sloth tfcmt tflint tofu trivy tuicr untt \
          vale weaver yq zizmor; do \
          install -m 0755 "$(mise which "$command")" "/out/bin/$command" || exit 1; \
        done \

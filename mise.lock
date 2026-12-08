@@ -419,6 +419,23 @@ checksum_source = "mise-versions"
 url = "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64"
 url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/726165286"
 
+[[tools.pint]]
+version = "0.90.0"
+backend = "aqua:cloudflare/pint"
+specifiers = ["0.90.0"]
+
+[tools.pint."platforms.linux-arm64"]
+checksum = "sha256:fa6b05c512141b47cd2e31d3228cf152e92a2098346343ff8de62afd2cb2f8a3"
+checksum_source = "mise-versions"
+url = "https://github.com/cloudflare/pint/releases/download/v0.90.0/pint-0.90.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/cloudflare/pint/releases/assets/736150602"
+
+[tools.pint."platforms.linux-x64"]
+checksum = "sha256:4e95393165f88310968890630d585b419d560d52f116fa27ca8c787c7c368876"
+checksum_source = "mise-versions"
+url = "https://github.com/cloudflare/pint/releases/download/v0.90.0/pint-0.90.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/cloudflare/pint/releases/assets/736150535"
+
 [[tools.pluto]]
 version = "5.24.6"
 backend = "aqua:FairwindsOps/pluto"
@@ -469,6 +486,23 @@ checksum = "sha256:68727009472a2c02e1ff7f062fd5b3e637285bffc8fc2d340c76fb449d6e0
 checksum_source = "mise-versions"
 url = "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/prometheus/prometheus/releases/assets/713900575"
+
+[[tools.sloth]]
+version = "0.16.0"
+backend = "aqua:slok/sloth"
+specifiers = ["0.16.0"]
+
+[tools.sloth."platforms.linux-arm64"]
+checksum = "sha256:7b570c465df3cc997e744dfcfcea83c3559bba6b12f4d6165994925419cbb41c"
+checksum_source = "mise-versions"
+url = "https://github.com/slok/sloth/releases/download/v0.16.0/sloth-linux-arm64"
+url_api = "https://api.github.com/repos/slok/sloth/releases/assets/388523785"
+
+[tools.sloth."platforms.linux-x64"]
+checksum = "sha256:1cecaa50853abbb3669a928612b523df8174d258ea6f2a3c8f048e5fc5af90b2"
+checksum_source = "mise-versions"
+url = "https://github.com/slok/sloth/releases/download/v0.16.0/sloth-linux-amd64"
+url_api = "https://api.github.com/repos/slok/sloth/releases/assets/388523724"
 
 [[tools.tflint]]
 version = "0.66.0"
