@@ -78,7 +78,7 @@ jobs:
   test:
     name: Build, test and scan (linux/amd64)
     needs: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: read # Check out the repository.
@@ -99,7 +99,7 @@ jobs:
     name: Build, test and scan (linux/arm64)
     needs: release
     if: ${{ needs.release.outputs.version != '' }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     permissions:
       contents: read # Check out the repository.
