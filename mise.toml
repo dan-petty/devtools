@@ -20,7 +20,7 @@ gh = "2.106.1"
 # OpenTelemetry Weaver, the CLI of the semantic conventions.
 "github:open-telemetry/weaver" = "v0.29.0"
 # pv-migrate copies the data of a claim for `devops k8s volume move` of dan-petty/devops-cli.
-"github:utkuozdemir/pv-migrate" = "3.8.1"
+"github:utkuozdemir/pv-migrate" = "v3.9.0"
 # tfcmt posts the plan of OpenTofu as one comment on a pull request. It has no short name in the
 # registry, so the key names the aqua package.
 "aqua:suzuki-shunsuke/tfcmt" = "4.14.21"
