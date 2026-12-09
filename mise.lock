@@ -37,21 +37,21 @@ url = "https://github.com/argoproj/argo-workflows/releases/download/v4.1.7/argo-
 url_api = "https://api.github.com/repos/argoproj/argo-workflows/releases/assets/792181839"
 
 [[tools.argo-rollouts]]
-version = "1.10.2"
+version = "1.11.0"
 backend = "aqua:argoproj/argo-rollouts"
-specifiers = ["1.10.2"]
+specifiers = ["1.11.0"]
 
 [tools.argo-rollouts."platforms.linux-arm64"]
-checksum = "sha256:b2d414abbdde815f2985c26f58c8461c7949b253e4c23a83737817af34b3be70"
+checksum = "sha256:e8eabd941bf3322368b94421afcfbedd4a1ea54330e242759a5d0ecc60892d7a"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-rollouts/releases/download/v1.10.2/kubectl-argo-rollouts-linux-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-rollouts/releases/assets/709992889"
+url = "https://github.com/argoproj/argo-rollouts/releases/download/v1.11.0/kubectl-argo-rollouts-linux-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-rollouts/releases/assets/855162255"
 
 [tools.argo-rollouts."platforms.linux-x64"]
-checksum = "sha256:355d62379d787a778f92903ce0b2fc1c1f4999d790d829370b6f1854a55f1cf9"
+checksum = "sha256:92df089d553c103842471212928b4f041619f0e6efbe86ebdf3f53298b6f41c6"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-rollouts/releases/download/v1.10.2/kubectl-argo-rollouts-linux-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-rollouts/releases/assets/709992879"
+url = "https://github.com/argoproj/argo-rollouts/releases/download/v1.11.0/kubectl-argo-rollouts-linux-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-rollouts/releases/assets/855162251"
 
 [[tools.argocd]]
 version = "3.6.4"
@@ -254,20 +254,20 @@ checksum = "sha256:174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88ff
 url = "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz"
 
 [[tools.golangci-lint]]
-version = "2.15.0"
+version = "2.16.0"
 backend = "aqua:golangci/golangci-lint"
-specifiers = ["2.15.0"]
+specifiers = ["2.16.0"]
 
 [tools.golangci-lint."platforms.linux-arm64"]
-checksum = "sha256:b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998"
-url = "https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/647132775"
+checksum = "sha256:528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066"
+url = "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/855358713"
 provenance = "github-attestations"
 
 [tools.golangci-lint."platforms.linux-x64"]
-checksum = "sha256:9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea"
-url = "https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/647132535"
+checksum = "sha256:9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758"
+url = "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/855358433"
 provenance = "github-attestations"
 
 [[tools.hadolint]]
