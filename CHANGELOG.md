@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.4](https://github.com/dan-petty/devtools/compare/v1.11.3...v1.11.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** Refresh pip-compile outputs ([#289](https://github.com/dan-petty/devtools/issues/289)) ([3570b37](https://github.com/dan-petty/devtools/commit/3570b3717c3aa36bb52f36853624ae69588745be))
+* **deps:** update github:utkuozdemir/pv-migrate to v3.9.0 ([#288](https://github.com/dan-petty/devtools/issues/288)) ([0f40c25](https://github.com/dan-petty/devtools/commit/0f40c259891809fca60412a5913e7f667816d266))
+* **deps:** update kubectl to v1.37.4 ([#287](https://github.com/dan-petty/devtools/issues/287)) ([61aa54f](https://github.com/dan-petty/devtools/commit/61aa54f1e9f387b8cc3fe88b77de8d750026eadd))
+
 ## [1.11.3](https://github.com/dan-petty/devtools/compare/v1.11.2...v1.11.3) (2026-12-08)
 
 
