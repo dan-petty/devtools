@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.7](https://github.com/dan-petty/devtools/compare/v1.11.6...v1.11.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update semgrep to v1.189.0 ([#299](https://github.com/dan-petty/devtools/issues/299)) ([6284b72](https://github.com/dan-petty/devtools/commit/6284b72a3a7368a43ea94bf098e971efcf0e1876))
+
 ## [1.11.6](https://github.com/dan-petty/devtools/compare/v1.11.5...v1.11.6) (2026-12-09)
 
 
