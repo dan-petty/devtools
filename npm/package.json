@@ -5,7 +5,7 @@
     "@anthropic-ai/claude-code": "2.1.337",
     "@devcontainers/cli": "0.92.0",
     "@fission-ai/openspec": "2.3.0",
-    "@github/copilot": "1.0.123",
+    "@github/copilot": "1.0.124",
     "@kilocode/cli": "7.8.40",
     "style-dictionary": "5.8.0"
   },
@@ -15,7 +15,7 @@
       "glob": "15.0.3",
       "minimatch": "11.0.12"
     },
-    "tar": "8.1.5"
+    "tar": "8.1.6"
   },
   "allowScripts": {
     "@anthropic-ai/claude-code": true
