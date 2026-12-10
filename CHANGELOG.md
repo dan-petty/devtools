@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/dan-petty/devtools/compare/v1.11.9...v1.12.0) (2026-12-10)
+
+
+### Features
+
+* **deps:** enable GitHub auto-merge for Renovate PRs ([#307](https://github.com/dan-petty/devtools/issues/307)) ([3374a32](https://github.com/dan-petty/devtools/commit/3374a323562d93d5659da814eda2c714315b7ebd))
+
 ## [1.11.9](https://github.com/dan-petty/devtools/compare/v1.11.8...v1.11.9) (2026-12-10)
 
 
