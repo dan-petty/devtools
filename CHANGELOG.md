@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.3](https://github.com/dan-petty/devtools/compare/v1.12.2...v1.12.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update gh to v2.107.0 ([#314](https://github.com/dan-petty/devtools/issues/314)) ([7ee7e20](https://github.com/dan-petty/devtools/commit/7ee7e2043e1742e286005057021f8a3069441e4b))
+
 ## [1.12.2](https://github.com/dan-petty/devtools/compare/v1.12.1...v1.12.2) (2026-12-10)
 
 
