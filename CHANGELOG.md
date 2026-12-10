@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.9](https://github.com/dan-petty/devtools/compare/v1.11.8...v1.11.9) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update tar to v8.1.7 ([#305](https://github.com/dan-petty/devtools/issues/305)) ([0a338ed](https://github.com/dan-petty/devtools/commit/0a338ed293b54d9831f9c6ac39d6b8bb04d02978))
+
 ## [1.11.8](https://github.com/dan-petty/devtools/compare/v1.11.7...v1.11.8) (2026-12-10)
 
 
