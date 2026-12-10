@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.12.2](https://github.com/dan-petty/devtools/compare/v1.12.1...v1.12.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update @anthropic-ai/claude-code to v2.1.341 ([#311](https://github.com/dan-petty/devtools/issues/311)) ([cc5c82b](https://github.com/dan-petty/devtools/commit/cc5c82b76f2ac8e05eef7675cee1b78f4d146ab6))
+* **deps:** update astral-sh/uv Docker tag to v0.13.14 ([#312](https://github.com/dan-petty/devtools/issues/312)) ([10b2d32](https://github.com/dan-petty/devtools/commit/10b2d322ebb3c2f2d52c0f37e48aebd4b4b0b296))
+
 ## [1.12.1](https://github.com/dan-petty/devtools/compare/v1.12.0...v1.12.1) (2026-12-10)
 
 
