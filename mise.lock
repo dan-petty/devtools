@@ -450,37 +450,37 @@ url = "https://github.com/cloudflare/pint/releases/download/v0.90.0/pint-0.90.0-
 url_api = "https://api.github.com/repos/cloudflare/pint/releases/assets/736150535"
 
 [[tools.pluto]]
-version = "5.24.6"
+version = "5.24.7"
 backend = "aqua:FairwindsOps/pluto"
-specifiers = ["5.24.6"]
+specifiers = ["5.24.7"]
 
 [tools.pluto."platforms.linux-arm64"]
-checksum = "sha256:6e6bc150cf89ca4b10003c24fe01bb3f3dcc9babe9fe370da14003444c194898"
-url = "https://github.com/FairwindsOps/pluto/releases/download/v5.24.6/pluto_5.24.6_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/pluto/releases/assets/791634945"
+checksum = "sha256:339a176929daf16db03be4fe0a397b3dd52984bbc29bfaac89bb295199462a4c"
+url = "https://github.com/FairwindsOps/pluto/releases/download/v5.24.7/pluto_5.24.7_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/pluto/releases/assets/860578440"
 provenance = "cosign"
 
 [tools.pluto."platforms.linux-x64"]
-checksum = "sha256:e0c9517bb6fd3c7d5062432e538593195c7f73a477736a5f48760f171cc4b78e"
-url = "https://github.com/FairwindsOps/pluto/releases/download/v5.24.6/pluto_5.24.6_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/pluto/releases/assets/791635068"
+checksum = "sha256:32893d46f2af9de39c124e09be8ab64bfbe36479c672fd4528b304907e7df7cb"
+url = "https://github.com/FairwindsOps/pluto/releases/download/v5.24.7/pluto_5.24.7_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/pluto/releases/assets/860578412"
 provenance = "cosign"
 
 [[tools.polaris]]
-version = "10.2.7"
+version = "10.2.8"
 backend = "aqua:FairwindsOps/polaris"
-specifiers = ["10.2.7"]
+specifiers = ["10.2.8"]
 
 [tools.polaris."platforms.linux-arm64"]
-checksum = "sha256:8ea41fc82399d19e784155cec5962d2924ba0b2aee3f929d9a515548b916571e"
-url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.7/polaris_10.2.7_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/791638869"
+checksum = "sha256:e1f714fa60565abfcf6bb1327e7c19e5dcb4e9f0e50ea37f939dd1945eceda83"
+url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.8/polaris_10.2.8_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/860592545"
 provenance = "cosign"
 
 [tools.polaris."platforms.linux-x64"]
-checksum = "sha256:ff861fcadb56563dbe7524835384bb4c5813c913ffa3fbe081e4fd1b6037fe81"
-url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.7/polaris_10.2.7_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/791638870"
+checksum = "sha256:a7770afb70a7993c18aed0df75dbc39520c643bb57d38df5182534cf3d202b35"
+url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.8/polaris_10.2.8_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/860592438"
 provenance = "cosign"
 
 [[tools.promtool]]
