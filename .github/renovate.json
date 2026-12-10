@@ -22,7 +22,8 @@
   "platformCommit": "enabled",
   "automerge": true,
   "automergeType": "pr",
-  "platformAutomerge": false,
+  "automergeStrategy": "squash",
+  "platformAutomerge": true,
   "prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{notes}}}{{{changelogs}}}{{{configDescription}}}",
   "dependencyDashboard": {
     "enabled": true,
@@ -42,7 +43,8 @@
     "separateMajorMinor": false,
     "automerge": true,
     "automergeType": "pr",
-    "platformAutomerge": false,
+    "automergeStrategy": "squash",
+    "platformAutomerge": true,
     "reviewers": ["dan-petty"]
   },
   "lockFileMaintenance": {
@@ -87,11 +89,12 @@
       "groupName": "pre-commit hooks"
     },
     {
-      "description": "Every update merges itself after all of its checks pass.",
+      "description": "Every update enables GitHub native squash auto-merge so GitHub merges the pull request once the required checks of main pass.",
       "matchPackageNames": ["*"],
       "automerge": true,
       "automergeType": "pr",
-      "platformAutomerge": false,
+      "automergeStrategy": "squash",
+      "platformAutomerge": true,
       "reviewers": ["dan-petty"]
     },
     {
