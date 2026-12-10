@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.8](https://github.com/dan-petty/devtools/compare/v1.11.7...v1.11.8) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update argocd to v3.6.6 ([#303](https://github.com/dan-petty/devtools/issues/303)) ([01bdb50](https://github.com/dan-petty/devtools/commit/01bdb50a8266d4c28015d5672075a30afa09153d))
+
 ## [1.11.7](https://github.com/dan-petty/devtools/compare/v1.11.6...v1.11.7) (2026-12-09)
 
 
