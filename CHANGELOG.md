@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.6](https://github.com/dan-petty/devtools/compare/v1.12.5...v1.12.6) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update @github/copilot to v1.0.125 ([#320](https://github.com/dan-petty/devtools/issues/320)) ([7291514](https://github.com/dan-petty/devtools/commit/72915143ff3d13ed0fc77cca6afa452db0d6d8ec))
+
 ## [1.12.5](https://github.com/dan-petty/devtools/compare/v1.12.4...v1.12.5) (2026-12-11)
 
 
