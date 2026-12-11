@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.4](https://github.com/dan-petty/devtools/compare/v1.12.3...v1.12.4) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update promtool to v3.17.0 ([#316](https://github.com/dan-petty/devtools/issues/316)) ([c78cdde](https://github.com/dan-petty/devtools/commit/c78cdde66df75ceeb7205bc5c33795db1d0c350f))
+
 ## [1.12.3](https://github.com/dan-petty/devtools/compare/v1.12.2...v1.12.3) (2026-12-10)
 
 
