@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.13.0](https://github.com/dan-petty/devtools/compare/v1.12.7...v1.13.0) (2026-12-11)
+
+
+### Features
+
+* **image:** add commitizen ([#327](https://github.com/dan-petty/devtools/issues/327)) ([8b18fc5](https://github.com/dan-petty/devtools/commit/8b18fc50878e262cf13a83762a307a0cf54ba20a)), closes [#260](https://github.com/dan-petty/devtools/issues/260)
+
+
+### Bug Fixes
+
+* **image:** add konmon, which devops k8s doctor needs ([#328](https://github.com/dan-petty/devtools/issues/328)) ([17b2cef](https://github.com/dan-petty/devtools/commit/17b2cef933759aee5fb0f059d43bcb723e34ef5e))
+
 ## [1.12.7](https://github.com/dan-petty/devtools/compare/v1.12.6...v1.12.7) (2026-12-11)
 
 
