@@ -73,6 +73,7 @@ run golangci-lint --version
 run hadolint --version
 run helm version
 run k9s version --short
+run konmon version
 run kube-linter version
 run kubeconform -v
 run kubectl version --client

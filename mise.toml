@@ -13,6 +13,8 @@ conftest = "0.71.1"
 gh = "2.107.0"
 "github:agavra/tuicr" = "v0.30.0"
 "github:dlvhdr/gh-dash" = "4.27.0"
+# konmon runs the orphaned check of `devops k8s doctor` of dan-petty/devops-cli.
+"github:guettli/konmon" = "v0.1.1"
 "github:helm-unittest/helm-unittest" = "v1.3.0"
 # The maintained fork of actionlint, which knows the current runner labels. The registry
 # name `actionlint` is the upstream rhysd/actionlint, which has had no release since 1.7.12.
