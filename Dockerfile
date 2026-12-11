@@ -38,8 +38,8 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
     && mkdir -p /out/bin \
     && for command in actionlint argo argocd cloudflared conftest gh gh-dash gitleaks go \
          golangci-lint hadolint helm k9s kube-linter kubeconform kubectl kubectl-argo-rollouts \
-         kustomize minikube osv-scanner pint pluto polaris promtool pv-migrate sloth tfcmt tflint \
-         tofu trivy tuicr untt vale weaver yq zizmor; do \
+         kustomize lychee minikube osv-scanner pint pluto polaris promtool pv-migrate rumdl sloth \
+         tfcmt tflint tofu trivy tuicr untt vale weaver yq zizmor; do \
          case $command in \
            go) cp -a "$(mise where go)" "/out/$command" ;; \
            *) install -m 0755 "$(mise which "$command")" "/out/bin/$command" ;; \
