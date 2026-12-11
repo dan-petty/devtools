@@ -5,7 +5,7 @@
 Kind: manifests. Reads: `mise.toml`, `mise.lock`, `test/manifests.sh`. Changes: `mise.toml`,
 `mise.lock`.
 
-- [ ] 1.1 In the `[tools]` table of `mise.toml`, add these two lines between
+- [x] 1.1 In the `[tools]` table of `mise.toml`, add these two lines between
   `"github:dlvhdr/gh-dash" = "4.27.0"` (line 15) and `"github:helm-unittest/helm-unittest" =
   "v1.3.0"` (line 16), in the alphabetical place of the backend keys:
 
@@ -30,7 +30,7 @@ Kind: manifests. Reads: `mise.toml`, `mise.lock`, `test/manifests.sh`. Changes: 
 
 Kind: manifests. Reads: `Dockerfile`, `mise.toml`, `test/manifests.sh`. Changes: `Dockerfile`.
 
-- [ ] 2.1 In the copy loop of the `mise-tools` stage (`Dockerfile:39-42`), add `konmon` between `k9s`
+- [x] 2.1 In the copy loop of the `mise-tools` stage (`Dockerfile:39-42`), add `konmon` between `k9s`
   and `kube-linter`, and replace the four lines of the list with these four lines, the first one
   indented 4 spaces and the others 9 spaces, each at most 100 characters, because the word `konmon`
   takes the line that holds `k9s` past that length otherwise:
@@ -50,7 +50,7 @@ Kind: manifests. Reads: `Dockerfile`, `mise.toml`, `test/manifests.sh`. Changes:
 
 Kind: test-only edits. Reads: `test/tools.sh`, `test/tools.Dockerfile`. Changes: `test/tools.sh`.
 
-- [ ] 3.1 In the block `# The tools of mise.lock` of `test/tools.sh`, add `run konmon version`
+- [x] 3.1 In the block `# The tools of mise.lock` of `test/tools.sh`, add `run konmon version`
   between `run k9s version --short` (line 75) and `run kube-linter version` (line 76), in the
   alphabetical place of the block.
   - Verification: `$ docker buildx build --tag devtools:test --load . && docker buildx build --builder default --no-cache --output type=cacheonly --build-arg DEVTOOLS=devtools:test --file test/tools.Dockerfile test` exits 0 and its log holds the line `+ konmon version`
