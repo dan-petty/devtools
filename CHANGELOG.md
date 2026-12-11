@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.12.7](https://github.com/dan-petty/devtools/compare/v1.12.6...v1.12.7) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#323](https://github.com/dan-petty/devtools/issues/323)) ([1cd88e8](https://github.com/dan-petty/devtools/commit/1cd88e89a903221809f9d92d53975749211404f2))
+* **deps:** Refresh pip-compile outputs ([#324](https://github.com/dan-petty/devtools/issues/324)) ([08f01d8](https://github.com/dan-petty/devtools/commit/08f01d847f7ddb02ca33ebfea88b671d3fc1c3d7))
+
 ## [1.12.6](https://github.com/dan-petty/devtools/compare/v1.12.5...v1.12.6) (2026-12-11)
 
 
