@@ -140,6 +140,7 @@ run mise --version
 run uv --version
 run uvx --version
 run ansible-lint --version
+run cz version
 run copier --version
 run pre-commit --version
 # With no network, the version check of semgrep waits 98 s for its timeout.
