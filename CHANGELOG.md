@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.3](https://github.com/dan-petty/devtools/compare/v1.13.2...v1.13.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update container images ([#334](https://github.com/dan-petty/devtools/issues/334)) ([cea2e33](https://github.com/dan-petty/devtools/commit/cea2e3314673d8ffcd0bd6f690e08fb510210947))
+* **deps:** update github:guettli/konmon to v0.1.26 ([#335](https://github.com/dan-petty/devtools/issues/335)) ([4244cf0](https://github.com/dan-petty/devtools/commit/4244cf0ab8d522a3acc6eaa9763e1f3cf2fe17f8))
+
 ## [1.13.2](https://github.com/dan-petty/devtools/compare/v1.13.1...v1.13.2) (2026-12-12)
 
 
