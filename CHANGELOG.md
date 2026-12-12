@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.1](https://github.com/dan-petty/devtools/compare/v1.13.0...v1.13.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update @fission-ai/openspec to v2.4.0 ([#330](https://github.com/dan-petty/devtools/issues/330)) ([fcafad0](https://github.com/dan-petty/devtools/commit/fcafad0039636c35b433e2ff31e635bc0b144998))
+* **deps:** update tools ([#329](https://github.com/dan-petty/devtools/issues/329)) ([b07437c](https://github.com/dan-petty/devtools/commit/b07437c2aaf1cb2149e96492ed1404886e5abb25))
+
 ## [1.13.0](https://github.com/dan-petty/devtools/compare/v1.12.7...v1.13.0) (2026-12-11)
 
 
