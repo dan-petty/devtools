@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.4](https://github.com/dan-petty/devtools/compare/v1.13.3...v1.13.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update github:agavra/tuicr to v0.31.0 ([#338](https://github.com/dan-petty/devtools/issues/338)) ([e82cecc](https://github.com/dan-petty/devtools/commit/e82cecc5405a7d7cad58fd508b44b3ec977d210e))
+* **deps:** update github:guettli/konmon to v0.1.27 ([#337](https://github.com/dan-petty/devtools/issues/337)) ([41ea2c4](https://github.com/dan-petty/devtools/commit/41ea2c403c2da5e50ef2ca498d1ddda579a1ea59))
+
 ## [1.13.3](https://github.com/dan-petty/devtools/compare/v1.13.2...v1.13.3) (2026-12-12)
 
 
