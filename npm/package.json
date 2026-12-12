@@ -2,7 +2,7 @@
   "private": true,
   "description": "The Node tools of the devtools image. The image installs them with npm ci --ignore-scripts.",
   "dependencies": {
-    "@anthropic-ai/claude-code": "2.1.341",
+    "@anthropic-ai/claude-code": "2.1.346",
     "@devcontainers/cli": "0.92.0",
     "@fission-ai/openspec": "2.4.0",
     "@github/copilot": "1.0.125",
