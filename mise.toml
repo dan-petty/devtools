@@ -14,7 +14,7 @@ gh = "2.107.0"
 "github:agavra/tuicr" = "v0.30.0"
 "github:dlvhdr/gh-dash" = "4.27.0"
 # konmon runs the orphaned check of `devops k8s doctor` of dan-petty/devops-cli.
-"github:guettli/konmon" = "v0.1.1"
+"github:guettli/konmon" = "v0.1.25"
 "github:helm-unittest/helm-unittest" = "v1.3.0"
 # The maintained fork of actionlint, which knows the current runner labels. The registry
 # name `actionlint` is the upstream rhysd/actionlint, which has had no release since 1.7.12.
@@ -46,7 +46,7 @@ pint = "0.90.0"
 pluto = "5.24.7"
 polaris = "10.2.8"
 promtool = "3.17.0"
-rumdl = "0.4.1"
+rumdl = "v0.4.2"
 sloth = "0.16.0"
 tflint = "0.66.0"
 trivy = "0.77.0"
