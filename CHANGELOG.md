@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0](https://github.com/dan-petty/devtools/compare/v1.13.9...v1.14.0) (2026-12-13)
+
+
+### Features
+
+* **image:** add check-jsonschema ([#351](https://github.com/dan-petty/devtools/issues/351)) ([e4bc0a0](https://github.com/dan-petty/devtools/commit/e4bc0a0d4aa510367943be418e83011f19f5af8f)), closes [#350](https://github.com/dan-petty/devtools/issues/350)
+
 ## [1.13.9](https://github.com/dan-petty/devtools/compare/v1.13.8...v1.13.9) (2026-12-13)
 
 
