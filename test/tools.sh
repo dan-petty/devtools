@@ -141,6 +141,7 @@ run mise --version
 run uv --version
 run uvx --version
 run ansible-lint --version
+run check-jsonschema --version
 run cz version
 run copier --version
 run pre-commit --version
