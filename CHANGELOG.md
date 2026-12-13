@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.9](https://github.com/dan-petty/devtools/compare/v1.13.8...v1.13.9) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** update yq to v4.55.1 ([#346](https://github.com/dan-petty/devtools/issues/346)) ([d0bfe0b](https://github.com/dan-petty/devtools/commit/d0bfe0b8199637fe0aa71e7e39b12100b78bb9b8))
+
 ## [1.13.8](https://github.com/dan-petty/devtools/compare/v1.13.7...v1.13.8) (2026-12-13)
 
 
