@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.8](https://github.com/dan-petty/devtools/compare/v1.13.7...v1.13.8) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** Refresh pip-compile outputs ([#347](https://github.com/dan-petty/devtools/issues/347)) ([b0c4e27](https://github.com/dan-petty/devtools/commit/b0c4e2789cc3c514ce0a43153db344083ae8e01d))
+
 ## [1.13.7](https://github.com/dan-petty/devtools/compare/v1.13.6...v1.13.7) (2026-12-13)
 
 
