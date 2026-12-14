@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.5](https://github.com/dan-petty/devtools/compare/v1.14.4...v1.14.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update tools ([#365](https://github.com/dan-petty/devtools/issues/365)) ([6d010db](https://github.com/dan-petty/devtools/commit/6d010db019908bf97f82703c6c8bd9bfa56b4611))
+
 ## [1.14.4](https://github.com/dan-petty/devtools/compare/v1.14.3...v1.14.4) (2026-12-14)
 
 
