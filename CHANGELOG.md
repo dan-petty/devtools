@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.6](https://github.com/dan-petty/devtools/compare/v1.14.5...v1.14.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update @anthropic-ai/claude-code to v2.1.347 ([#368](https://github.com/dan-petty/devtools/issues/368)) ([8493d64](https://github.com/dan-petty/devtools/commit/8493d64152976f623ce6ee85d5b5aca0dddcee5a))
+
 ## [1.14.5](https://github.com/dan-petty/devtools/compare/v1.14.4...v1.14.5) (2026-12-14)
 
 
