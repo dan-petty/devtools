@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.0](https://github.com/dan-petty/devtools/compare/v1.14.6...v1.15.0) (2026-12-15)
+
+
+### Features
+
+* **docs:** publish Vue/Hummingbird GitHub Pages site ([#371](https://github.com/dan-petty/devtools/issues/371)) ([80e9eaa](https://github.com/dan-petty/devtools/commit/80e9eaa3b727c59f7ff7d69e6abbe4fe87e3584f))
+
 ## [1.14.6](https://github.com/dan-petty/devtools/compare/v1.14.5...v1.14.6) (2026-12-14)
 
 
