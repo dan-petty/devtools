@@ -4,7 +4,7 @@
   "dependencies": {
     "@anthropic-ai/claude-code": "2.1.349",
     "@conventional-commits/parser": "0.4.1",
-    "@devcontainers/cli": "0.92.0",
+    "@devcontainers/cli": "0.93.0",
     "@fission-ai/openspec": "2.4.1",
     "@github/copilot": "1.0.128",
     "@kilocode/cli": "7.9.0",
