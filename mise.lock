@@ -71,21 +71,21 @@ url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.7/argocd-linux
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/886422919"
 
 [[tools.cloudflared]]
-version = "2026.12.0"
+version = "2026.12.1"
 backend = "aqua:cloudflare/cloudflared"
-specifiers = ["2026.12.0"]
+specifiers = ["2026.12.1"]
 
 [tools.cloudflared."platforms.linux-arm64"]
-checksum = "sha256:113022beb797eb4bb1fa4a32f451aac7ea013dbfad1a55ee22b59c424bf2d373"
+checksum = "sha256:b577984c074b37547753266775915340caf31b43893d26f62093bec172b89ae9"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-arm64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827676377"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.1/cloudflared-linux-arm64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/892153385"
 
 [tools.cloudflared."platforms.linux-x64"]
-checksum = "sha256:55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef"
+checksum = "sha256:0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-amd64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827675516"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.1/cloudflared-linux-amd64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/892152698"
 
 [[tools.conftest]]
 version = "0.71.1"
@@ -156,21 +156,21 @@ url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.27.0/gh-dash_v4.27
 url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/814302918"
 
 [[tools."github:guettli/konmon"]]
-version = "0.1.97"
+version = "0.1.104"
 backend = "github:guettli/konmon"
-specifiers = ["v0.1.97"]
+specifiers = ["v0.1.104"]
 
 [tools."github:guettli/konmon"."platforms.linux-arm64"]
-checksum = "sha256:154833c69752c018d10ab997ec31b061c7710e8c2aee0ba598ce2eb34d6f2720"
+checksum = "sha256:0c6bb46c52dc036dd33bef2b5d02fbe1ddec72adaef3a1c418f0497fa1065680"
 checksum_source = "mise-versions"
-url = "https://github.com/guettli/konmon/releases/download/v0.1.97/konmon-linux-arm64"
-url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/889560425"
+url = "https://github.com/guettli/konmon/releases/download/v0.1.104/konmon-linux-arm64"
+url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/892747957"
 
 [tools."github:guettli/konmon"."platforms.linux-x64"]
-checksum = "sha256:c0ce050dc4190f304569015d38bbc116f5f57f887efe0f8edfec9cd8a50a2bc1"
+checksum = "sha256:5f77750e0df012c72d4224e80b8c37a42eacd5ff27b00a757a650f060a66ae13"
 checksum_source = "mise-versions"
-url = "https://github.com/guettli/konmon/releases/download/v0.1.97/konmon-linux-amd64"
-url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/889560417"
+url = "https://github.com/guettli/konmon/releases/download/v0.1.104/konmon-linux-amd64"
+url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/892747952"
 
 [[tools."github:helm-unittest/helm-unittest"]]
 version = "1.3.0"
