@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.16.0](https://github.com/dan-petty/devtools/compare/v1.15.11...v1.16.0) (2026-12-16)
+
+
+### Features
+
+* **image:** add the conventional-commits parser ([#403](https://github.com/dan-petty/devtools/issues/403)) ([b8a8838](https://github.com/dan-petty/devtools/commit/b8a8838a838be4df225a7bf84c5924180059d852))
+
+
+### Bug Fixes
+
+* **deps:** update container images ([#404](https://github.com/dan-petty/devtools/issues/404)) ([05d84e6](https://github.com/dan-petty/devtools/commit/05d84e69ef3d7bd90a82f8dcb5845976c41d98ee))
+* **deps:** update github:guettli/konmon to v0.1.84 ([#405](https://github.com/dan-petty/devtools/issues/405)) ([170ca01](https://github.com/dan-petty/devtools/commit/170ca010605747abaceb170d445344b9b1940c1f))
+
 ## [1.15.11](https://github.com/dan-petty/devtools/compare/v1.15.10...v1.15.11) (2026-12-16)
 
 
