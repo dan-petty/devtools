@@ -6,9 +6,9 @@
     "@conventional-commits/parser": "0.4.1",
     "@devcontainers/cli": "0.92.0",
     "@fission-ai/openspec": "2.4.1",
-    "@github/copilot": "1.0.127",
+    "@github/copilot": "1.0.128",
     "@kilocode/cli": "7.9.0",
-    "style-dictionary": "5.8.0"
+    "style-dictionary": "5.8.1"
   },
   "overrides": {
     "cross-spawn": "8.0.0",
