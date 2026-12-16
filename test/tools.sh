@@ -155,6 +155,32 @@ run kilo --version
 run devcontainer --version
 run openspec --version
 run style-dictionary --version
+# @conventional-commits/parser is a library, so it has no command to run. release-please reads each
+# squash title with it, and a job that checks a title imports it from the node_modules folder of the
+# image. The test imports it as such a job does, by its name with the folder as the working
+# directory. The version of node_modules must be the version that package.json pins, a valid title
+# must parse, and a bad title must fail.
+parser_check='
+import("@conventional-commits/parser").then(({ parser }) => {
+  const name = "@conventional-commits/parser";
+  const pinned = require("./package.json").dependencies[name];
+  const installed = require(name + "/package.json").version;
+  if (installed !== pinned) {
+    throw new Error(name + " is " + installed + ", and package.json pins " + pinned);
+  }
+  parser("feat(api)!: add the endpoint");
+  let refused = false;
+  try {
+    parser("bad title");
+  } catch {
+    refused = true;
+  }
+  if (!refused) {
+    throw new Error("the parser accepted the title: bad title");
+  }
+});
+'
+(cd /usr/local/lib/devtools/npm && run node -e "$parser_check")
 
 # The state of the image. apt keeps the automatic mark of each dependency, so that
 # `apt-get autoremove` can find the packages that no package needs. Most packages of the image are

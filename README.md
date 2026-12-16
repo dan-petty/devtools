@@ -96,12 +96,14 @@ Each Python tool has a virtual environment of its own in `/usr/local/lib/devtool
 
 The Node tools are in `/usr/local/lib/devtools/npm`. `npm ci --ignore-scripts` checks the sha512 of each package and runs no install script. npm installs only the native package of the build platform from the optional dependencies of a package. Then `npm rebuild` runs one install script, that of Claude Code, which `allowScripts` in `npm/package.json` approves. The script links the native binary of the platform in place of the placeholder of the `claude` command. Kilo has an install script too, which `allowScripts` does not approve: the `kilo` launcher finds the native package in `node_modules` and needs no script. The image holds the `x64` and the `x64-baseline` native packages of Kilo on `linux/amd64`, about 320 MB each.
 
+`@conventional-commits/parser` is a library with no command, so the last stage links nothing of it into `/usr/local/bin`. release-please reads each squash title with this parser, and a job that checks a title imports the parser from the image. Link `/usr/local/lib/devtools/npm/node_modules` to `node_modules` in the checkout of the job: Node reads `NODE_PATH` for `require` only, not for `import`. `test/tools.sh` imports the parser from that folder, checks that it has the version that `npm/package.json` pins, and checks that it parses a valid title and refuses a bad title.
+
 ## Change a tool
 
 - **apt**: add the package to the apt step of the `Dockerfile` only if sid has a current version.
 - **mise**: run `mise use <tool>@<version>`, then `mise lock --platform linux-x64,linux-arm64`. Add the command name to the copy loop of the `Dockerfile` (for a tool that needs its whole tree, copy `mise where <tool>` into `/usr/local/<tool>`, as `/usr/local/go` does, in the `case` of the loop). If the command name is not the tool name of `mise.toml`, add the two names to `test/manifests.sh`.
 - **Python**: write `python/<tool>.in` with `<tool>==<version>`. In `python/`, run `uv pip compile --universal --generate-hashes --python-version=3.15 <tool>.in --output-file=<tool>.txt`. Add the tool to the loop of the `python-tools` stage and its command to the links of the last stage. Add `--lockfile requirements.txt:python/<tool>.txt` to the `osv-scanner` step of `.github/actions/test-image/action.yml`.
-- **npm**: in `npm/`, run `npm install --package-lock-only --ignore-scripts <package>@<version>` with `HOME` set to an empty folder, so that your `~/.npmrc` cannot change the registry URLs of the lock file. Add the command to the links of the last stage.
+- **npm**: in `npm/`, run `npm install --package-lock-only --ignore-scripts --save-exact <package>@<version>` with `HOME` set to an empty folder, so that your `~/.npmrc` cannot change the registry URLs of the lock file. Add the command to the links of the last stage. A library has no command: add no link, and make `test/tools.sh` import it.
 
 Then add `run <command> --version` to `test/tools.sh`.
 
