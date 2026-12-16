@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.10](https://github.com/dan-petty/devtools/compare/v1.15.9...v1.15.10) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update github:guettli/konmon to v0.1.55 ([#398](https://github.com/dan-petty/devtools/issues/398)) ([00755e0](https://github.com/dan-petty/devtools/commit/00755e05397171370e6a2d659e6be3d8ec1a900b))
+
 ## [1.15.9](https://github.com/dan-petty/devtools/compare/v1.15.8...v1.15.9) (2026-12-16)
 
 
