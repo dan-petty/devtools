@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.4](https://github.com/dan-petty/devtools/compare/v1.16.3...v1.16.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update kubectl to v1.38.0 ([#418](https://github.com/dan-petty/devtools/issues/418)) ([79a56a1](https://github.com/dan-petty/devtools/commit/79a56a1b4afcd6c33fab575bd8fc951809e9f7bc))
+
 ## [1.16.3](https://github.com/dan-petty/devtools/compare/v1.16.2...v1.16.3) (2026-12-16)
 
 
