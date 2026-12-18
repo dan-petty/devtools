@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.7](https://github.com/dan-petty/devtools/compare/v1.16.6...v1.16.7) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** override the semgrep pins of mcp and wcmatch ([#439](https://github.com/dan-petty/devtools/issues/439)) ([dc1dc48](https://github.com/dan-petty/devtools/commit/dc1dc48c65b34bf040b342f1a9922a20f4b70d43)), refs [#2](https://github.com/dan-petty/devtools/issues/2)
+
 ## [1.16.6](https://github.com/dan-petty/devtools/compare/v1.16.5...v1.16.6) (2026-12-16)
 
 
