@@ -450,38 +450,38 @@ url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176762"
 
 [[tools.osv-scanner]]
-version = "2.7.1"
+version = "2.8.0"
 backend = "aqua:google/osv-scanner"
-specifiers = ["2.7.1"]
+specifiers = ["2.8.0"]
 
 [tools.osv-scanner."platforms.linux-arm64"]
-checksum = "sha256:983d22fbad9724514e3fcc6acc83b5fa64c5ffa6b0d9f510028f22c1b223ff81"
+checksum = "sha256:ec0fa80a543d7d932b9dbc2e8dab5ccf683a10ca236dde51070509bb04a43f63"
 checksum_source = "mise-versions"
-url = "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_arm64"
-url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/726165576"
+url = "https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_arm64"
+url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/893654677"
 
 [tools.osv-scanner."platforms.linux-x64"]
-checksum = "sha256:fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8"
+checksum = "sha256:8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494"
 checksum_source = "mise-versions"
-url = "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64"
-url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/726165286"
+url = "https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_amd64"
+url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/893654807"
 
 [[tools.pint]]
-version = "0.90.0"
+version = "0.91.0"
 backend = "aqua:cloudflare/pint"
-specifiers = ["0.90.0"]
+specifiers = ["0.91.0"]
 
 [tools.pint."platforms.linux-arm64"]
-checksum = "sha256:fa6b05c512141b47cd2e31d3228cf152e92a2098346343ff8de62afd2cb2f8a3"
+checksum = "sha256:332a98328864df2eafc3bf270f700b99bfd50bf929f0e385c54999b7798001fd"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/pint/releases/download/v0.90.0/pint-0.90.0-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/cloudflare/pint/releases/assets/736150602"
+url = "https://github.com/cloudflare/pint/releases/download/v0.91.0/pint-0.91.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/cloudflare/pint/releases/assets/896552381"
 
 [tools.pint."platforms.linux-x64"]
-checksum = "sha256:4e95393165f88310968890630d585b419d560d52f116fa27ca8c787c7c368876"
+checksum = "sha256:fd424e5b44fa7520a8e4bfa9a946a7a401b795e02a6a3b4bcd327b418cf0ef4b"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/pint/releases/download/v0.90.0/pint-0.90.0-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/cloudflare/pint/releases/assets/736150535"
+url = "https://github.com/cloudflare/pint/releases/download/v0.91.0/pint-0.91.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/cloudflare/pint/releases/assets/896552536"
 
 [[tools.pluto]]
 version = "5.24.7"
