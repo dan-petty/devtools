@@ -1,0 +1,6 @@
+# uv pip compile --override: these lines replace the pins that semgrep puts on its dependencies.
+# semgrep requires mcp==1.29.0 and wcmatch~=8.3. The mcp package serves only the "semgrep mcp"
+# command, and wcmatch has no fix in the 8.x line. A pin here replaces such a pin in a release of
+# semgrep; remove a line when the semgrep requirement allows the fixed version.
+mcp>=1.30.0,<2
+wcmatch>=11.2
