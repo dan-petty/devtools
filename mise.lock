@@ -156,21 +156,21 @@ url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.27.0/gh-dash_v4.27
 url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/814302918"
 
 [[tools."github:guettli/konmon"]]
-version = "0.1.110"
+version = "0.1.111"
 backend = "github:guettli/konmon"
-specifiers = ["v0.1.110"]
+specifiers = ["v0.1.111"]
 
 [tools."github:guettli/konmon"."platforms.linux-arm64"]
-checksum = "sha256:9632c7d6fa4ce193d57a0f4b1b8fa92b52dba2d0c7eca0af1e8dda7b9a958590"
+checksum = "sha256:152b84748e2090e2af56fb8353a7764c54f3ff50c3e28286d70c631b6a7213a5"
 checksum_source = "mise-versions"
-url = "https://github.com/guettli/konmon/releases/download/v0.1.110/konmon-linux-arm64"
-url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/901963452"
+url = "https://github.com/guettli/konmon/releases/download/v0.1.111/konmon-linux-arm64"
+url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/903033213"
 
 [tools."github:guettli/konmon"."platforms.linux-x64"]
-checksum = "sha256:8cd47842b185f074ae22f242c93bfb2ac4eb5aa7cb7a8a47d7963e9591498a5c"
+checksum = "sha256:f49f94dafcf5572d7ba580bad6dc238723e8af922a5851a4d4f682c63712dcfd"
 checksum_source = "mise-versions"
-url = "https://github.com/guettli/konmon/releases/download/v0.1.110/konmon-linux-amd64"
-url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/901963453"
+url = "https://github.com/guettli/konmon/releases/download/v0.1.111/konmon-linux-amd64"
+url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/903033220"
 
 [[tools."github:helm-unittest/helm-unittest"]]
 version = "1.3.0"
