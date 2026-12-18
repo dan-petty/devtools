@@ -6,8 +6,8 @@
     "@conventional-commits/parser": "0.4.1",
     "@devcontainers/cli": "0.93.0",
     "@fission-ai/openspec": "2.4.1",
-    "@github/copilot": "1.0.128",
-    "@kilocode/cli": "7.9.0",
+    "@github/copilot": "1.0.129",
+    "@kilocode/cli": "7.9.3",
     "style-dictionary": "5.8.1"
   },
   "overrides": {
@@ -16,7 +16,7 @@
       "glob": "15.0.8",
       "minimatch": "11.0.18"
     },
-    "tar": "8.1.9"
+    "tar": "8.1.10"
   },
   "allowScripts": {
     "@anthropic-ai/claude-code": true
