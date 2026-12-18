@@ -71,21 +71,21 @@ url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.7/argocd-linux
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/886422919"
 
 [[tools.cloudflared]]
-version = "2026.12.1"
+version = "2026.12.2"
 backend = "aqua:cloudflare/cloudflared"
-specifiers = ["2026.12.1"]
+specifiers = ["2026.12.2"]
 
 [tools.cloudflared."platforms.linux-arm64"]
-checksum = "sha256:b577984c074b37547753266775915340caf31b43893d26f62093bec172b89ae9"
+checksum = "sha256:4dcab96c353485a9b7f3919c2762f2875560553469460c821a696b6f16e2d947"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.1/cloudflared-linux-arm64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/892153385"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-arm64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896959253"
 
 [tools.cloudflared."platforms.linux-x64"]
-checksum = "sha256:0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657"
+checksum = "sha256:758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.1/cloudflared-linux-amd64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/892152698"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896958609"
 
 [[tools.conftest]]
 version = "0.71.1"
@@ -156,21 +156,21 @@ url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.27.0/gh-dash_v4.27
 url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/814302918"
 
 [[tools."github:guettli/konmon"]]
-version = "0.1.104"
+version = "0.1.107"
 backend = "github:guettli/konmon"
-specifiers = ["v0.1.104"]
+specifiers = ["v0.1.107"]
 
 [tools."github:guettli/konmon"."platforms.linux-arm64"]
-checksum = "sha256:0c6bb46c52dc036dd33bef2b5d02fbe1ddec72adaef3a1c418f0497fa1065680"
+checksum = "sha256:aa18c273b72d8645ffe8316df838ce8b6f45d7fc5f69b1ba5ef59209b84f2709"
 checksum_source = "mise-versions"
-url = "https://github.com/guettli/konmon/releases/download/v0.1.104/konmon-linux-arm64"
-url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/892747957"
+url = "https://github.com/guettli/konmon/releases/download/v0.1.107/konmon-linux-arm64"
+url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/901440616"
 
 [tools."github:guettli/konmon"."platforms.linux-x64"]
-checksum = "sha256:5f77750e0df012c72d4224e80b8c37a42eacd5ff27b00a757a650f060a66ae13"
+checksum = "sha256:a639cfb63de1fbd3272a03f7907fbb0db254a8d86ed89f911a8e2e3f2d05167f"
 checksum_source = "mise-versions"
-url = "https://github.com/guettli/konmon/releases/download/v0.1.104/konmon-linux-amd64"
-url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/892747952"
+url = "https://github.com/guettli/konmon/releases/download/v0.1.107/konmon-linux-amd64"
+url_api = "https://api.github.com/repos/guettli/konmon/releases/assets/901440613"
 
 [[tools."github:helm-unittest/helm-unittest"]]
 version = "1.3.0"
@@ -433,21 +433,21 @@ url = "https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube
 url_api = "https://api.github.com/repos/kubernetes/minikube/releases/assets/541767984"
 
 [[tools.opentofu]]
-version = "1.13.11"
+version = "1.13.12"
 backend = "aqua:opentofu/opentofu"
-specifiers = ["1.13.11"]
+specifiers = ["1.13.12"]
 
 [tools.opentofu."platforms.linux-arm64"]
-checksum = "sha256:f161e2190a1b1c743748bc73acb2a0d9f139e01334d10fbf5213ced0cf7484aa"
+checksum = "sha256:527353c62e14b9204064511e0b41edf01891e920f4ae916bf729513ac850ddc1"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177090"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896042692"
 
 [tools.opentofu."platforms.linux-x64"]
-checksum = "sha256:a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79e44"
+checksum = "sha256:febcebe26ebe2929634b30af516666aa37ca41a96d327c05282180e3f135eaa7"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176762"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896042155"
 
 [[tools.osv-scanner]]
 version = "2.7.1"
@@ -501,20 +501,20 @@ url_api = "https://api.github.com/repos/FairwindsOps/pluto/releases/assets/86057
 provenance = "cosign"
 
 [[tools.polaris]]
-version = "10.2.8"
+version = "10.2.9"
 backend = "aqua:FairwindsOps/polaris"
-specifiers = ["10.2.8"]
+specifiers = ["10.2.9"]
 
 [tools.polaris."platforms.linux-arm64"]
-checksum = "sha256:e1f714fa60565abfcf6bb1327e7c19e5dcb4e9f0e50ea37f939dd1945eceda83"
-url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.8/polaris_10.2.8_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/860592545"
+checksum = "sha256:6396de22cf91113cf313b574a23bbe8e28cb20facf5eefb0b11e8491e63b10ea"
+url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.9/polaris_10.2.9_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/897139466"
 provenance = "cosign"
 
 [tools.polaris."platforms.linux-x64"]
-checksum = "sha256:a7770afb70a7993c18aed0df75dbc39520c643bb57d38df5182534cf3d202b35"
-url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.8/polaris_10.2.8_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/860592438"
+checksum = "sha256:640b40ab485fd4bf139ab7f3b0cecaa2ac678955d6dd165f09d2eacac1b9f666"
+url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.9/polaris_10.2.9_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/897139465"
 provenance = "cosign"
 
 [[tools.promtool]]
