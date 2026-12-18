@@ -20,7 +20,7 @@ gh = "2.108.0"
 # name `actionlint` is the upstream rhysd/actionlint, which has had no release since 1.7.12.
 "github:kjanat/actionlint" = "1.17.1"
 # OpenTelemetry Weaver, the CLI of the semantic conventions.
-"github:open-telemetry/weaver" = "v0.29.0"
+"github:open-telemetry/weaver" = "v0.30.0"
 # pv-migrate copies the data of a claim for `devops k8s volume move` of dan-petty/devops-cli.
 "github:utkuozdemir/pv-migrate" = "v3.9.0"
 # tfcmt posts the plan of OpenTofu as one comment on a pull request. It has no short name in the
@@ -31,7 +31,7 @@ gitleaks = "8.30.1"
 # language version of golangci-lint.
 go = "1.27.5"
 golangci-lint = "2.16.0"
-hadolint = "2.16.1"
+hadolint = "2.17.0"
 helm = "4.3.3"
 k9s = "0.60.0"
 kube-linter = "0.8.3"
@@ -41,8 +41,8 @@ kustomize = "5.8.3"
 lychee = "0.24.2"
 minikube = "1.39.0"
 opentofu = "1.13.12"
-osv-scanner = "2.7.1"
-pint = "0.90.0"
+osv-scanner = "2.8.0"
+pint = "0.91.0"
 pluto = "5.24.7"
 polaris = "10.2.9"
 promtool = "3.17.0"
