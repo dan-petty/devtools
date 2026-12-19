@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     container:
-      image: ghcr.io/dan-petty/devtools:1.16.10@sha256:60fe04192a19174f5b671431c55da220f6d392c23253c6da2fb6873177d029f1
+      image: ghcr.io/dan-petty/devtools:1.16.11@sha256:621575f9f61d3d6e70779d85902dec1753a2ce108002792b3a3af9d1eafdb4ad
     permissions:
       contents: read
 
