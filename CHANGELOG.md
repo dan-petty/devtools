@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.11](https://github.com/dan-petty/devtools/compare/v1.16.10...v1.16.11) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update container images ([#456](https://github.com/dan-petty/devtools/issues/456)) ([d6cef9a](https://github.com/dan-petty/devtools/commit/d6cef9a2eb7ce9be5459f990bbb67e4dd36e5f1d))
+
 ## [1.16.10](https://github.com/dan-petty/devtools/compare/v1.16.9...v1.16.10) (2026-12-18)
 
 
