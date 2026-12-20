@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.16.17](https://github.com/dan-petty/devtools/compare/v1.16.16...v1.16.17) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** update debian to b0f6e1f ([#474](https://github.com/dan-petty/devtools/issues/474)) ([63b2109](https://github.com/dan-petty/devtools/commit/63b21091a93c04f5d25dac808b0fc0ca0d8ad2ad))
+* **deps:** update rumdl to v0.4.3 ([#475](https://github.com/dan-petty/devtools/issues/475)) ([43c8104](https://github.com/dan-petty/devtools/commit/43c8104f02463e24aa5a17427b69ed005032ac04))
+
 ## [1.16.16](https://github.com/dan-petty/devtools/compare/v1.16.15...v1.16.16) (2026-12-20)
 
 
