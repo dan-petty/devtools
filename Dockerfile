@@ -9,7 +9,7 @@
 # tool with no build for the platform stops the build.
 # The image has no login user: each consumer adds its own user.
 
-FROM debian:sid@sha256:834adbbcec201d9167f7262435b37cc93fd5c90a5e2452c97707b853a24e7066 AS sid
+FROM debian:sid@sha256:b0f6e1fc2c96ae35458c7cb139100f2453c68977d8962bf7d25b0ab06dea6225 AS sid
 FROM jdxcode/mise:2026.12.14@sha256:68ceb7211167d149314203a33d18f004085412d61b0187b2923b564b43586ea7 AS mise
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
