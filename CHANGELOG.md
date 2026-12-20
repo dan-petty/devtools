@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.16](https://github.com/dan-petty/devtools/compare/v1.16.15...v1.16.16) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** update commitizen to v4.20.5 ([#471](https://github.com/dan-petty/devtools/issues/471)) ([3d8e22c](https://github.com/dan-petty/devtools/commit/3d8e22c4c1386fb22ef9c088faa142920215fd30))
+
 ## [1.16.15](https://github.com/dan-petty/devtools/compare/v1.16.14...v1.16.15) (2026-12-19)
 
 
