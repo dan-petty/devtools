@@ -83,6 +83,7 @@ runs:
         --lockfile requirements.txt:python/commitizen.txt
         --lockfile requirements.txt:python/copier.txt
         --lockfile requirements.txt:python/pre-commit.txt
+        --lockfile requirements.txt:python/rendercv.txt
         --lockfile requirements.txt:python/semgrep.txt
         --lockfile requirements.txt:python/ansible-lint.txt
 

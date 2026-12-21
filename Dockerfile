@@ -109,7 +109,7 @@ RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=bind,source=python,target=/tmp/python \
     --mount=type=cache,target=/root/.cache/uv \
     export UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1 UV_NO_BUILD=1 \
-    && for tool in ansible-lint check-jsonschema commitizen copier pre-commit; do \
+    && for tool in ansible-lint check-jsonschema commitizen copier pre-commit rendercv; do \
          uv venv --python /usr/bin/python3.15 "/usr/local/lib/devtools/$tool" \
          && uv pip sync --require-hashes --python "/usr/local/lib/devtools/$tool/bin/python" \
               "/tmp/python/$tool.txt" \
@@ -178,6 +178,7 @@ RUN ln -s ../lib/devtools/ansible-lint/bin/ansible-lint \
           ../lib/devtools/commitizen/bin/cz \
           ../lib/devtools/copier/bin/copier \
           ../lib/devtools/pre-commit/bin/pre-commit \
+          ../lib/devtools/rendercv/bin/rendercv \
           ../lib/devtools/semgrep/bin/semgrep \
           ../lib/devtools/semgrep/bin/pysemgrep \
           ../lib/devtools/npm/node_modules/.bin/claude \
