@@ -145,6 +145,7 @@ run check-jsonschema --version
 run cz version
 run copier --version
 run pre-commit --version
+run rendercv --version
 # With no network, the version check of semgrep waits 98 s for its timeout.
 run semgrep --disable-version-check --version
 
