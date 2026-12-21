@@ -14,7 +14,7 @@ dan-petty/resume builds its PDF and its Markdown page with RenderCV 2.8 (`make r
 - New: `image-rendercv`.
 
 ## Impact
-The image grows by the environment of RenderCV, 223 MB: 27 packages, with the Typst compiler and the fonts of `rendercv-fonts` as wheels. The first render of a container downloads one Typst package, `fontawesome` 0.6.0, from `packages.typst.org`. No file of this repository pins the hash of that package. Renovate proposes each new release through its manager `pip-compile`, which reads each `python/*.txt` file. The change fits one pull request.
+The image grows by the environment of RenderCV, 223 MB: 27 packages in the hashed file (26 on Linux), with the Typst compiler and the fonts of `rendercv-fonts` as wheels. The first render of a container downloads one Typst package, `fontawesome` 0.6.0, from `packages.typst.org`. No file of this repository pins the hash of that package. Renovate proposes each new release through its manager `pip-compile`, which reads each `python/*.txt` file. The change fits one pull request.
 
 ## Feasibility
 - `uv pip compile --universal --generate-hashes --python-version=3.15 rendercv.in` resolves 27 packages (uv of the devtools image).

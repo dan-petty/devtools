@@ -30,6 +30,10 @@ Kind: gate edits. Changes: `.github/actions/test-image/action.yml`.
 - [x] 4.1 Add `python/rendercv.txt` to the osv-scanner lock files.
   - Verification: `$ grep -c 'python/rendercv.txt' .github/actions/test-image/action.yml`
 
+## Workflow follow-up
+
+- A render with no download of the Typst package `fontawesome`, or a hash for that package: #491.
+
 ## Criteria
 
 - Group 1: the new line fails on an image with no RenderCV.
