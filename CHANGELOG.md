@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.16.18](https://github.com/dan-petty/devtools/compare/v1.16.17...v1.16.18) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#478](https://github.com/dan-petty/devtools/issues/478)) ([bb7c117](https://github.com/dan-petty/devtools/commit/bb7c1170b0ce8abb1b81e303782c8ecf21de7d98))
+* **deps:** Refresh pip-compile outputs ([#481](https://github.com/dan-petty/devtools/issues/481)) ([58fdd25](https://github.com/dan-petty/devtools/commit/58fdd2503eccc87b9765248768411b6d8e2724c7))
+* **deps:** update tools ([#480](https://github.com/dan-petty/devtools/issues/480)) ([c1df202](https://github.com/dan-petty/devtools/commit/c1df202e3418113f99a1fdb0373eb8ea957fdae0))
+
 ## [1.16.17](https://github.com/dan-petty/devtools/compare/v1.16.16...v1.16.17) (2026-12-20)
 
 
