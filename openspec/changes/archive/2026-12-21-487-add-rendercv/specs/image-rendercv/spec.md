@@ -3,7 +3,9 @@
 ## Purpose
 
 The `rendercv` command that the devtools image puts on `PATH`, for the workflows of a repository
-that builds a resume as a PDF and a Markdown page from one YAML file with no network.
+that builds a resume as a PDF and a Markdown page from one YAML file. The image holds the compiler
+and the fonts. A render with an empty Typst cache downloads the Typst package `fontawesome` from
+`packages.typst.org`, so it needs the network.
 
 ## ADDED Requirements
 
