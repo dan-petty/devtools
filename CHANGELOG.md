@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.0](https://github.com/dan-petty/devtools/compare/v1.16.20...v1.17.0) (2026-12-21)
+
+
+### Features
+
+* add RenderCV to the image ([#488](https://github.com/dan-petty/devtools/issues/488)) ([eca20b6](https://github.com/dan-petty/devtools/commit/eca20b68e9e745925a5e1a90ba81ea9de1c529ea)), refs [#487](https://github.com/dan-petty/devtools/issues/487)
+
 ## [1.16.20](https://github.com/dan-petty/devtools/compare/v1.16.19...v1.16.20) (2026-12-21)
 
 
