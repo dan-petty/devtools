@@ -2,10 +2,10 @@
   "private": true,
   "description": "The Node tools of the devtools image. The image installs them with npm ci --ignore-scripts.",
   "dependencies": {
-    "@anthropic-ai/claude-code": "2.1.353",
+    "@anthropic-ai/claude-code": "2.1.354",
     "@conventional-commits/parser": "0.4.1",
     "@devcontainers/cli": "0.93.0",
-    "@fission-ai/openspec": "2.4.1",
+    "@fission-ai/openspec": "2.4.2",
     "@github/copilot": "1.0.129",
     "@kilocode/cli": "7.10.0",
     "style-dictionary": "5.8.1"
@@ -14,7 +14,7 @@
     "cross-spawn": "8.0.0",
     "style-dictionary": {
       "glob": "15.0.9",
-      "minimatch": "11.0.20"
+      "minimatch": "11.0.21"
     },
     "tar": "8.1.12"
   },
