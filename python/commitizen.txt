@@ -182,9 +182,9 @@ colorama==0.4.6 \
     --hash=sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44 \
     --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
     # via commitizen
-commitizen==4.20.6 \
-    --hash=sha256:592e42129a37fc6439f3f4cbf2cfd11657a39b7a9be9d2477ba849df37b167a6 \
-    --hash=sha256:a1870eb4354ae8bce445e47dfb845be298696a766380e1b635f91c61ca0b03d7
+commitizen==4.21.0 \
+    --hash=sha256:2e0e910529f0d838312df374e5f9346644c23acdfd0cab1e00e805a87cbba89e \
+    --hash=sha256:5147cb15aef72228ea41c8de4e98a5ccbbf6a8fea6110dd2c66d5aa84903b997
     # via -r commitizen.in
 decli==0.6.3 \
     --hash=sha256:5152347c7bb8e3114ad65db719e5709b28d7f7f45bdb709f70167925e55640f3 \
