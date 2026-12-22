@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.5](https://github.com/dan-petty/devtools/compare/v1.17.4...v1.17.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#508](https://github.com/dan-petty/devtools/issues/508)) ([cb14ee1](https://github.com/dan-petty/devtools/commit/cb14ee117adefffd05f982d0ab97579264c38b94))
+
 ## [1.17.4](https://github.com/dan-petty/devtools/compare/v1.17.3...v1.17.4) (2026-12-22)
 
 
