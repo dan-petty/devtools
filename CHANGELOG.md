@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.8](https://github.com/dan-petty/devtools/compare/v1.17.7...v1.17.8) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update tools ([#517](https://github.com/dan-petty/devtools/issues/517)) ([eaedded](https://github.com/dan-petty/devtools/commit/eaedded277b3c405e87cdaa35cfb014f40ca8004))
+
 ## [1.17.7](https://github.com/dan-petty/devtools/compare/v1.17.6...v1.17.7) (2026-12-22)
 
 
