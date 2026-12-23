@@ -7,7 +7,7 @@
     "@devcontainers/cli": "0.93.0",
     "@fission-ai/openspec": "2.4.2",
     "@github/copilot": "1.0.129",
-    "@kilocode/cli": "7.11.2",
+    "@kilocode/cli": "7.11.3",
     "style-dictionary": "5.8.1"
   },
   "overrides": {
