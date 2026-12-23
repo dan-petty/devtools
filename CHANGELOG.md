@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.17.15](https://github.com/dan-petty/devtools/compare/v1.17.14...v1.17.15) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update tar to v8.2.0 ([#539](https://github.com/dan-petty/devtools/issues/539)) ([4859634](https://github.com/dan-petty/devtools/commit/4859634d166e21048088bd864979458c39eb3f89))
+* **deps:** update tools ([#538](https://github.com/dan-petty/devtools/issues/538)) ([07110aa](https://github.com/dan-petty/devtools/commit/07110aaf63153d3d79fe611c036187d0977f650d))
+
 ## [1.17.14](https://github.com/dan-petty/devtools/compare/v1.17.13...v1.17.14) (2026-12-23)
 
 
