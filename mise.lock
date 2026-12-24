@@ -139,21 +139,21 @@ url = "https://github.com/agavra/tuicr/releases/download/v0.31.0/tuicr-0.31.0-x8
 url_api = "https://api.github.com/repos/agavra/tuicr/releases/assets/870469108"
 
 [[tools."github:dlvhdr/gh-dash"]]
-version = "4.28.0"
+version = "4.28.1"
 backend = "github:dlvhdr/gh-dash"
-specifiers = ["v4.28.0"]
+specifiers = ["v4.28.1"]
 
 [tools."github:dlvhdr/gh-dash"."platforms.linux-arm64"]
-checksum = "sha256:40b92fd3f86b1b9ed88ca77f32e2e0e706ff281a756926a5777c4183d89c0409"
+checksum = "sha256:be3ebb8e76f7ac6b5091e3d3e8c82c8bfa1c62e240b72b4b94338c0ce46fb9e9"
 checksum_source = "mise-versions"
-url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.0/gh-dash_v4.28.0_linux-arm64"
-url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/905646826"
+url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.1/gh-dash_v4.28.1_linux-arm64"
+url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/935361379"
 
 [tools."github:dlvhdr/gh-dash"."platforms.linux-x64"]
-checksum = "sha256:f1910ec07ec81ad778c5ce7ea71da2a4453220d7cfea253d18382e16ecf4019c"
+checksum = "sha256:d50e5e50b1af0732c8958760fab5c7d61cfc23c65cf7ef4d580f719c6a47d432"
 checksum_source = "mise-versions"
-url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.0/gh-dash_v4.28.0_linux-amd64"
-url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/905647043"
+url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.1/gh-dash_v4.28.1_linux-amd64"
+url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/935360450"
 
 [[tools."github:guettli/konmon"]]
 version = "0.1.120"
