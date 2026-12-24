@@ -146,6 +146,24 @@ run cz version
 run copier --version
 run pre-commit --version
 run rendercv --version
+# rendercv renders with no download. Its template imports the Typst package fontawesome, and the
+# image holds that package in the cache folder below. A RenderCV that imports a different version
+# of the package fails here, because the test has no network.
+render_dir=$(mktemp -d)
+trap 'rm -rf "$render_dir"' EXIT
+mkdir "$render_dir/home"
+printf 'cv:\n  name: Jane Doe\n' > "$render_dir/cv.yaml"
+(cd "$render_dir" && HOME=$render_dir/home XDG_CACHE_HOME=/usr/local/share/rendercv-cache run rendercv render cv.yaml)
+pdf=$render_dir/rendercv_output/Jane_Doe_CV.pdf
+echo "+ head --bytes=5 $pdf"
+pdf_head=$(head --bytes=5 "$pdf" || true)
+echo "$pdf_head"
+if [ "$pdf_head" != "%PDF-" ]; then
+  echo "FAIL: rendercv render wrote no PDF" >&2
+  exit 1
+fi
+rm -rf "$render_dir"
+trap - EXIT
 # With no network, the version check of semgrep waits 98 s for its timeout.
 run semgrep --disable-version-check --version
 

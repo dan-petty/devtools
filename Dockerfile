@@ -148,6 +148,18 @@ RUN --mount=type=cache,target=/root/.npm \
     && node_modules/.bin/claude --version \
     && node_modules/.bin/kilo --version
 
+# The Typst package fontawesome, which the template of RenderCV 2.8 imports. The Typst compiler of
+# RenderCV looks for it in typst/packages below XDG_CACHE_HOME, and downloads it when the folder
+# does not hold it. `ADD --checksum` stops the build when the archive has a different hash. The
+# version is the one that the template imports: test/tools.sh renders with no network, and fails
+# when they differ. Delete this stage when a RenderCV release holds the package in its wheel, as
+# its main branch does since the commit c917f3a.
+FROM sid AS typst-packages
+ADD --checksum=sha256:31374c788d6850c7fd3da742a67e8a753e5644fa0c677b845f75be8aa488380c \
+    https://packages.typst.org/preview/fontawesome-0.6.0.tar.gz /src/fontawesome.tar.gz
+WORKDIR /out/typst/packages/preview/fontawesome/0.6.0
+RUN tar -xzf /src/fontawesome.tar.gz
+
 FROM base AS devtools
 # The settings of the tools for each consumer image: no telemetry, no update notice and no
 # self-update. A tool of the image gets a new version only with a new image. DO_NOT_TRACK does not
@@ -182,6 +194,9 @@ ENV PATH=/usr/local/go/bin:$PATH \
     GOTOOLCHAIN=local
 COPY --from=python-tools /usr/local/lib/devtools/ /usr/local/lib/devtools/
 COPY --from=npm-tools /usr/local/lib/devtools/npm/ /usr/local/lib/devtools/npm/
+# The step that renders sets XDG_CACHE_HOME to this folder. The image does not set the variable: each
+# other tool would then use the folder as its cache.
+COPY --from=typst-packages /out/ /usr/local/share/rendercv-cache/
 # The commands of the Python and Node tools go on PATH.
 RUN ln -s ../lib/devtools/ansible-lint/bin/ansible-lint \
           ../lib/devtools/check-jsonschema/bin/check-jsonschema \
