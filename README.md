@@ -1,26 +1,30 @@
 # devtools
 
-Debian sid container image with the development tools of devops-cli: the tools of its devcontainer and of the Service Jobs that change git.
+One container image with the command-line tools of a DevOps workstation, for `linux/amd64` and `linux/arm64`. Use it as a dev container base or as a CI job container. Each release is versioned and has a build provenance attestation, and the newest release is rebuilt each week. The binary, Python and Node tools are locked by checksum. The apt packages follow Debian sid.
 
-```text
-ghcr.io/dan-petty/devtools
+Some of the tools: kubectl, helm, kustomize, k9s, argocd, OpenTofu, tflint, Ansible, trivy, gitleaks, zizmor, osv-scanner, promtool, gh, Go, Python and Node. The full lists are [`mise.toml`](mise.toml), [`python/`](python), [`npm/package.json`](npm/package.json) and the apt step of the [`Dockerfile`](Dockerfile).
+
+Try it:
+
+```sh
+docker run --rm -it ghcr.io/dan-petty/devtools:latest zsh
 ```
 
-The image is for `linux/amd64` and `linux/arm64`: one manifest list holds the two platforms, and Docker pulls the image of your platform. It has no login user.
+One manifest list holds the two platforms, and Docker pulls the image of your platform. The first run downloads about 2.5 GB. The image has no login user. It holds the tools that the dev container and the jobs of [devops-cli](https://github.com/dan-petty/devops-cli) need.
 
 ## Use the image
 
-Use the image as a base. Pin a release tag and its digest, and add your own user:
+Use the image as a base. Pin a release tag and its digest, and add your own user. Take `X.Y.Z` from the [latest release](https://github.com/dan-petty/devtools/releases/latest):
 
 ```dockerfile
-FROM ghcr.io/dan-petty/devtools:1.0.0@sha256:<digest>
+FROM ghcr.io/dan-petty/devtools:X.Y.Z@sha256:<digest>
 RUN useradd --create-home --uid 1000 --shell /bin/zsh dev
 ```
 
 Or copy one command into a different image. Each command that mise installs is a real file in `/usr/local/bin`:
 
 ```dockerfile
-COPY --from=ghcr.io/dan-petty/devtools:1.0.0@sha256:<digest> /usr/local/bin/gh /usr/local/bin/gh
+COPY --from=ghcr.io/dan-petty/devtools:X.Y.Z@sha256:<digest> /usr/local/bin/gh /usr/local/bin/gh
 ```
 
 The Go toolchain is the one tool of `mise.toml` whose command is not a file of `/usr/local/bin`: its install tree lives at `/usr/local/go` with `/usr/local/go/bin` first on `PATH`, so a consumer copies the whole `/usr/local/go` tree.
@@ -28,10 +32,10 @@ The Go toolchain is the one tool of `mise.toml` whose command is not a file of `
 The digest is the digest of the manifest list. The line `Digest:` of this command shows it:
 
 ```sh
-docker buildx imagetools inspect ghcr.io/dan-petty/devtools:1.0.0
+docker buildx imagetools inspect ghcr.io/dan-petty/devtools:X.Y.Z
 ```
 
-Renovate keeps the pin current: it updates the digest after each daily rebuild, and the tag after each release (see [Versions](#versions)).
+Renovate keeps the pin current: it updates the digest after each weekly rebuild, and the tag after each release (see [Versions](#versions)).
 
 The image sets environment variables that stop the telemetry, the update notices and the self-update of its tools: `DO_NOT_TRACK`, and the variables of OpenSpec, gh, npm, Copilot, Claude Code, Kilo, mise and Semgrep. Kilo has only `KILO_TELEMETRY_LEVEL=off`: it shows an update notice at most and never installs an update by itself (its published config schema says so). A tool of the image gets a new version only with a new image. The `ENV` block of the last stage of the `Dockerfile` sets them, and a consumer image gets them from the base image. `MISE_USE_VERSIONS_HOST_TRACK=0` stops the install report that mise sends for each tool that it installs, in the build and for each user of the image. `mise self-update` is off: the file `/usr/local/lib/mise/mise-self-update-instructions.toml` tells mise that the image installs it. Copilot downloads no newer version by itself. It still writes one copy of its package for each version to `~/.cache/copilot/pkg`, when that version starts for the first time.
 
@@ -54,7 +58,7 @@ Each release has a semantic version `X.Y.Z` and the git tag `vX.Y.Z` (see [Relea
 
 The label `org.opencontainers.image.version` of each platform image is `X.Y.Z`, and so is the annotation of the same name on the manifest list.
 
-The daily rebuild builds the newest release again with the current sid packages, and moves its 4 tags to the new digest. When a newer release comes, the tags that only the older release has do not move again. So a tag names a release, and a digest names one build of it: pin the two. Renovate gives a pin a digest update after each daily rebuild, and a version update after each release.
+The weekly rebuild builds the newest release again with the current sid packages, and moves its 4 tags to the new digest. When a newer release comes, the tags that only the older release has do not move again. So a tag names a release, and a digest names one build of it: pin the two. Renovate gives a pin a digest update after each weekly rebuild, and a version update after each release.
 
 The tags `YYYYMMDD.<run>` of the images before release `1.0.0` stay in the registry. No new image gets such a tag.
 
@@ -75,11 +79,11 @@ Each tool comes from one source. No version of a tool is copied into code: a ver
 
 The rule for apt: **use apt only where sid is current.** If sid does not have a tool, or has an old version of it, or if a tool's version must match another tool of the image (as `go` must match the language version of `golangci-lint`), a different source of the table below installs the tool: mise for a binary tool, the hashed lock of `python/` for a Python tool, and npm for a Node tool. On 2026-11-19, sid had gh 2.46.0 (upstream 2.105.0), kubectl 1.36.4 (1.37.2), promtool 3.5.3 (3.16.0), kustomize 5.8.1 (5.8.3) and gitleaks 8.26.0 (8.30.1). On 2026-11-22, sid had no copier package (upstream 9.19.1). On 2026-11-27, sid had ansible-lint 26.4.0 (upstream 26.11.1).
 
-The manifests are the lists of the tools. This README does not copy them:
+The manifests are the full lists of the tools:
 
 | Source | Manifest | Update |
 | --- | --- | --- |
-| apt (Debian sid) | the apt step of the `Dockerfile`; the packages float with sid | the daily rebuild |
+| apt (Debian sid) | the apt step of the `Dockerfile`; the packages float with sid | the weekly rebuild |
 | mise | `mise.toml`, `mise.lock` | Renovate `mise` |
 | mise image | the `FROM` line of the mise image in the `Dockerfile` | Renovate `dockerfile` |
 | uv image | the `FROM` line of the uv image in the `Dockerfile` | Renovate `dockerfile` |
@@ -130,21 +134,21 @@ docker run --rm -v "$PWD:/src:ro" -w /src devtools:test shellcheck test/*.sh
 
 ## CI
 
-The workflow [`image.yml`](.github/workflows/image.yml) runs for each pull request, for each push to `main`, for each release tag `vX.Y.Z`, each day at 04:17 UTC, and on demand. Its first job finds the release that the run publishes:
+The workflow [`image.yml`](.github/workflows/image.yml) runs for each pull request, for each push to `main`, for each release tag `vX.Y.Z`, each Monday at 04:17 UTC, and on demand. Its first job finds the release that the run publishes:
 
 - A release tag publishes the image of its commit.
-- The daily run and a manual run on `main` are the daily rebuild: they build the commit of the newest release again. Before the first release, they test `main` and publish nothing.
+- The weekly run and a manual run on `main` are the weekly rebuild: they build the commit of the newest release again. Before the first release, they test `main` and publish nothing.
 - A pull request, a push to `main` and a manual run on a different branch test their commit and publish nothing.
 
 Each later job checks out the commit of the release, or the commit of the event when the run publishes nothing.
 
-A push to `main` publishes nothing, so each such run has a concurrency group of its own: a different run does not make it wait or cancel it. Each other run shares the group of its ref. For example, the daily run and a manual run on `main` share one group. In a group, one run runs and at most one run waits: a newer run cancels the waiting run. A new run of a pull request also cancels the running one.
+A push to `main` publishes nothing, so each such run has a concurrency group of its own: a different run does not make it wait or cancel it. Each other run shares the group of its ref. For example, the weekly run and a manual run on `main` share one group. In a group, one run runs and at most one run waits: a newer run cancels the waiting run. A new run of a pull request also cancels the running one.
 
 The test job runs for each event, once for each platform, on a runner of that architecture. Its token cannot write packages.
 
 1. Run `test/manifests.sh`, which fails when the copy loop of the `Dockerfile` does not name a tool of `mise.toml`.
 2. On `linux/amd64` only: lint the workflows with zizmor, offline. zizmor comes from its official image at a pinned digest, because the step runs before the build of the image. A finding fails the job.
-3. Build the image with the docker driver of the default builder. The image goes into the image store of Docker with no export. The daily rebuild uses `--pull --no-cache`.
+3. Build the image with the docker driver of the default builder. The image goes into the image store of Docker with no export. The weekly rebuild uses `--pull --no-cache`.
 4. On `linux/amd64` only: lint each Dockerfile with hadolint, the workflows with actionlint (which also runs shellcheck on each `run` script), and `test/*.sh` with shellcheck. The three tools come from the image that the job built, so a pull request that updates one of them lints with the new version. A finding fails the job.
 5. Build `test/tools.Dockerfile`, which starts each tool once with no network and checks the state of the image.
 6. Build `test/copy-probe.Dockerfile`, which copies `gh` into `python:3.15-slim-trixie` and runs it.
@@ -161,7 +165,7 @@ Then the verify job runs once for each platform, on a runner of that architectur
 
 Then the publish job:
 
-1. Stops if the release is not the newest release, for example when a newer release came during a daily rebuild. Then no tag moves.
+1. Stops if the release is not the newest release, for example when a newer release came during a weekly rebuild. Then no tag moves.
 2. Makes one manifest list of the two digests with `docker buildx imagetools create`, and tags it `X.Y.Z`.
 3. Attests the build provenance of the manifest list.
 4. Moves `X.Y`, `X` and `latest` to the attested manifest list, and stops if a tag gets a different digest.
@@ -177,7 +181,7 @@ gh attestation verify oci://ghcr.io/dan-petty/devtools:latest --owner dan-petty 
 
 The command exits 0, which proves that the attestation in the registry still reads after the copy, and the package page shows the description.
 
-The gate is on the lock files: osv-scanner fails the job on a finding in the npm and Python locks. The Trivy scan of the image is report-only (owner decision of 2026-11-19 in #1), because the Go binaries of upstream tools at their newest release hold HIGH and CRITICAL findings that no change here can fix. The daily rebuild and the Renovate updates close the alerts in code scanning. Trivy finds no OS package findings on Debian sid, because sid has no security tracker data. The owner approved this gap on 2026-11-19.
+The gate is on the lock files: osv-scanner fails the job on a finding in the npm and Python locks. The Trivy scan of the image is report-only (owner decision of 2026-11-19 in #1), because the Go binaries of upstream tools at their newest release hold HIGH and CRITICAL findings that no change here can fix. The weekly rebuild and the Renovate updates close the alerts in code scanning. Trivy finds no OS package findings on Debian sid, because sid has no security tracker data. The owner approved this gap on 2026-11-19.
 
 An ignore of a finding that has no released fix has a reason, a tracking issue and an end date. `python/osv-scanner.toml` holds the ignores of the Python lock files.
 
