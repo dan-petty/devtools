@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.17.19](https://github.com/dan-petty/devtools/compare/v1.17.18...v1.17.19) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update glob to v15.0.11 ([#551](https://github.com/dan-petty/devtools/issues/551)) ([873a786](https://github.com/dan-petty/devtools/commit/873a7861af944005f1f831b5c0cda1db4f123fb5))
+* **deps:** update jdxcode/mise to v2026.12.17 ([#552](https://github.com/dan-petty/devtools/issues/552)) ([b9bb406](https://github.com/dan-petty/devtools/commit/b9bb4069d0ffb5018157a270ce20354a70693a2a))
+
 ## [1.17.18](https://github.com/dan-petty/devtools/compare/v1.17.17...v1.17.18) (2026-12-25)
 
 
