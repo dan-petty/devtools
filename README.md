@@ -79,11 +79,13 @@ Each tool comes from one source. No version of a tool is copied into code: a ver
 
 The rule for apt: **use apt only where sid is current.** If sid does not have a tool, or has an old version of it, or if a tool's version must match another tool of the image (as `go` must match the language version of `golangci-lint`), a different source of the table below installs the tool: mise for a binary tool, the hashed lock of `python/` for a Python tool, and npm for a Node tool. On 2026-11-19, sid had gh 2.46.0 (upstream 2.105.0), kubectl 1.36.4 (1.37.2), promtool 3.5.3 (3.16.0), kustomize 5.8.1 (5.8.3) and gitleaks 8.26.0 (8.30.1). On 2026-11-22, sid had no copier package (upstream 9.19.1). On 2026-11-27, sid had ansible-lint 26.4.0 (upstream 26.11.1).
 
+The packages of sid move one at a time, so sid cannot always install its own `nodejs` and `npm`. The apt step has Debian testing as a second source at priority 100 and runs `apt-get install --no-strict-pinning`: apt takes each package from sid, and takes a package from testing only when the sid version cannot install. The step then removes the testing source, so a consumer image has sid only.
+
 The manifests are the full lists of the tools:
 
 | Source | Manifest | Update |
 | --- | --- | --- |
-| apt (Debian sid) | the apt step of the `Dockerfile`; the packages float with sid | the weekly rebuild |
+| apt (Debian sid, with testing as the fallback) | the apt step of the `Dockerfile`; the packages float with sid | the weekly rebuild |
 | mise | `mise.toml`, `mise.lock` | Renovate `mise` |
 | mise image | the `FROM` line of the mise image in the `Dockerfile` | Renovate `dockerfile` |
 | uv image | the `FROM` line of the uv image in the `Dockerfile` | Renovate `dockerfile` |
@@ -130,7 +132,7 @@ docker run --rm -v "$PWD:/src:ro" -w /src devtools:test actionlint
 docker run --rm -v "$PWD:/src:ro" -w /src devtools:test shellcheck test/*.sh
 ```
 
-`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. Then the script checks the state of the image: apt marks the dependencies as automatic, mise cannot update itself and sends no install report, and no lock file of `/usr/local/lib/devtools` is writable by all users.
+`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, and no lock file of `/usr/local/lib/devtools` is writable by all users.
 
 ## CI
 
