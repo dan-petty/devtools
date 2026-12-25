@@ -25,7 +25,7 @@ Kind: documents. Changes: `README.md`, `openspec/specs/image-rendercv/spec.md`.
 
 ## Workflow follow-up
 
-- dan-petty/resume sets `XDG_CACHE_HOME=/usr/local/share/rendercv-cache` for the step of its workflow that renders, after its image pin has a release with the package.
+- dan-petty/resume#56: the step of its workflow that renders sets `XDG_CACHE_HOME=/usr/local/share/rendercv-cache`, after its image pin has a release with the package.
 
 ## Criteria
 
