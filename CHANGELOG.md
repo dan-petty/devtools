@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.18](https://github.com/dan-petty/devtools/compare/v1.17.17...v1.17.18) (2026-12-25)
+
+
+### Bug Fixes
+
+* **image:** use Debian testing when sid cannot install ([#553](https://github.com/dan-petty/devtools/issues/553)) ([c11d2a7](https://github.com/dan-petty/devtools/commit/c11d2a70f85a1694360bced1f62ed2043ad10d4c)), refs [#255](https://github.com/dan-petty/devtools/issues/255)
+
 ## [1.17.17](https://github.com/dan-petty/devtools/compare/v1.17.16...v1.17.17) (2026-12-24)
 
 
