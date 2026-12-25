@@ -196,6 +196,15 @@ if [ "$automatic" -le 100 ]; then
 fi
 run apt-get --simulate autoremove
 
+# The apt step of the Dockerfile uses Debian testing as its fallback and then removes that source, so
+# that a consumer installs the packages of sid.
+echo "+ grep -rlsw testing /etc/apt/sources.list /etc/apt/sources.list.d /etc/apt/preferences.d"
+leftover=$(grep -rlsw testing /etc/apt/sources.list /etc/apt/sources.list.d /etc/apt/preferences.d || true)
+if [ -n "$leftover" ]; then
+  echo "FAIL: the image keeps the Debian testing source in: $leftover" >&2
+  exit 1
+fi
+
 # mise gets a new version only with a new image, and it sends no install report. `mise doctor`
 # exits with a status that is not 0 when it has a warning, so the test reads only its report.
 echo "+ mise doctor | grep self_update_available"

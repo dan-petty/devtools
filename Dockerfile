@@ -55,12 +55,21 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
 # marks each package as manual. The CI keeps no build cache, so a cache mount makes no build faster.
 # Podman takes the place of Docker, so the image has no Docker engine. dbus-x11 gives gnome-keyring
 # its session bus.
+# The packages of sid move one at a time, so sid cannot always install its own `nodejs` and `npm`
+# (#255). Debian testing holds only sets of packages that install together. With testing at priority
+# 100 and `--no-strict-pinning`, apt takes each package from sid, and takes one from testing only when
+# the sid version cannot install. The step removes the testing source, so a consumer has sid only.
 FROM sid AS base
 ARG DEBIAN_FRONTEND=noninteractive
 # hadolint ignore=DL3008
-RUN apt-get update \
+RUN printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian' 'Suites: testing' \
+         'Components: main' 'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+         > /etc/apt/sources.list.d/testing.sources \
+    && printf '%s\n' 'Package: *' 'Pin: release a=testing' 'Pin-Priority: 100' \
+         > /etc/apt/preferences.d/testing \
+    && apt-get update \
     && apt-get upgrade -y \
-    && apt-get install -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends --no-strict-pinning \
        ansible-core \
        bandit \
        bubblewrap \
@@ -97,7 +106,8 @@ RUN apt-get update \
        unzip \
        yamllint \
        zsh \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/testing.sources \
+         /etc/apt/preferences.d/testing
 
 # The Python tools, each in a virtual environment of its own. `--require-hashes` refuses a
 # distribution that the requirement file does not name with its hash. `UV_NO_BUILD` refuses to
