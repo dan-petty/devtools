@@ -13,10 +13,10 @@
   "overrides": {
     "cross-spawn": "8.0.0",
     "style-dictionary": {
-      "glob": "15.0.10",
-      "minimatch": "11.0.22"
+      "glob": "15.0.12",
+      "minimatch": "11.0.23"
     },
-    "tar": "8.2.0"
+    "tar": "8.2.1"
   },
   "allowScripts": {
     "@anthropic-ai/claude-code": true
