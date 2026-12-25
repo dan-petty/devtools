@@ -91,12 +91,21 @@ The manifests are the full lists of the tools:
 | uv image | the `FROM` line of the uv image in the `Dockerfile` | Renovate `dockerfile` |
 | uv, hashed lock | `python/<tool>.in`, `python/<tool>.txt` | Renovate `pip-compile` |
 | npm | `npm/package.json`, `npm/package-lock.json` | Renovate `npm` |
+| Typst package of RenderCV | the `ADD` line of the stage `typst-packages` in the `Dockerfile` | by hand, with RenderCV |
 
 `test/tools.sh` runs each command of the image. Podman takes the place of Docker. The image has no Docker engine.
 
 `mise.lock` holds the download URL and the sha256 checksum of each mise tool for `linux-x64` and `linux-arm64`. The build runs `mise install --locked`, which refuses a tool that has no locked URL. The copy loop of the `Dockerfile` copies each command of a mise tool to `/usr/local/bin`, or copies the whole install tree when a tool needs its tree (such as `/usr/local/go` for `go`), and `test/manifests.sh` fails when the loop does not name a tool of `mise.toml`. `GOTOOLCHAIN=local` keeps `go` to the toolchain of `mise.lock`. mise, uv and uvx come from their official images at a pinned digest: the last stage copies them into `/usr/local/bin` with `COPY --from`. The build uses that mise, and the image has it for the repositories that pin their tools in a `mise.toml` of their own: `mise install --locked` and `mise exec` of such a repository need only the `mise` command from the image. The image does not activate mise in a shell, so mise changes no `PATH`.
 
-The image has two Python versions from apt. `python3.15` is the primary Python for projects and tool environments (`ansible-lint`, `check-jsonschema`, `commitizen`, `copier`, `pre-commit`, `rendercv`). `python3.14` stays isolated for `semgrep` only until upstream publishes Python 3.15 wheels. `rendercv render` needs the network when the Typst cache of the user is empty: the Typst compiler downloads the package `fontawesome`, which the template of RenderCV imports, from `packages.typst.org`.
+The image has two Python versions from apt. `python3.15` is the primary Python for projects and tool environments (`ansible-lint`, `check-jsonschema`, `commitizen`, `copier`, `pre-commit`, `rendercv`). `python3.14` stays isolated for `semgrep` only until upstream publishes Python 3.15 wheels.
+
+`rendercv render` needs the Typst package `fontawesome`, which the template of RenderCV imports. The image holds the package in `/usr/local/share/rendercv-cache`. Set `XDG_CACHE_HOME` to that folder for the step that renders, and the render needs no network:
+
+```sh
+XDG_CACHE_HOME=/usr/local/share/rendercv-cache rendercv render resume.yaml
+```
+
+Without the variable, the Typst compiler looks in the cache folder of the user, and downloads the package from `packages.typst.org` when that folder does not hold it. RenderCV 2.8 has no setting for a different folder, and the Typst compiler of RenderCV does not read `TYPST_PACKAGE_CACHE_PATH`. The image does not set `XDG_CACHE_HOME`, because each other tool would then use the folder as its cache.
 
 Each Python tool has a virtual environment of its own in `/usr/local/lib/devtools`. `uv pip sync --require-hashes` refuses a distribution that the lock file does not name with its hash. The lock files of `python/` are universal: they hold the hash of the wheel of each platform.
 
@@ -110,6 +119,7 @@ The Node tools are in `/usr/local/lib/devtools/npm`. `npm ci --ignore-scripts` c
 - **mise**: run `mise use <tool>@<version>`, then `mise lock --platform linux-x64,linux-arm64`. Add the command name to the copy loop of the `Dockerfile` (for a tool that needs its whole tree, copy `mise where <tool>` into `/usr/local/<tool>`, as `/usr/local/go` does, in the `case` of the loop). If the command name is not the tool name of `mise.toml`, add the two names to `test/manifests.sh`.
 - **Python**: write `python/<tool>.in` with `<tool>==<version>`. In `python/`, run `uv pip compile --universal --generate-hashes --python-version=3.15 <tool>.in --output-file=<tool>.txt`. Add the tool to the loop of the `python-tools` stage and its command to the links of the last stage. Add `--lockfile requirements.txt:python/<tool>.txt` to the `osv-scanner` step of `.github/actions/test-image/action.yml`.
 - **npm**: in `npm/`, run `npm install --package-lock-only --ignore-scripts --save-exact <package>@<version>` with `HOME` set to an empty folder, so that your `~/.npmrc` cannot change the registry URLs of the lock file. Add the command to the links of the last stage. A library has no command: add no link, and make `test/tools.sh` import it.
+- **Typst package of RenderCV**: when an update of RenderCV imports a different version of `fontawesome`, the render of `test/tools.sh` fails. Write the new version and the sha256 checksum of its archive in the stage `typst-packages` of the `Dockerfile`. When RenderCV holds the package in its wheel, delete the stage.
 
 Then add `run <command> --version` to `test/tools.sh`.
 
@@ -132,7 +142,7 @@ docker run --rm -v "$PWD:/src:ro" -w /src devtools:test actionlint
 docker run --rm -v "$PWD:/src:ro" -w /src devtools:test shellcheck test/*.sh
 ```
 
-`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, and no lock file of `/usr/local/lib/devtools` is writable by all users.
+`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. `rendercv` also renders one PDF. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, and no lock file of `/usr/local/lib/devtools` is writable by all users.
 
 ## CI
 
