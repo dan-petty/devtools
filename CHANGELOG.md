@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.0](https://github.com/dan-petty/devtools/compare/v1.17.19...v1.18.0) (2026-12-25)
+
+
+### Features
+
+* **image:** render with RenderCV with no package download ([#550](https://github.com/dan-petty/devtools/issues/550)) ([1f11230](https://github.com/dan-petty/devtools/commit/1f112300e860dec3d90f049127d0fba05e9def0d)), refs [#491](https://github.com/dan-petty/devtools/issues/491)
+
 ## [1.17.19](https://github.com/dan-petty/devtools/compare/v1.17.18...v1.17.19) (2026-12-25)
 
 
