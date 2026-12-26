@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.0](https://github.com/dan-petty/devtools/compare/v1.18.3...v1.19.0) (2026-12-26)
+
+
+### Features
+
+* **image:** add restic ([#569](https://github.com/dan-petty/devtools/issues/569)) ([17e518d](https://github.com/dan-petty/devtools/commit/17e518d9a2b9caf215395c129c5d3c67af7415f4)), refs [#568](https://github.com/dan-petty/devtools/issues/568)
+
 ## [1.18.3](https://github.com/dan-petty/devtools/compare/v1.18.2...v1.18.3) (2026-12-26)
 
 
