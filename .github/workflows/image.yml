@@ -470,11 +470,11 @@ jobs:
           tags=$(jq -r '[.tags[] | sub(".*:"; "")] | join(", ")' <<< "$DOCKER_METADATA_OUTPUT_JSON")
           echo "Published $IMAGE@$DIGEST with the tags $tags" | tee -a "$GITHUB_STEP_SUMMARY"
 
-  # One check for the whole workflow, which a ruleset can require in place of the name of each job
-  # (github/repository.yaml). It needs each other job, so add each new job to `needs`. It runs also
-  # after a failure or a cancel, because GitHub gives a skipped job the status of a success. The
-  # push, verify and publish jobs run only for a release, so a skip of one of them passes only in a
-  # run that publishes nothing.
+  # One check for the whole workflow, which a ruleset can require in place of the name of each job.
+  # It needs each other job, so add each new job to `needs`. It runs also after a failure or a
+  # cancel, because GitHub gives a skipped job the status of a success. The push, verify and publish
+  # jobs run only for a release, so a skip of one of them passes only in a run that publishes
+  # nothing.
   gate:
     name: CI gate
     needs: [release, test, test-arm64, push, verify, publish]
