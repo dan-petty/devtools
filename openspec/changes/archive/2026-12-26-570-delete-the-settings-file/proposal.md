@@ -1,4 +1,4 @@
-# Proposal: dan-petty/github-workflows#345
+# Proposal: #570
 
 ## Why
 
