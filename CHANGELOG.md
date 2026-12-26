@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.3](https://github.com/dan-petty/devtools/compare/v1.19.2...v1.19.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update vale to v3.33.2 ([#578](https://github.com/dan-petty/devtools/issues/578)) ([11ea6a9](https://github.com/dan-petty/devtools/commit/11ea6a9c3517d7e59a8c4a6211318c5a434e0cd4))
+
 ## [1.19.2](https://github.com/dan-petty/devtools/compare/v1.19.1...v1.19.2) (2026-12-26)
 
 
