@@ -46,6 +46,9 @@ pint = "0.91.0"
 pluto = "5.24.7"
 polaris = "10.2.9"
 promtool = "3.17.0"
+# restic makes and reads the snapshots of `devops devcontainer backup-state` and `restore-state` of
+# dan-petty/devops-cli.
+restic = "0.20.0"
 rumdl = "v0.4.4"
 sloth = "0.16.0"
 tflint = "0.66.0"
