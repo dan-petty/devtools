@@ -87,6 +87,7 @@ run pluto version
 run polaris version
 run promtool --version
 run pv-migrate --version
+run restic version
 run rumdl --version
 run sloth version
 run tfcmt --version
