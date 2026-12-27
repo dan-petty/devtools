@@ -13,7 +13,7 @@
   "overrides": {
     "cross-spawn": "8.0.0",
     "style-dictionary": {
-      "glob": "15.0.16",
+      "glob": "15.0.17",
       "minimatch": "11.0.28"
     },
     "tar": "8.2.2"
