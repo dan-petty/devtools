@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.6](https://github.com/dan-petty/devtools/compare/v1.19.5...v1.19.6) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** update jdxcode/mise to v2026.12.20 ([#588](https://github.com/dan-petty/devtools/issues/588)) ([644de18](https://github.com/dan-petty/devtools/commit/644de189dc51c3f5cf395c8f36b74e5ccdf61a0d))
+
 ## [1.19.5](https://github.com/dan-petty/devtools/compare/v1.19.4...v1.19.5) (2026-12-27)
 
 
