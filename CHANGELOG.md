@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.7](https://github.com/dan-petty/devtools/compare/v1.19.6...v1.19.7) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** update copier to v9.19.3 ([#591](https://github.com/dan-petty/devtools/issues/591)) ([5e87778](https://github.com/dan-petty/devtools/commit/5e877786c7deb7345193b1ca5532431163f38c46))
+
 ## [1.19.6](https://github.com/dan-petty/devtools/compare/v1.19.5...v1.19.6) (2026-12-27)
 
 
