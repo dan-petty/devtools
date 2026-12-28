@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.3](https://github.com/dan-petty/devtools/compare/v1.20.2...v1.20.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update opentofu to v1.13.14 ([#614](https://github.com/dan-petty/devtools/issues/614)) ([b224513](https://github.com/dan-petty/devtools/commit/b2245137407f7509201b4d70d71229f2038ce76f))
+
 ## [1.20.2](https://github.com/dan-petty/devtools/compare/v1.20.1...v1.20.2) (2026-12-28)
 
 
