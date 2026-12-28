@@ -11,8 +11,9 @@ of Kubernetes manifests needs no network, and one digest of the image always giv
 
 The image SHALL hold the strict schemas of `yannh/kubernetes-json-schema` and the schema of
 `CustomResourceDefinition` in `/usr/local/share/kubeconform/kubernetes`, and the schemas of each API
-group of `datreeio/CRDs-catalog` in `/usr/local/share/kubeconform/crds`. The build SHALL fetch each
-source at the commit that an `ARG` of the stage `kubeconform-schemas` names.
+group of `datreeio/CRDs-catalog` in `/usr/local/share/kubeconform/crds`, without those of its folder
+`openshift/`. The build SHALL fetch each source at the commit that an `ARG` of the stage
+`kubeconform-schemas` names.
 
 #### Scenario: A commit that the source does not have
 

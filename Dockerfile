@@ -163,7 +163,8 @@ RUN tar -xzf /src/fontawesome.tar.gz
 # The schemas that kubeconform reads with no network, each from a commit that Renovate moves (the
 # custom manager of .github/renovate.json). Git fetches the schemas of one Kubernetes version only:
 # the archive of kubernetes-json-schema holds each version, and is larger than 625 MB. crds/ holds
-# each API group of the catalog, so a new custom resource needs no change here.
+# each API group of the catalog but those of OpenShift, whose files lie one folder deeper than the
+# template of kubeconform can name. So a new custom resource needs no change here.
 # The strict schemas have none for CustomResourceDefinition, so the step adds the one of the folder
 # master/. Its references name a URL, and the step points them at _definitions.json of the strict
 # schemas. `$comment` states the change, as section 4 of the Apache License 2.0 asks. The text of

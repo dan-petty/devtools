@@ -120,9 +120,9 @@ kubeconform -strict -summary \
 | Folder | Source | License |
 | --- | --- | --- |
 | `kubernetes/` | the strict schemas of the `master` branch of Kubernetes, the default of kubeconform, from [yannh/kubernetes-json-schema](https://github.com/yannh/kubernetes-json-schema), and the schema of `CustomResourceDefinition` with local references | Apache-2.0 |
-| `crds/` | each API group of [datreeio/CRDs-catalog](https://github.com/datreeio/CRDs-catalog) | MIT |
+| `crds/` | each API group of [datreeio/CRDs-catalog](https://github.com/datreeio/CRDs-catalog), without the folder `openshift/` | MIT |
 
-A kind with no schema fails the check with `could not find schema`. A new custom resource needs no change here when the catalog has it: the next update of the commit brings its schema. Each folder holds the `LICENSE` file of its source.
+A kind with no schema fails the check with `could not find schema`. A new custom resource needs no change here when the catalog has it outside `openshift/`: the next update of the commit brings its schema. Each folder holds the `LICENSE` file of its source.
 
 Each Python tool has a virtual environment of its own in `/usr/local/lib/devtools`. `uv pip sync --require-hashes` refuses a distribution that the lock file does not name with its hash. The lock files of `python/` are universal: they hold the hash of the wheel of each platform.
 
