@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.0](https://github.com/dan-petty/devtools/compare/v1.19.10...v1.20.0) (2026-12-28)
+
+
+### Features
+
+* **image:** add the kubeconform schemas at pinned commits ([#603](https://github.com/dan-petty/devtools/issues/603)) ([884e7e9](https://github.com/dan-petty/devtools/commit/884e7e9cd122d10589ab4daf453a47787ae6cf2f)), refs [#602](https://github.com/dan-petty/devtools/issues/602)
+
 ## [1.19.10](https://github.com/dan-petty/devtools/compare/v1.19.9...v1.19.10) (2026-12-28)
 
 
