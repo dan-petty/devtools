@@ -102,6 +102,75 @@ run weaver --version
 run yq --version
 run zizmor --version
 
+# kubeconform finds each schema in the image. The test has no network, so a schema that is missing,
+# or that names a URL in `$ref`, fails here. The strict schemas refuse a field that they do not know.
+schemas=/usr/local/share/kubeconform
+kubeconform=(kubeconform -strict -summary
+  -schema-location "$schemas/crds/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json"
+  -schema-location "$schemas/kubernetes/{{.ResourceKind}}{{.KindSuffix}}.json")
+run "${kubeconform[@]}" - <<'EOF'
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: valid
+data:
+  key: value
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: widgets.example.com
+spec:
+  group: example.com
+  names:
+    kind: Widget
+    plural: widgets
+  scope: Namespaced
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: valid
+spec:
+  secretName: valid
+  issuerRef:
+    name: valid
+EOF
+echo "+ kubeconform on a kind with no schema and on an unknown field"
+refused=$(timeout --kill-after=5s 60s "${kubeconform[@]}" - 2>&1 <<'EOF' || true
+apiVersion: example.com/v1
+kind: Widget
+metadata:
+  name: no-schema
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: unknown-field
+dat: {}
+EOF
+)
+echo "$refused"
+for text in 'could not find schema for Widget' "additional properties 'dat' not allowed" \
+  'Valid: 0, Invalid: 1, Errors: 1, Skipped: 0'; do
+  if [[ $refused != *"$text"* ]]; then
+    echo "FAIL: kubeconform did not say: $text" >&2
+    exit 1
+  fi
+done
+echo "+ grep for a URL in \$ref below $schemas"
+if grep -rlE '"[$]ref": *"[a-z]+://' "$schemas"; then
+  echo "FAIL: these schemas name a URL in \$ref, and kubeconform downloads it" >&2
+  exit 1
+fi
+
 # Go toolchain and offline golangci-lint check
 echo "+ command -v gofmt"
 gofmt_path=$(command -v gofmt || true)
