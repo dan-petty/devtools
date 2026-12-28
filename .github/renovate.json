@@ -1,10 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Self-contained Renovate config for dan-petty/devtools (#273). Keeping this file independent of shared repository presets keeps devtools as a Layer 0 leaf repository with no circular dependency on github-workflows or infra. Renovate updates Dockerfile base images, mise tools, npm and pip-compile locks, pre-commit hooks, and GitHub Actions.",
+  "description": "Self-contained Renovate config for dan-petty/devtools (#273). Keeping this file independent of shared repository presets keeps devtools as a Layer 0 leaf repository with no circular dependency on github-workflows or infra. Renovate updates Dockerfile base images, mise tools, npm and pip-compile locks, pre-commit hooks, GitHub Actions, and the commits of the kubeconform schemas.",
   "extends": [
     "config:recommended"
   ],
   "enabledManagers": [
+    "custom.regex",
     "dockerfile",
     "github-actions",
     "mise",
@@ -71,6 +72,16 @@
   "pip-compile": {
     "managerFilePatterns": ["/^python/[^/]+\\.txt$/"]
   },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The commits of the kubeconform schemas in the Dockerfile. Git finds the newest commit of the branch.",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["# renovate: depName=(?<depName>\\S+) branch=(?<currentValue>\\S+)\\nARG \\w+=(?<currentDigest>[a-f0-9]{40})\\n"],
+      "datasourceTemplate": "git-refs",
+      "packageNameTemplate": "https://github.com/{{{depName}}}"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
@@ -142,6 +153,12 @@
       "matchManagers": ["mise", "npm", "pip-compile"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "tools"
+    },
+    {
+      "description": "The two sources of the kubeconform schemas change on many days, so they move in one pull request each Monday.",
+      "matchDatasources": ["git-refs"],
+      "groupName": "kubeconform schemas",
+      "schedule": ["* * * * 1"]
     },
     {
       "description": "semgrep pins mcp==1.29.0, so uv finds no lock with the security fix. The hold ends when the lock takes the fix.",

@@ -75,7 +75,7 @@ Tools with no `linux/arm64` build: none (2026-11-19). If a tool has no build for
 
 ## Tool sources
 
-Each tool comes from one source. No version of a tool is copied into code: a version is only in the standard file of its source, and Renovate updates that file with a built-in manager.
+Each tool comes from one source. No version of a tool is copied into code: a version is only in the standard file of its source, and Renovate updates that file with a built-in manager. The two commits of the kubeconform schemas are the exception: they are in the `Dockerfile`, and a custom manager of `.github/renovate.json` updates them.
 
 The rule for apt: **use apt only where sid is current.** If sid does not have a tool, or has an old version of it, or if a tool's version must match another tool of the image (as `go` must match the language version of `golangci-lint`), a different source of the table below installs the tool: mise for a binary tool, the hashed lock of `python/` for a Python tool, and npm for a Node tool. On 2026-11-19, sid had gh 2.46.0 (upstream 2.105.0), kubectl 1.36.4 (1.37.2), promtool 3.5.3 (3.16.0), kustomize 5.8.1 (5.8.3) and gitleaks 8.26.0 (8.30.1). On 2026-11-22, sid had no copier package (upstream 9.19.1). On 2026-11-27, sid had ansible-lint 26.4.0 (upstream 26.11.1). `restic` is the exception: sid had the current 0.20.0 on 2026-12-26, but the tests of devops-cli replay the answers of one version, so mise pins it and an update is a pull request.
 
@@ -92,6 +92,7 @@ The manifests are the full lists of the tools:
 | uv, hashed lock | `python/<tool>.in`, `python/<tool>.txt` | Renovate `pip-compile` |
 | npm | `npm/package.json`, `npm/package-lock.json` | Renovate `npm` |
 | Typst package of RenderCV | the `ADD` line of the stage `typst-packages` in the `Dockerfile` | by hand, with RenderCV |
+| Schemas of kubeconform | the `ARG` lines of the stage `kubeconform-schemas` in the `Dockerfile` | Renovate `custom.regex`, each Monday |
 
 `test/tools.sh` runs each command of the image. Podman takes the place of Docker. The image has no Docker engine.
 
@@ -106,6 +107,22 @@ XDG_CACHE_HOME=/usr/local/share/rendercv-cache rendercv render resume.yaml
 ```
 
 Without the variable, the Typst compiler looks in the cache folder of the user, and downloads the package from `packages.typst.org` when that folder does not hold it. RenderCV 2.8 has no setting for a different folder, and the Typst compiler of RenderCV does not read `TYPST_PACKAGE_CACHE_PATH`. The image does not set `XDG_CACHE_HOME`, because each other tool would then use the folder as its cache.
+
+`kubeconform` downloads its schemas unless each `-schema-location` names a local folder. The image holds the schemas in `/usr/local/share/kubeconform`, and with these two locations a check needs no network:
+
+```sh
+kubeconform -strict -summary \
+  -schema-location '/usr/local/share/kubeconform/kubernetes/{{.ResourceKind}}{{.KindSuffix}}.json' \
+  -schema-location '/usr/local/share/kubeconform/crds/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+  manifests/
+```
+
+| Folder | Source | License |
+| --- | --- | --- |
+| `kubernetes/` | the strict schemas of the `master` branch of Kubernetes, the default of kubeconform, from [yannh/kubernetes-json-schema](https://github.com/yannh/kubernetes-json-schema), and the schema of `CustomResourceDefinition` with local references | Apache-2.0 |
+| `crds/` | each API group of [datreeio/CRDs-catalog](https://github.com/datreeio/CRDs-catalog) | MIT |
+
+A kind with no schema fails the check with `could not find schema`. A new custom resource needs no change here when the catalog has it: the next update of the commit brings its schema. Each folder holds the `LICENSE` file of its source.
 
 Each Python tool has a virtual environment of its own in `/usr/local/lib/devtools`. `uv pip sync --require-hashes` refuses a distribution that the lock file does not name with its hash. The lock files of `python/` are universal: they hold the hash of the wheel of each platform.
 
@@ -142,7 +159,7 @@ docker run --rm -v "$PWD:/src:ro" -w /src devtools:test actionlint
 docker run --rm -v "$PWD:/src:ro" -w /src devtools:test shellcheck test/*.sh
 ```
 
-`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. `rendercv` also renders one PDF. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, and no lock file of `/usr/local/lib/devtools` is writable by all users.
+`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. `rendercv` also renders one PDF, and `kubeconform` checks manifests with the schemas of the image. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, and no lock file of `/usr/local/lib/devtools` is writable by all users.
 
 ## CI
 

@@ -160,6 +160,36 @@ ADD --checksum=sha256:31374c788d6850c7fd3da742a67e8a753e5644fa0c677b845f75be8aa4
 WORKDIR /out/typst/packages/preview/fontawesome/0.6.0
 RUN tar -xzf /src/fontawesome.tar.gz
 
+# The schemas that kubeconform reads with no network, each from a commit that Renovate moves (the
+# custom manager of .github/renovate.json). Git fetches the schemas of one Kubernetes version only:
+# the archive of kubernetes-json-schema holds each version, and is larger than 625 MB. crds/ holds
+# each API group of the catalog, so a new custom resource needs no change here.
+# The strict schemas have none for CustomResourceDefinition, so the step adds the one of the folder
+# master/. Its references name a URL, and the step points them at _definitions.json of the strict
+# schemas. `$comment` states the change, as section 4 of the Apache License 2.0 asks. The text of
+# that license is in /usr/share/common-licenses of the image.
+FROM base AS kubeconform-schemas
+# renovate: depName=yannh/kubernetes-json-schema branch=master
+ARG KUBERNETES_SCHEMAS_COMMIT=d1c4696e4196b30341bd6831f1eaead0585ce936
+# renovate: depName=datreeio/CRDs-catalog branch=main
+ARG CRD_SCHEMAS_COMMIT=b2fda0af6c83ddb67f0f3190d0170c5daac622e6
+WORKDIR /src
+RUN mkdir -p /out/crds \
+    && git clone --quiet --revision="$KUBERNETES_SCHEMAS_COMMIT" --depth=1 --filter=tree:0 --sparse \
+         https://github.com/yannh/kubernetes-json-schema kubernetes \
+    && git -C kubernetes sparse-checkout set --sparse-index master-standalone-strict \
+    && git -C kubernetes show HEAD:master/customresourcedefinition-apiextensions-v1.json > crd.json \
+    && mv kubernetes/master-standalone-strict /out/kubernetes \
+    && mv kubernetes/LICENSE /out/kubernetes/ \
+    && jq '{"$comment": "Changed by dan-petty/devtools: each $ref names a local file."} + . \
+         | (.. | objects | select(has("$ref"))["$ref"]) \
+           |= sub("^https://.*/_definitions.json#"; "_definitions.json#")' \
+         crd.json > /out/kubernetes/customresourcedefinition-apiextensions-v1.json \
+    && git clone --quiet --revision="$CRD_SCHEMAS_COMMIT" --depth=1 --bare \
+         https://github.com/datreeio/CRDs-catalog crds.git \
+    && git -C crds.git archive --output=/src/crds.tar HEAD LICENSE ':(glob)*.*/*.json' \
+    && tar -xf crds.tar -C /out/crds
+
 FROM base AS devtools
 # The settings of the tools for each consumer image: no telemetry, no update notice and no
 # self-update. A tool of the image gets a new version only with a new image. DO_NOT_TRACK does not
@@ -197,6 +227,7 @@ COPY --from=npm-tools /usr/local/lib/devtools/npm/ /usr/local/lib/devtools/npm/
 # The step that renders sets XDG_CACHE_HOME to this folder. The image does not set the variable: each
 # other tool would then use the folder as its cache.
 COPY --from=typst-packages /out/ /usr/local/share/rendercv-cache/
+COPY --from=kubeconform-schemas /out/ /usr/local/share/kubeconform/
 # The commands of the Python and Node tools go on PATH.
 RUN ln -s ../lib/devtools/ansible-lint/bin/ansible-lint \
           ../lib/devtools/check-jsonschema/bin/check-jsonschema \
