@@ -106,8 +106,8 @@ run zizmor --version
 # or that names a URL in `$ref`, fails here. The strict schemas refuse a field that they do not know.
 schemas=/usr/local/share/kubeconform
 kubeconform=(kubeconform -strict -summary
-  -schema-location "$schemas/kubernetes/{{.ResourceKind}}{{.KindSuffix}}.json"
-  -schema-location "$schemas/crds/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json")
+  -schema-location "$schemas/crds/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json"
+  -schema-location "$schemas/kubernetes/{{.ResourceKind}}{{.KindSuffix}}.json")
 run "${kubeconform[@]}" - <<'EOF'
 apiVersion: v1
 kind: ConfigMap

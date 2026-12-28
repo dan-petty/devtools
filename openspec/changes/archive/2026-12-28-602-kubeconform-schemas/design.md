@@ -1,6 +1,6 @@
 # Design: #602
 
-kubeconform looks for a schema at each `-schema-location` in turn. The folder `kubernetes/` has the file names of `yannh/kubernetes-json-schema`, and `crds/` has those of the CRDs-catalog, so a check needs one location for each folder and no list of API groups.
+kubeconform looks for a schema at each `-schema-location` in turn. The folder `kubernetes/` has the file names of `yannh/kubernetes-json-schema`, and `crds/` has those of the CRDs-catalog, so a check needs one location for each folder and no list of API groups. `crds/` comes first: a built-in file name holds only the first label of the API group, and a custom resource can match it.
 
 The schemas come from the folder `master-standalone-strict`, the same that kubeconform downloads by default with `-strict`. That folder holds no schema of `CustomResourceDefinition`. The folder `master/` has it, with three references to a URL of `_definitions.json`. The strict folder has a file of that name too, so the step points the references at it, and the schema also refuses an unknown field.
 

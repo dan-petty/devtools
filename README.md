@@ -112,10 +112,12 @@ Without the variable, the Typst compiler looks in the cache folder of the user, 
 
 ```sh
 kubeconform -strict -summary \
-  -schema-location '/usr/local/share/kubeconform/kubernetes/{{.ResourceKind}}{{.KindSuffix}}.json' \
   -schema-location '/usr/local/share/kubeconform/crds/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+  -schema-location '/usr/local/share/kubeconform/kubernetes/{{.ResourceKind}}{{.KindSuffix}}.json' \
   manifests/
 ```
+
+`crds/` comes first. The name of a built-in schema holds only the first label of the API group, so in the other order a `PodGroup` of `scheduling.volcano.sh` gets the built-in schema of the group `scheduling.k8s.io`.
 
 | Folder | Source | License |
 | --- | --- | --- |
