@@ -174,9 +174,12 @@ jobs:
           password: ${{ github.token }}
 
       # The push has no tag: the publish job tags the manifest list.
+      # A stuck push stops after 10 minutes. The next step tries once more with the layers that
+      # this step built, and a second failure fails the job.
       - name: Push the image by digest
         id: push
-        timeout-minutes: 20
+        timeout-minutes: 10
+        continue-on-error: true
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
@@ -188,10 +191,23 @@ jobs:
           pull: ${{ env.REBUILD }}
           no-cache: ${{ env.REBUILD }}
 
+      - name: Push the image by digest again
+        id: push-again
+        if: ${{ steps.push.outcome == 'failure' }}
+        timeout-minutes: 10
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+          sbom: true
+          provenance: mode=max
+
       - name: Keep the digest for the publish job
         timeout-minutes: 1
         env:
-          DIGEST: ${{ steps.push.outputs.digest }}
+          DIGEST: ${{ steps.push.outputs.digest || steps.push-again.outputs.digest }}
         run: |
           mkdir -p "$RUNNER_TEMP/digests"
           touch "$RUNNER_TEMP/digests/${DIGEST#sha256:}"
