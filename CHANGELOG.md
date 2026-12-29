@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.20.8](https://github.com/dan-petty/devtools/compare/v1.20.7...v1.20.8) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update hadolint to v2.19.0 ([#634](https://github.com/dan-petty/devtools/issues/634)) ([1e821aa](https://github.com/dan-petty/devtools/commit/1e821aa4dec88e3dc3516d7a81a9b9a9c14768fc))
+* **deps:** update tools ([#633](https://github.com/dan-petty/devtools/issues/633)) ([cf6e9ef](https://github.com/dan-petty/devtools/commit/cf6e9ef64a57bf66dff8b064ad6dd6c7900f75c1))
+
 ## [1.20.7](https://github.com/dan-petty/devtools/compare/v1.20.6...v1.20.7) (2026-12-29)
 
 
