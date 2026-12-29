@@ -10,13 +10,13 @@ The required check `CI gate` failed on `main` (1490f11) because the step `Push t
 - Add the step `Push the image by digest again` (`id: push-again`) directly after it, with `if: ${{ steps.push.outcome == 'failure' }}`, `timeout-minutes: 10`, the same action and inputs as the first step except `pull` and `no-cache`, and no `continue-on-error`, so a second failure fails the job and `CI gate`.
 - Set `DIGEST: ${{ steps.push.outputs.digest || steps.push-again.outputs.digest }}` in the step `Keep the digest for the publish job`.
 - Keep `timeout-minutes: 30` on the `push` job and keep the `gate` job and its `allowed-skips` expression unchanged.
-- Add the capability `image-push` to record the short step limit, the one retry, the digest fallback and the unchanged job and gate limits. The change fits one pull request.
+- Carry no spec delta: the change alters only a CI workflow, `.github/workflows/image.yml`, and no behavior a consumer observes. The change fits one pull request.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `image-push`: the bounded push step and its one retry by digest in the image workflow.
+None.
 
 ### Modified Capabilities
 
