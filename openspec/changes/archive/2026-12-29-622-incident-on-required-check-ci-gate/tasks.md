@@ -4,15 +4,15 @@
 
 Kind: other. Reads: `.github/workflows/image.yml`. Changes: `.github/workflows/image.yml`.
 
-- [ ] 1.1 Set `timeout-minutes: 10` and `continue-on-error: true` on the step `Push the image by digest` (`id: push`) in the `push` job of `.github/workflows/image.yml`.
+- [x] 1.1 Set `timeout-minutes: 10` and `continue-on-error: true` on the step `Push the image by digest` (`id: push`) in the `push` job of `.github/workflows/image.yml`.
   - Verification: `$ actionlint`
   - Verification: `$ zizmor --offline .github/workflows`
   - Verification: `$ pre-commit run check-yaml --all-files`
-- [ ] 1.2 Add the step `Push the image by digest again` (`id: push-again`) directly after `Push the image by digest`, with `if: ${{ steps.push.outcome == 'failure' }}`, `timeout-minutes: 10`, the same `uses` line and inputs as the first step except `pull` and `no-cache`, and no `continue-on-error`.
+- [x] 1.2 Add the step `Push the image by digest again` (`id: push-again`) directly after `Push the image by digest`, with `if: ${{ steps.push.outcome == 'failure' }}`, `timeout-minutes: 10`, the same `uses` line and inputs as the first step except `pull` and `no-cache`, and no `continue-on-error`.
   - Verification: `$ actionlint`
   - Verification: `$ zizmor --offline .github/workflows`
   - Verification: `$ pre-commit run check-yaml --all-files`
-- [ ] 1.3 Set `DIGEST: ${{ steps.push.outputs.digest || steps.push-again.outputs.digest }}` in the step `Keep the digest for the publish job`, and keep `timeout-minutes: 30` on the `push` job and the `gate` job with its `allowed-skips` expression unchanged.
+- [x] 1.3 Set `DIGEST: ${{ steps.push.outputs.digest || steps.push-again.outputs.digest }}` in the step `Keep the digest for the publish job`, and keep `timeout-minutes: 30` on the `push` job and the `gate` job with its `allowed-skips` expression unchanged.
   - Verification: `$ actionlint`
   - Verification: `$ zizmor --offline .github/workflows`
   - Verification: `$ pre-commit run --all-files`
