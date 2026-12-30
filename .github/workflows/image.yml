@@ -23,9 +23,6 @@ concurrency:
   group: image-${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  IMAGE: ghcr.io/${{ github.repository }}
-
 jobs:
   # The release that the run publishes. A release tag vX.Y.Z publishes its own commit. The daily
   # rebuild and a manual run on main build the commit of the newest release again. Each other run
@@ -94,6 +91,11 @@ jobs:
           platform: linux/amd64
           arch: amd64
           rebuild: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+      - uses: ./.github/actions/test-stack # zizmor: ignore[self-repository]
+        with:
+          stack: base
+          arch: amd64
+          max-size-mb: 800
 
   test-arm64:
     name: Build, test and scan (linux/arm64)
@@ -115,18 +117,25 @@ jobs:
           platform: linux/arm64
           arch: arm64
           rebuild: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+      - uses: ./.github/actions/test-stack # zizmor: ignore[self-repository]
+        with:
+          stack: base
+          arch: arm64
+          max-size-mb: 800
 
   # For a release, after the two platforms pass: build the image of each platform again on a runner
   # of its architecture, and push it by digest with SBOM and provenance attestations. Only this job
   # and the publish job can write packages.
   push:
-    name: Push by digest (${{ matrix.platform }})
+    name: Push by digest (${{ matrix.image }}, ${{ matrix.platform }})
     needs: [release, test, test-arm64]
     if: ${{ needs.release.outputs.version != '' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
     strategy:
       matrix:
+        image: [devtools, base]
+        platform: [linux/amd64, linux/arm64]
         include:
           - platform: linux/amd64
             arch: amd64
@@ -134,10 +143,15 @@ jobs:
           - platform: linux/arm64
             arch: arm64
             runner: ubuntu-24.04-arm
+          - image: base
+            package: /base
+            description: Debian sid with the tools that each project needs, for a dev container or a CI job.
     permissions:
       contents: read # Check out the repository.
       packages: write # Push the image of the platform to GHCR.
+    # devtools has no `package`: it is the package of the repository itself.
     env:
+      IMAGE: ghcr.io/${{ github.repository }}${{ matrix.package }}
       REBUILD: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     steps:
       # The commit of the release, or the commit of the event when the run publishes nothing.
@@ -164,6 +178,8 @@ jobs:
             type=raw,value=${{ needs.release.outputs.version }}
           labels: |
             org.opencontainers.image.revision=${{ needs.release.outputs.sha }}
+            ${{ matrix.description && format('org.opencontainers.image.title=devtools/{0}', matrix.image) }}
+            ${{ matrix.description && format('org.opencontainers.image.description={0}', matrix.description) }}
 
       - name: Log in to GHCR
         timeout-minutes: 5
@@ -185,6 +201,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          target: ${{ matrix.image }}
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true,rewrite-timestamp=true
@@ -200,6 +217,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          target: ${{ matrix.image }}
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true,rewrite-timestamp=true
@@ -218,7 +236,7 @@ jobs:
         timeout-minutes: 5
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: digests-${{ matrix.arch }}
+          name: digests-${{ matrix.image }}-${{ matrix.arch }}
           path: ${{ runner.temp }}/digests/*
           if-no-files-found: error
           retention-days: 1
@@ -228,13 +246,15 @@ jobs:
   # image of its platform into the image store of Docker, where the default builder and Trivy read
   # it.
   verify:
-    name: Test and scan the pushed image (${{ matrix.platform }})
+    name: Test and scan the pushed image (${{ matrix.image }}, ${{ matrix.platform }})
     needs: [release, push]
     if: ${{ needs.release.outputs.version != '' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     strategy:
       matrix:
+        image: [devtools, base]
+        platform: [linux/amd64, linux/arm64]
         include:
           - platform: linux/amd64
             arch: amd64
@@ -242,10 +262,18 @@ jobs:
           - platform: linux/arm64
             arch: arm64
             runner: ubuntu-24.04-arm
+          - image: devtools
+            test-script: tools.sh
+          - image: base
+            package: /base
+            test-script: base.sh
     permissions:
       contents: read # Check out the repository.
       packages: read # Pull the pushed image from GHCR.
       security-events: write # Upload the SARIF of the scans to code scanning.
+    # devtools has no `package`: it is the package of the repository itself.
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}${{ matrix.package }}
     steps:
       # The commit of the release, or the commit of the event when the run publishes nothing.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -258,7 +286,7 @@ jobs:
         timeout-minutes: 5
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: digests-${{ matrix.arch }}
+          name: digests-${{ matrix.image }}-${{ matrix.arch }}
           path: ${{ runner.temp }}/digests
 
       - name: Get the pushed image
@@ -298,11 +326,14 @@ jobs:
         timeout-minutes: 5
         env:
           PUSHED: ${{ steps.pushed.outputs.image }}
+          TEST_SCRIPT: ${{ matrix.test-script }}
         run: >-
           docker buildx build --builder default --no-cache --output type=cacheonly
-          --build-arg "DEVTOOLS=$PUSHED" --file test/tools.Dockerfile test
+          --build-arg "DEVTOOLS=$PUSHED" --build-arg "TEST_SCRIPT=$TEST_SCRIPT"
+          --file test/tools.Dockerfile test
 
       - name: Test a COPY --from of one command of the pushed image into Debian trixie
+        if: ${{ matrix.image == 'devtools' }}
         timeout-minutes: 5
         env:
           PUSHED: ${{ steps.pushed.outputs.image }}
@@ -310,13 +341,16 @@ jobs:
           docker buildx build --builder default --build-arg "DEVTOOLS=$PUSHED"
           --file test/copy-probe.Dockerfile test
 
+      # Trivy scans devtools only: each other image has the same binaries and lock files.
       - name: Get the date for the Trivy cache key
+        if: ${{ matrix.image == 'devtools' }}
         id: date
         timeout-minutes: 1
         run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
 
       # The databases that the test job saved, or those of an earlier day.
       - name: Restore the Trivy databases
+        if: ${{ matrix.image == 'devtools' }}
         timeout-minutes: 5
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -328,6 +362,7 @@ jobs:
 
       # Report-only, as in the test job.
       - name: Scan the pushed image with Trivy
+        if: ${{ matrix.image == 'devtools' }}
         timeout-minutes: 10
         env:
           PUSHED: ${{ steps.pushed.outputs.image }}
@@ -352,23 +387,35 @@ jobs:
         uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
         with:
           image: ${{ steps.pushed.outputs.image }}
-          category: grype-pushed-devtools-${{ matrix.arch }}
+          category: grype-pushed-${{ matrix.image }}-${{ matrix.arch }}
 
   # For a release, after the checks of each pushed digest pass: one manifest list of the platform
   # digests, with the build provenance attestation of the list. The list gets the tag X.Y.Z, then
   # the attestation, and the tags X.Y, X and `latest` move to it only after the attestation passes.
   # The daily rebuild moves the same 4 tags to the new digest.
   publish:
-    name: Publish the manifest list
+    name: Publish the manifest list (${{ matrix.image }})
     needs: [release, verify]
     if: ${{ needs.release.outputs.version != '' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 15
+    strategy:
+      # A failure for one image does not stop the tags of the others half way.
+      fail-fast: false
+      matrix:
+        image: [devtools, base]
+        include:
+          - image: base
+            package: /base
+            description: Debian sid with the tools that each project needs, for a dev container or a CI job.
     permissions:
       contents: read # Read the newest release.
       packages: write # Push the manifest list and its attestation to GHCR.
       id-token: write # Sign the build provenance attestation.
       attestations: write # Store the build provenance attestation.
+    # devtools has no `package`: it is the package of the repository itself.
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}${{ matrix.package }}
     steps:
       # The tags X.Y, X and `latest` name the newest release. A newer release can come while this
       # run builds, for example during a daily rebuild. Then this run stops and moves no tag: the
@@ -391,7 +438,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: ${{ runner.temp }}/digests
-          pattern: digests-*
+          pattern: digests-${{ matrix.image }}-*
           merge-multiple: true
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -423,6 +470,8 @@ jobs:
           flavor: latest=true
           annotations: |
             org.opencontainers.image.revision=${{ needs.release.outputs.sha }}
+            ${{ matrix.description && format('org.opencontainers.image.title=devtools/{0}', matrix.image) }}
+            ${{ matrix.description && format('org.opencontainers.image.description={0}', matrix.description) }}
 
       # One manifest list holds the image and the SBOM and provenance attestations of each
       # platform. `imagetools create` copies no layer: each platform digest is in GHCR already.

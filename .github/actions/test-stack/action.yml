@@ -1,0 +1,52 @@
+name: Build, test, and scan the image of one stack
+description: Build one stage of the Dockerfile, and test and scan its image. Run it after the test-image action, which lints the files and makes the layers that the stages share.
+
+inputs:
+  stack:
+    description: The stage of the Dockerfile, which is also the name of the image and of its test script.
+    required: true
+  arch:
+    description: Target architecture (amd64 or arm64).
+    required: true
+  max-size-mb:
+    description: The largest size of the uncompressed layers, in MB.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Build
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      with:
+        builder: default
+        context: .
+        target: ${{ inputs.stack }}
+        load: true
+        tags: devtools-${{ inputs.stack }}:test
+
+    - name: Check the image size
+      shell: bash
+      env:
+        STACK: ${{ inputs.stack }}
+        ARCH: ${{ inputs.arch }}
+        MAX_SIZE_MB: ${{ inputs.max-size-mb }}
+      run: |
+        size=$(docker history --human=false --format '{{.Size}}' "devtools-$STACK:test" | awk '{ sum += $1 } END { printf "%d", sum / 1e6 }')
+        echo "Size of devtools/$STACK (linux/$ARCH): $size MB of at most $MAX_SIZE_MB MB, the sum of the uncompressed layers" | tee -a "$GITHUB_STEP_SUMMARY"
+        [ "$size" -le "$MAX_SIZE_MB" ]
+
+    - name: Test the tools
+      shell: bash
+      env:
+        STACK: ${{ inputs.stack }}
+      run: >-
+        docker buildx build --builder default --no-cache --output type=cacheonly
+        --build-arg "DEVTOOLS=devtools-$STACK:test" --build-arg "TEST_SCRIPT=$STACK.sh"
+        --file test/tools.Dockerfile test
+
+    # Trivy does not scan this image: it reads the same binaries and lock files in the devtools image.
+    - name: Scan the Debian packages
+      uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
+      with:
+        image: devtools-${{ inputs.stack }}:test
+        category: grype-image-${{ inputs.stack }}-${{ inputs.arch }}
