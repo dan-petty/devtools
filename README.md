@@ -1,8 +1,8 @@
 # devtools
 
-One container image with the command-line tools of a DevOps workstation, for `linux/amd64` and `linux/arm64`. Use it as a dev container base or as a CI job container. Each release is versioned and has a build provenance attestation, and the newest release is rebuilt each week. The binary, Python and Node tools are locked by checksum. The apt packages follow Debian sid.
+The command-line tools of a DevOps workstation, ready to use in one container image. Start a dev container from it, or run your CI jobs in it, and everyone works with the same tools. It runs on `linux/amd64` and `linux/arm64`.
 
-Some of the tools: kubectl, helm, kustomize, k9s, argocd, OpenTofu, tflint, Ansible, trivy, gitleaks, zizmor, osv-scanner, promtool, gh, Go, Python and Node. The full lists are [`mise.toml`](mise.toml), [`python/`](python), [`npm/package.json`](npm/package.json) and the apt step of the [`Dockerfile`](Dockerfile).
+Inside you'll find kubectl, helm, kustomize, k9s, argocd, OpenTofu, tflint, Ansible, trivy, gitleaks, zizmor, osv-scanner, promtool, gh, Go, Python, Node and more. The full lists are [`mise.toml`](mise.toml), [`python/`](python), [`npm/package.json`](npm/package.json) and the apt step of the [`Dockerfile`](Dockerfile).
 
 Try it:
 
@@ -10,7 +10,13 @@ Try it:
 docker run --rm -it ghcr.io/dan-petty/devtools:latest zsh
 ```
 
-One manifest list holds the two platforms, and Docker pulls the image of your platform. The first run downloads about 2.5 GB. The image has no login user. It holds the tools that the dev container and the jobs of [devops-cli](https://github.com/dan-petty/devops-cli) need.
+The first run downloads about 2.5 GB. Docker picks the image for your platform on its own.
+
+- **Versioned:** each release has a version tag and a build provenance attestation that you can verify.
+- **Kept fresh:** the newest release is rebuilt each week.
+- **Locked:** the binary, Python and Node tools are locked by checksum. The apt packages follow Debian sid.
+
+The image has no login user, so add your own as shown below. It's also the image behind the dev container and the jobs of [devops-cli](https://github.com/dan-petty/devops-cli).
 
 ## Use the image
 
