@@ -77,12 +77,15 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
 # The step removes the files that are different in each build: the logs, the cache of ldconfig and
 # the machine ID, which the last stage makes again. Python validates its bytecode by file time, and
 # the new file times of the layers would make the bytecode stale. With SOURCE_DATE_EPOCH set, Python
-# writes bytecode that it validates by hash.
+# writes bytecode that it validates by hash when a package script compiles a module. An import does
+# not obey SOURCE_DATE_EPOCH, so PYTHONDONTWRITEBYTECODE stops the bytecode of the imports in these
+# scripts.
 FROM sid AS base
 ARG DEBIAN_FRONTEND=noninteractive
 ARG SOURCE_DATE_EPOCH
 # hadolint ignore=DL3008
-RUN printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian' 'Suites: testing' \
+RUN export PYTHONDONTWRITEBYTECODE=1 \
+    && printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian' 'Suites: testing' \
          'Components: main' 'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
          > /etc/apt/sources.list.d/testing.sources \
     && printf '%s\n' 'Package: *' 'Pin: release a=testing' 'Pin-Priority: 100' \

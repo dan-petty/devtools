@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs each tool of the image once and prints its version. A tool that is missing, that does not
-# start or that runs for more than 60 s fails the test with its name. Then the script checks the
+# start or that runs for more than 60 s fails the test with its name. The script also checks the
 # state of the image. test/tools.Dockerfile runs this script in the image with no network.
 set -euo pipefail
 
@@ -16,6 +16,26 @@ run() {
   fi
   return "$status"
 }
+
+# The push job sets each newer file time of a layer to a constant. Python takes bytecode that it
+# validates by file time as stale then, and compiles the module again at each start. Bytes 4 to 7 of
+# a .pyc file are 0 for such bytecode, and not 0 for bytecode that Python validates by hash. This
+# check is the first one, because the tools can write bytecode when they run as root.
+echo "+ find the bytecode that Python validates by file time"
+stale=$(python3.15 -B - <<'EOF'
+import pathlib
+
+for path in pathlib.Path("/usr").rglob("*.pyc"):
+    with path.open("rb") as file:
+        if file.read(8)[4:] == bytes(4):
+            print(path)
+EOF
+)
+if [ -n "$stale" ]; then
+  echo "FAIL: Python validates $(wc -l <<< "$stale") bytecode files by file time:" >&2
+  head -n 20 <<< "$stale" >&2
+  exit 1
+fi
 
 # apt
 run ansible --version
@@ -315,24 +335,6 @@ echo "+ find /usr/local/lib/devtools -name .lock -perm -002"
 writable=$(find /usr/local/lib/devtools -name .lock -perm -002)
 if [ -n "$writable" ]; then
   echo "FAIL: all users can write these lock files: $writable" >&2
-  exit 1
-fi
-
-# The push job sets each newer file time of a layer to a constant. Python takes bytecode that it
-# validates by file time as stale then, and compiles the module again at each start. Bytes 4 to 7 of
-# a .pyc file are 0 for such bytecode, and not 0 for bytecode that Python validates by hash.
-echo "+ find the bytecode that Python validates by file time"
-stale=$(python3.15 - <<'EOF'
-import pathlib
-
-for path in pathlib.Path("/usr").rglob("*.pyc"):
-    with path.open("rb") as file:
-        if file.read(8)[4:] == bytes(4):
-            print(path)
-EOF
-)
-if [ -n "$stale" ]; then
-  echo "FAIL: Python validates $(wc -l <<< "$stale") bytecode files by file time, for example: $(head -n 3 <<< "$stale" | paste -sd " ")" >&2
   exit 1
 fi
 
