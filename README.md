@@ -96,6 +96,8 @@ The manifests are the full lists of the tools:
 
 `test/tools.sh` runs each command of the image. Podman takes the place of Docker. The image has no Docker engine.
 
+The image starts from `debian:sid-slim`. Debian builds it from the same packages as `debian:sid`, but its `dpkg` configuration leaves out the manuals, the documents and the translations of each package. If your image needs them, delete `/etc/dpkg/dpkg.cfg.d/docker` before you install the package.
+
 `mise.lock` holds the download URL and the sha256 checksum of each mise tool for `linux-x64` and `linux-arm64`. The build runs `mise install --locked`, which refuses a tool that has no locked URL. The copy loop of the `Dockerfile` copies each command of a mise tool to `/usr/local/bin`, or copies the whole install tree when a tool needs its tree (such as `/usr/local/go` for `go`), and `test/manifests.sh` fails when the loop does not name a tool of `mise.toml`. `GOTOOLCHAIN=local` keeps `go` to the toolchain of `mise.lock`. mise, uv and uvx come from their official images at a pinned digest: the last stage copies them into `/usr/local/bin` with `COPY --from`. The build uses that mise, and the image has it for the repositories that pin their tools in a `mise.toml` of their own: `mise install --locked` and `mise exec` of such a repository need only the `mise` command from the image. The image does not activate mise in a shell, so mise changes no `PATH`.
 
 The image has two Python versions from apt. `python3.15` is the primary Python for projects and tool environments (`ansible-lint`, `check-jsonschema`, `commitizen`, `copier`, `pre-commit`, `rendercv`). `python3.14` stays isolated for `semgrep` only until upstream publishes Python 3.15 wheels.
