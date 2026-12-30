@@ -15,7 +15,10 @@
 
 ARG SOURCE_DATE_EPOCH=1767225600
 
-FROM debian:sid-slim@sha256:519babd7eb8bea95d110bfcd2c322c1a4ddb453dcba0aec454073917eec5d28a AS sid
+# The Debian image of each stage. It is an argument, so that the image `base` can name it in its labels.
+ARG DEBIAN=debian:sid-slim@sha256:519babd7eb8bea95d110bfcd2c322c1a4ddb453dcba0aec454073917eec5d28a
+
+FROM ${DEBIAN} AS sid
 FROM jdxcode/mise:2026.12.22@sha256:e1f5580ab239e3eee23fddfcc3c0695c59e9de6a54607d73f9389d13fa73d455 AS mise
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
@@ -80,7 +83,7 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
 # writes bytecode that it validates by hash when a package script compiles a module. An import does
 # not obey SOURCE_DATE_EPOCH, so PYTHONDONTWRITEBYTECODE stops the bytecode of the imports in these
 # scripts.
-FROM sid AS base
+FROM sid AS apt-tools
 ARG DEBIAN_FRONTEND=noninteractive
 ARG SOURCE_DATE_EPOCH
 # hadolint ignore=DL3008
@@ -141,8 +144,8 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
 # build a distribution from source, so a package with no wheel for the platform fails the build.
 # uv makes a .lock file in each environment that all users can write. The image does not use the
 # lock files after the sync, so the step removes them. SOURCE_DATE_EPOCH has the same purpose as in
-# the stage `base`.
-FROM base AS python-tools
+# the stage `apt-tools`.
+FROM apt-tools AS python-tools
 ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=bind,source=python,target=/tmp/python \
@@ -168,7 +171,7 @@ RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
 # install script too, but the script is not needed: the bin/kilo launcher finds the native package
 # in node_modules. `allowScripts` does not approve it, and `npm rebuild` does not run it. The
 # launcher fails when the native package is missing, so `kilo --version` fails the build.
-FROM base AS npm-tools
+FROM apt-tools AS npm-tools
 WORKDIR /usr/local/lib/devtools/npm
 COPY npm/package.json npm/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
@@ -198,7 +201,7 @@ RUN tar -xzf /src/fontawesome.tar.gz
 # master/. Its references name a URL, and the step points them at _definitions.json of the strict
 # schemas. `$comment` states the change, as section 4 of the Apache License 2.0 asks. The text of
 # that license is in /usr/share/common-licenses of the image.
-FROM base AS kubeconform-schemas
+FROM apt-tools AS kubeconform-schemas
 # renovate: depName=yannh/kubernetes-json-schema branch=master
 ARG KUBERNETES_SCHEMAS_COMMIT=d1c4696e4196b30341bd6831f1eaead0585ce936
 # renovate: depName=datreeio/CRDs-catalog branch=main
@@ -220,7 +223,53 @@ RUN mkdir -p /out/crds \
     && git -C crds.git archive --output=/src/crds.tar HEAD LICENSE ':(glob)*.*/*.json' \
     && tar -xf crds.tar -C /out/crds
 
-FROM base AS devtools
+# The image devtools/base: the tools that each project needs, for a dev container or a CI job. It has no
+# Kubernetes, OpenTofu or agent tool. The step of the apt packages follows the rules of the stage
+# apt-tools. Each of these packages installs from sid, so the step has no testing source. python3.15
+# runs pre-commit.
+FROM sid AS base
+ARG DEBIAN
+ARG DEBIAN_FRONTEND=noninteractive
+ARG SOURCE_DATE_EPOCH
+LABEL devcontainer.metadata='[{"remoteUser":"vscode"}]' \
+      org.opencontainers.image.base.name="docker.io/library/${DEBIAN%@*}" \
+      org.opencontainers.image.base.digest="${DEBIAN#*@}"
+ENV LANG=C.UTF-8 \
+    DO_NOT_TRACK=1 \
+    GH_NO_UPDATE_NOTIFIER=1 \
+    MISE_USE_VERSIONS_HOST_TRACK=0 \
+    MISE_DISABLE_UPDATE_WARNING=1
+# hadolint ignore=DL3008
+RUN export PYTHONDONTWRITEBYTECODE=1 \
+    && apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends \
+       ca-certificates \
+       curl \
+       git \
+       jq \
+       less \
+       make \
+       openssh-client \
+       python3.15 \
+       sudo \
+       unzip \
+       zsh \
+    && rm -rf /var/lib/apt/lists/* /var/cache/ldconfig/aux-cache \
+    && find /var/log -type f -delete
+COPY --from=uv /uv /uvx /usr/local/bin/
+COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
+COPY --from=mise-tools /out/bin/development/gh /out/bin/security/gitleaks /usr/local/bin/
+COPY --from=python-tools /usr/local/lib/devtools/pre-commit/ /usr/local/lib/devtools/pre-commit/
+# The user of a dev container. The image starts as root, because the `container:` of a GitHub job needs
+# root. With no .zshrc, the first start of zsh asks questions, so the user gets the one of Debian.
+RUN ln -s ../lib/devtools/pre-commit/bin/pre-commit /usr/local/bin/ \
+    && cp /etc/zsh/newuser.zshrc.recommended /etc/skel/.zshrc \
+    && useradd --create-home --uid 1000 --shell /usr/bin/zsh vscode \
+    && echo 'vscode ALL=(root) NOPASSWD:ALL' > /etc/sudoers.d/vscode \
+    && chmod 0440 /etc/sudoers.d/vscode
+
+FROM apt-tools AS devtools
 # The settings of the tools for each consumer image: no telemetry, no update notice and no
 # self-update. A tool of the image gets a new version only with a new image. DO_NOT_TRACK does not
 # stop the install report of mise; MISE_USE_VERSIONS_HOST_TRACK=0 stops it.
