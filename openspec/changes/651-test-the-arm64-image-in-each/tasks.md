@@ -13,7 +13,8 @@ Kind: workflows. Reads: the run history of `.github/workflows/image.yml` on GitH
 
 Kind: workflows. Reads: `.github/workflows/image.yml`. Changes: `.github/workflows/image.yml`.
 
-- [ ] 2.1 Add the job `changes`, named `Find the changed files`, as written in design.md: `runs-on: ubuntu-26.04`, `timeout-minutes: 5`, `permissions: pull-requests: read`, `outputs: image: ${{ steps.files.outputs.image }}`, and the step `files` that outputs `false` for an event that is not a pull request and otherwise reads `repos/$GITHUB_REPOSITORY/pulls/$PR/files` with `gh api --paginate --slurp` and the jq filter `.[][].filename`. Put it directly after the `release` job.
+- [ ] 2.1 Add the job `changes`, named `Find the changed files`, as written in design.md: `runs-on: ubuntu-26.04`, `timeout-minutes: 5`, `permissions: pull-requests: read`, `outputs: image: ${{ steps.files.outputs.image }}`, and the step `files` that outputs `false` for an event that is not a pull request and otherwise reads `repos/$GITHUB_REPOSITORY/pulls/$PR/files` with `gh api --paginate` and the jq filter `.[].filename`. Put it directly after the `release` job.
+  - Verification: `$ devops gh api --paginate repos/dan-petty/devtools/pulls/662/files --jq '.[].filename'` exits 0 and prints file names
   - Verification: `$ actionlint`
   - Verification: `$ zizmor --offline .github/workflows`
   - Verification: `$ pre-commit run check-yaml --all-files`

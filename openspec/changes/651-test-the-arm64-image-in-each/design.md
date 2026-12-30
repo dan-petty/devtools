@@ -57,8 +57,8 @@ The job runs on `ubuntu-26.04` for every event, with `timeout-minutes: 5`, `perm
             echo "image=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          files=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
-            --jq '.[][].filename')
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+            --jq '.[].filename')
           image=false
           while IFS= read -r file; do
             case "$file" in
@@ -73,7 +73,7 @@ The job runs on `ubuntu-26.04` for every event, with `timeout-minutes: 5`, `perm
           echo "image=$image" >> "$GITHUB_OUTPUT"
 ```
 
-The step reads every page: `--slurp` wraps the pages of the files endpoint into one array, and `.[][].filename` then lists the file of each page. The step has no `|| true`, so `gh api` exits non-zero on an API error and stops the step: the job fails and so does `CI gate`. That is deliberate. A default of `false` on an error would output no image change, and a broken arm64 image could merge during an API outage.
+The step reads every page: `gh` applies the filter `.[].filename` to each page and prints one name on each line. The step does not use `--slurp`, because `gh` refuses that flag together with `--jq`. The step has no `|| true`, so `gh api` exits non-zero on an API error and stops the step: the job fails and so does `CI gate`. That is deliberate. A default of `false` on an error would output no image change, and a broken arm64 image could merge during an API outage.
 
 Alternatives:
 
@@ -118,7 +118,7 @@ The issue asks to measure the job before the change. The history of the runs is 
 - **The files endpoint is capped at 3000 files of one pull request.** A pull request that changes more than 3000 files would miss an image file beyond the cap, and the gate would allow the skip of `test-arm64`. → Such a pull request is not a change of this repository's workflow, and the publishing run still tests `linux/arm64`; the limit is documented in the step comment. The owner can raise it by requiring the job in the ruleset.
 - **A failure of `gh api` fails the pull request check.** A rate limit or an API outage of the `pull-requests` endpoint would fail `Find the changed files` and `CI gate`, and a re-run recovers. → This is the safe direction: the alternative, a default of `false`, would let a broken arm64 change merge during an API outage.
 - **A pull request of this repository adds one arm64 run per push.** → The concurrency group of the pull request ref cancels the older run, and the job runs only when a file of the image changed.
-- **`--slurp` behaviour on one page.** `gh` wraps the pages into an outer array only with `--paginate --slurp`; the jq filter `.[][].filename` then reads each page. → `gh` 2.108 documents `--slurp` for `--paginate` (`gh help api`), and the live read of the first pull request run proves it: `Find the changed files` exits 0 for a pull request of one changed file and for one of more than 100 files.
+- **The checks of the repository do not run the read of the file list.** `actionlint` and `zizmor` pass with a command that `gh` refuses. → Task 2.1 runs the command against an open pull request before the push, and the first pull request run proves the job.
 - **A pull request from a fork reads the API with the token of the workflow.** → The permission `pull-requests: read` is enough for a public repository, and the job checks out no code, so the run runs no code of the fork.
 
 ## Open Questions
