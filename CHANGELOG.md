@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.10](https://github.com/dan-petty/devtools/compare/v1.20.9...v1.20.10) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update zizmor to v1.34.0 ([#641](https://github.com/dan-petty/devtools/issues/641)) ([e2ad82b](https://github.com/dan-petty/devtools/commit/e2ad82b2978e84cc5345db81258584c037d9d126))
+
 ## [1.20.9](https://github.com/dan-petty/devtools/compare/v1.20.8...v1.20.9) (2026-12-29)
 
 
