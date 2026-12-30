@@ -70,8 +70,48 @@ jobs:
           echo "This run publishes the release $tag, commit $sha." | tee -a "$GITHUB_STEP_SUMMARY"
           { echo "sha=$sha"; echo "version=${BASH_REMATCH[1]}"; } >> "$GITHUB_OUTPUT"
 
-  # Pull requests and pushes to main build linux/amd64 only; release tags, weekly schedules, and
-  # manual dispatches on main also run linux/arm64 via test-arm64 below.
+  # The file list of the pull request decides whether the run tests linux/arm64. An event that is
+  # not a pull request changes no file of the image. The files endpoint holds at most 3000 files of
+  # one pull request. The step fails on an API error, which fails CI gate: a default of false would
+  # let a broken arm64 image merge during an API outage.
+  changes:
+    name: Find the changed files
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read # List the files of the pull request.
+    outputs:
+      image: ${{ steps.files.outputs.image }}
+    steps:
+      - id: files
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then
+            echo "This run is not a pull request, so it changes no file of the image."
+            echo "image=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+            --jq '.[].filename')
+          image=false
+          while IFS= read -r file; do
+            case "$file" in
+              Dockerfile | .dockerignore | mise.toml | mise.lock | npm/* | python/* | test/* | \
+                .github/workflows/image.yml | .github/actions/*)
+                image=true
+                break
+                ;;
+            esac
+          done <<< "$files"
+          echo "The pull request changes $(grep -c . <<< "$files") files; image=$image." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
+  # A pull request that changes a file of the image runs both platforms. Each other run that
+  # publishes nothing runs linux/amd64 only: a push to main, a manual run on a branch. Release tags,
+  # weekly schedules and manual dispatches on main run both platforms via test-arm64 below.
   test:
     name: Build, test and scan (linux/amd64)
     needs: release
@@ -99,8 +139,8 @@ jobs:
 
   test-arm64:
     name: Build, test and scan (linux/arm64)
-    needs: release
-    if: ${{ needs.release.outputs.version != '' }}
+    needs: [release, changes]
+    if: ${{ needs.release.outputs.version != '' || needs.changes.outputs.image == 'true' }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     permissions:
@@ -565,7 +605,7 @@ jobs:
   # nothing.
   gate:
     name: CI gate
-    needs: [release, test, test-arm64, push, verify, publish]
+    needs: [release, changes, test, test-arm64, push, verify, publish]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5
@@ -575,5 +615,5 @@ jobs:
         timeout-minutes: 2
         uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
         with:
-          allowed-skips: ${{ needs.release.outputs.version == '' && 'test-arm64, push, verify, publish' || '' }}
+          allowed-skips: ${{ needs.release.outputs.version == '' && (needs.changes.outputs.image == 'true' && 'push, verify, publish' || 'test-arm64, push, verify, publish') || '' }}
           jobs: ${{ toJSON(needs) }}
