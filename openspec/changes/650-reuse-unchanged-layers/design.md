@@ -28,7 +28,9 @@ Non-Goals:
    - Rejected: 0. The ZIP format cannot store a time before 1980, and the tools of the image can
      pack files of the image.
 2. **Python validates its bytecode by hash.** `py_compile` selects this form when
-   `SOURCE_DATE_EPOCH` is set, for the packages of apt and for uv.
+   `SOURCE_DATE_EPOCH` is set, for the packages of apt and for uv. An import in a package script does
+   not use `py_compile`, so `PYTHONDONTWRITEBYTECODE` stops its bytecode. The package scripts still
+   compile each module.
    - Rejected: no bytecode in the image. Each start of a Python tool would then compile its modules,
      because a consumer that is not root cannot write them.
 3. **The apt step runs again for each release, with no cache.** Its layer changes only when a package

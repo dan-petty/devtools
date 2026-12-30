@@ -284,9 +284,11 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
 
-      # `latest` still names the previous build here: the publish job moves it later.
+      # `latest` still names the previous build here: the publish job moves it later. A report that
+      # fails must not stop a release that can hold security fixes.
       - name: Report the layers that the previous image has already
         timeout-minutes: 2
+        continue-on-error: true
         env:
           PUSHED: ${{ steps.pushed.outputs.image }}
           PLATFORM: ${{ matrix.platform }}

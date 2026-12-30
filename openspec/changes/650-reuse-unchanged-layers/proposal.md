@@ -13,7 +13,8 @@ includes the file times. New images for single languages would multiply this cos
   `rewrite-timestamp=true`, so a layer with the same content keeps its digest.
 - The apt step and the step of the Python tools get `SOURCE_DATE_EPOCH`, so Python writes bytecode
   that it validates by hash. The new file times would make bytecode stale that Python validates by
-  file time.
+  file time. An import does not obey `SOURCE_DATE_EPOCH`, so the apt step also sets
+  `PYTHONDONTWRITEBYTECODE`.
 - The apt step removes its logs, the cache of `ldconfig` and the machine ID. The last step makes the
   machine ID again, because `dbus-launch` reports an error without one.
 - The commands of `mise.toml` go to 5 layers, and each Python tool goes to a layer of its own. Each
@@ -54,6 +55,11 @@ Confirmed on 2026-12-30:
 - Two installs of `python/commitizen.txt` with no cache, in two new containers of devtools 1.20.0:
   424 of 1,009 files are different, and each one is a bytecode file. With `SOURCE_DATE_EPOCH` set, no
   file is different, and each bytecode file has the flag for the validation by hash.
+- Two runs of the full apt step with no cache, in two new containers of the same sid image: 64,065
+  files and all links are the same.
+- An install of `yamllint` and `python3-yaml` writes 714 bytecode files, and Python validates 5 of them
+  by file time. With `PYTHONDONTWRITEBYTECODE=1`, it writes the same 714 files and validates each one
+  by hash.
 - `dbus-launch` reports `D-Bus library appears to be incorrectly set up` with no machine ID, and
   reports nothing after `dbus-uuidgen --ensure`.
 
