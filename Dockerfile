@@ -92,10 +92,12 @@ RUN printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian' 'Suites: tes
        npm \
        passt \
        podman \
+       poppler-utils \
        python-is-python3 \
        python3-ansible-runner \
        python3.14 \
        python3.15 \
+       qpdf \
        shellcheck \
        skopeo \
        socat \

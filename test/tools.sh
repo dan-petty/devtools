@@ -232,6 +232,16 @@ if [ "$pdf_head" != "%PDF-" ]; then
   echo "FAIL: rendercv render wrote no PDF" >&2
   exit 1
 fi
+# The PDF tools of apt read this file: its text, one image for each page, and its structure.
+echo "+ pdftotext $pdf -"
+pdf_text=$(pdftotext "$pdf" -)
+if [[ "$pdf_text" != *"Jane Doe"* ]]; then
+  echo "FAIL: pdftotext did not find the name in the PDF" >&2
+  exit 1
+fi
+run pdftoppm -png -r 50 "$pdf" "$render_dir/page"
+run test -s "$render_dir/page-1.png"
+run qpdf --check "$pdf"
 rm -rf "$render_dir"
 trap - EXIT
 # With no network, the version check of semgrep waits 98 s for its timeout.
