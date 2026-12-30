@@ -32,5 +32,6 @@ Non-Goals:
 4. **One failed image stops the publish of all images.** All images of a release then have one version.
    - Rejected: a separate chain of jobs for each image. The pull request tests each image first, so a failure
      of one image only in the release is rare.
-5. **The size limit is a fixed number.** A new package that makes the image much larger must change the number
-   in the same pull request.
+5. **The size limit is a fixed number, and only a pull request fails on it.** A new package that makes the image
+   much larger must change the number in the same pull request. A package of sid that grows must not stop a
+   release.

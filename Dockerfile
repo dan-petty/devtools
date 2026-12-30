@@ -144,7 +144,7 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
 # build a distribution from source, so a package with no wheel for the platform fails the build.
 # uv makes a .lock file in each environment that all users can write. The image does not use the
 # lock files after the sync, so the step removes them. SOURCE_DATE_EPOCH has the same purpose as in
-# the stage `base`.
+# the stage `apt-tools`.
 FROM apt-tools AS python-tools
 ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \

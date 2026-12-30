@@ -20,7 +20,7 @@ OpenTofu or agent tool.
 
 #### Scenario: The image stays small
 
-- **WHEN** the test job adds the sizes of the uncompressed layers
+- **WHEN** the test job of a pull request adds the sizes of the uncompressed layers
 - **THEN** the job fails when the sum is more than the `max-size-mb` of the image
 
 ### Requirement: The login user can work in a dev container

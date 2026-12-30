@@ -39,8 +39,7 @@ as_user pre-commit --version
 as_user mise --version
 as_user sudo --non-interactive true
 
-# An interactive zsh with no .zshrc asks questions and does not run the command.
-as_user zsh -i -c 'echo zsh works'
+# With no .zshrc, the first start of zsh in a terminal asks questions.
+as_user test -s /home/vscode/.zshrc
 
-echo "+ write a character that is not in ASCII"
-python3.15 -c 'print("\N{CHECK MARK}")'
+run test "$(locale charmap)" = UTF-8

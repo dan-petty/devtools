@@ -52,4 +52,4 @@ Confirmed on 2026-12-30:
 `mcr.microsoft.com/devcontainers/base` is maintained, but it is on Debian stable and does not hold the
 pinned tools of this repository. Dev Container Features install at build time in each project, and the
 `container:` of a GitHub job cannot use them. The change uses the build, test and publish steps that the
-repository has, and builds one test script of 55 lines. It deletes no internal code.
+repository has, and builds one test script of 45 lines. It deletes no internal code.
