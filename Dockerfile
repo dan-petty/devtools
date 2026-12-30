@@ -10,7 +10,8 @@
 # The image has no login user: each consumer adds its own user.
 # A layer keeps its digest from one release to the next when its content is the same, so a consumer
 # downloads only the layers that changed. For that, SOURCE_DATE_EPOCH is a constant (2026-01-01).
-# BuildKit reads it here, and in the push job of the CI it sets each newer file time of a layer to it. test/layer-reuse.sh reports the result of each release.
+# BuildKit reads it here. In the push job of the CI, BuildKit sets each newer file time of a layer to
+# it. test/layer-reuse.sh reports the result of each release.
 
 ARG SOURCE_DATE_EPOCH=1767225600
 
