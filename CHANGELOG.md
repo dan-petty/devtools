@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.1](https://github.com/dan-petty/devtools/compare/v1.22.0...v1.22.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** test the arm64 image in each pull request ([#667](https://github.com/dan-petty/devtools/issues/667)) ([4e51592](https://github.com/dan-petty/devtools/commit/4e51592da3c812f3852f0a61b6d8eb2c8f88a4c8))
+
 ## [1.22.0](https://github.com/dan-petty/devtools/compare/v1.21.1...v1.22.0) (2026-12-30)
 
 
