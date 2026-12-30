@@ -4,7 +4,7 @@
 
 Kind: workflows. Reads: the run history of `.github/workflows/image.yml` on GitHub. Changes: none.
 
-- [ ] 1.1 Read the duration of the job `Build, test and scan (linux/arm64)` in the newest runs of `image.yml` that publish a release, record the longest in the body of the pull request, and check that it is below the 30-minute limit of the job.
+- [x] 1.1 Read the duration of the job `Build, test and scan (linux/arm64)` in the newest runs of `image.yml` that publish a release, record the longest in the body of the pull request, and check that it is below the 30-minute limit of the job.
   - Verification: `$ devops gh api "repos/dan-petty/devtools/actions/workflows/image.yml/runs?per_page=30" -q '.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch" or .event == "push") | "\(.id) \(.event) \(.conclusion) \(.created_at)"'`
   - Verification: `$ devops gh api repos/dan-petty/devtools/actions/runs/<run-id>/jobs -q '.jobs[] | select(.name == "Build, test and scan (linux/arm64)") | "\(.name) \(.conclusion) \(.started_at) \(.completed_at)"'`
   - A job longer than 30 minutes is an open question for the owner of the repository in the pull request; do not raise `timeout-minutes` here.
@@ -13,7 +13,7 @@ Kind: workflows. Reads: the run history of `.github/workflows/image.yml` on GitH
 
 Kind: workflows. Reads: `.github/workflows/image.yml`. Changes: `.github/workflows/image.yml`.
 
-- [ ] 2.1 Add the job `changes`, named `Find the changed files`, as written in design.md: `runs-on: ubuntu-26.04`, `timeout-minutes: 5`, `permissions: pull-requests: read`, `outputs: image: ${{ steps.files.outputs.image }}`, and the step `files` that outputs `false` for an event that is not a pull request and otherwise reads `repos/$GITHUB_REPOSITORY/pulls/$PR/files` with `gh api --paginate` and the jq filter `.[].filename`. Put it directly after the `release` job.
+- [x] 2.1 Add the job `changes`, named `Find the changed files`, as written in design.md: `runs-on: ubuntu-26.04`, `timeout-minutes: 5`, `permissions: pull-requests: read`, `outputs: image: ${{ steps.files.outputs.image }}`, and the step `files` that outputs `false` for an event that is not a pull request and otherwise reads `repos/$GITHUB_REPOSITORY/pulls/$PR/files` with `gh api --paginate` and the jq filter `.[].filename`. Put it directly after the `release` job.
   - Verification: `$ devops gh api --paginate repos/dan-petty/devtools/pulls/662/files --jq '.[].filename'` exits 0 and prints file names
   - Verification: `$ actionlint`
   - Verification: `$ zizmor --offline .github/workflows`
