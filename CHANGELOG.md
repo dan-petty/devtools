@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.20.12](https://github.com/dan-petty/devtools/compare/v1.20.11...v1.20.12) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update github:guettli/konmon to v0.1.143 ([#647](https://github.com/dan-petty/devtools/issues/647)) ([9d48f8c](https://github.com/dan-petty/devtools/commit/9d48f8c24e0e18580c182a720ec260932d419b45))
+* **deps:** update jdxcode/mise to v2026.12.22 ([#648](https://github.com/dan-petty/devtools/issues/648)) ([3052d4f](https://github.com/dan-petty/devtools/commit/3052d4f29260e72e73f863d050b98956cc8bc8f6))
+
 ## [1.20.11](https://github.com/dan-petty/devtools/compare/v1.20.10...v1.20.11) (2026-12-30)
 
 
