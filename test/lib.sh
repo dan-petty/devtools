@@ -15,6 +15,11 @@ run() {
   return "$status"
 }
 
+# Runs a command as the user of a dev container. `env` sets HOME, because runuser keeps the one of root.
+as_user() {
+  run runuser -u vscode -- env HOME=/home/vscode "$@"
+}
+
 # The push job sets each newer file time of a layer to a constant. Python takes bytecode that it
 # validates by file time as stale then, and compiles the module again at each start. Bytes 4 to 7 of
 # a .pyc file are 0 for such bytecode, and not 0 for bytecode that Python validates by hash. Call

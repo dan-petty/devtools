@@ -136,6 +136,11 @@ jobs:
           stack: base
           arch: amd64
           max-size-mb: 800
+      - uses: ./.github/actions/test-stack # zizmor: ignore[self-repository]
+        with:
+          stack: rust
+          arch: amd64
+          max-size-mb: 2000
 
   test-arm64:
     name: Build, test and scan (linux/arm64)
@@ -162,6 +167,11 @@ jobs:
           stack: base
           arch: arm64
           max-size-mb: 800
+      - uses: ./.github/actions/test-stack # zizmor: ignore[self-repository]
+        with:
+          stack: rust
+          arch: arm64
+          max-size-mb: 2000
 
   # For a release, after the two platforms pass: build the image of each platform again on a runner
   # of its architecture, and push it by digest with SBOM and provenance attestations. Only this job
@@ -174,7 +184,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       matrix:
-        image: [devtools, base]
+        image: [devtools, base, rust]
         platform: [linux/amd64, linux/arm64]
         include:
           - platform: linux/amd64
@@ -186,6 +196,9 @@ jobs:
           - image: base
             package: /base
             description: Debian sid with the tools that each project needs, for a dev container or a CI job.
+          - image: rust
+            package: /rust
+            description: The devtools base image with the Rust toolchain, for a dev container or a CI job.
     permissions:
       contents: read # Check out the repository.
       packages: write # Push the image of the platform to GHCR.
@@ -293,7 +306,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       matrix:
-        image: [devtools, base]
+        image: [devtools, base, rust]
         platform: [linux/amd64, linux/arm64]
         include:
           - platform: linux/amd64
@@ -307,6 +320,9 @@ jobs:
           - image: base
             package: /base
             test-script: base.sh
+          - image: rust
+            package: /rust
+            test-script: rust.sh
     permissions:
       contents: read # Check out the repository.
       packages: read # Pull the pushed image from GHCR.
@@ -443,11 +459,14 @@ jobs:
       # A failure for one image does not stop the tags of the others half way.
       fail-fast: false
       matrix:
-        image: [devtools, base]
+        image: [devtools, base, rust]
         include:
           - image: base
             package: /base
             description: Debian sid with the tools that each project needs, for a dev container or a CI job.
+          - image: rust
+            package: /rust
+            description: The devtools base image with the Rust toolchain, for a dev container or a CI job.
     permissions:
       contents: read # Read the newest release.
       packages: write # Push the manifest list and its attestation to GHCR.

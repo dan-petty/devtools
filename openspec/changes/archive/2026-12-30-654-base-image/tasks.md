@@ -30,8 +30,3 @@ Kind: documents. Changes: `README.md`.
 
 - [x] 4.1 Name the images, their contents and their user, and the new step of the test job.
   - Verification: `$ grep -c "devtools/base" README.md`
-
-## Workflow follow-up
-
-- After the first release with this change, a person sets the visibility of the package `devtools/base` to
-  public in its settings on GitHub. GitHub has no API for this setting.

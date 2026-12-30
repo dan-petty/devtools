@@ -36,8 +36,8 @@ None.
 - Code: `Dockerfile`, `.github/workflows/image.yml`, `.github/actions/test-stack/action.yml`,
   `.github/actions/test-image/action.yml`, `test/base.sh`, `test/lib.sh`, `test/tools.sh`,
   `test/tools.Dockerfile`, `README.md`.
-- Registry: one new package. GitHub makes a new package private, so the owner sets its visibility to public
-  one time after the first release.
+- Registry: one new package. A package that a workflow creates gets the visibility of its repository, so it
+  is public.
 
 ## Feasibility
 

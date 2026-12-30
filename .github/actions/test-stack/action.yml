@@ -50,7 +50,8 @@ runs:
         --build-arg "DEVTOOLS=devtools-$STACK:test" --build-arg "TEST_SCRIPT=$STACK.sh"
         --file test/tools.Dockerfile test
 
-    # Trivy does not scan this image: it reads the same binaries and lock files in the devtools image.
+    # Trivy does not scan this image: it reads the tools of base in the devtools image, and it has no data
+    # for a Rust toolchain.
     - name: Scan the Debian packages
       uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
       with:

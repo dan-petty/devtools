@@ -95,6 +95,12 @@
       "groupName": "container images"
     },
     {
+      "description": "The Rust toolchain has a pull request of its own, so that no other image holds back a new Rust version.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["rust"],
+      "groupName": null
+    },
+    {
       "matchManagers": ["pre-commit"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "pre-commit hooks"
