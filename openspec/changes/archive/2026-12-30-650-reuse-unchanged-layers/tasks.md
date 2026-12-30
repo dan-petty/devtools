@@ -7,7 +7,7 @@ Kind: manifests. Changes: `Dockerfile`, `.github/workflows/image.yml`.
 - [x] 1.1 Give `SOURCE_DATE_EPOCH` to the stages `base` and `python-tools`, and remove the logs, the
   cache of `ldconfig` and the machine ID in the apt step.
   - Verification: `$ hadolint Dockerfile`
-- [x] 1.2 Give the constant and `rewrite-timestamp=true` to the two build steps of the push job.
+- [x] 1.2 Give `rewrite-timestamp=true` to the two build steps of the push job.
   - Verification: `$ actionlint`
 
 ## 2. Split the large layers

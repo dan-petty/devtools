@@ -25,10 +25,6 @@ concurrency:
 
 env:
   IMAGE: ghcr.io/${{ github.repository }}
-  # The file time of the layers, 2026-01-01, as in the Dockerfile. It is a constant and not the time
-  # of the commit: a layer with the same content then keeps its digest from release to release. Only
-  # the build steps get it as SOURCE_DATE_EPOCH, so the label `created` keeps the time of the build.
-  LAYER_EPOCH: "1767225600"
 
 jobs:
   # The release that the run publishes. A release tag vX.Y.Z publishes its own commit. The daily
@@ -128,7 +124,7 @@ jobs:
     needs: [release, test, test-arm64]
     if: ${{ needs.release.outputs.version != '' }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 35
     strategy:
       matrix:
         include:
@@ -178,14 +174,14 @@ jobs:
           password: ${{ github.token }}
 
       # The push has no tag: the publish job tags the manifest list.
-      # A stuck push stops after 10 minutes. The next step tries once more with the layers that
+      # `rewrite-timestamp` sets each newer file time of a layer to the SOURCE_DATE_EPOCH of the
+      # Dockerfile, so a layer with the same content keeps its digest from release to release.
+      # A stuck push stops after 15 minutes. The next step tries once more with the layers that
       # this step built, and a second failure fails the job.
       - name: Push the image by digest
         id: push
-        timeout-minutes: 10
+        timeout-minutes: 15
         continue-on-error: true
-        env:
-          SOURCE_DATE_EPOCH: ${{ env.LAYER_EPOCH }}
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
@@ -201,8 +197,6 @@ jobs:
         id: push-again
         if: ${{ steps.push.outcome == 'failure' }}
         timeout-minutes: 10
-        env:
-          SOURCE_DATE_EPOCH: ${{ env.LAYER_EPOCH }}
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .

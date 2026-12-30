@@ -67,7 +67,7 @@ A layer whose content does not change keeps its digest from one build to the nex
 - The push job sets each newer file time of a layer to one constant, `SOURCE_DATE_EPOCH` (2026-01-01), with the BuildKit option `rewrite-timestamp`. So the `created` field of an image is always that date. The label `org.opencontainers.image.created` holds the time of the build.
 - With `SOURCE_DATE_EPOCH` set, Python writes bytecode that it validates by hash. Bytecode that Python validates by file time is stale after the new file times. `test/tools.sh` fails when the image holds such bytecode.
 - The apt step keeps no file that is different in each build. The machine ID, which D-Bus reads, is in the small last layer.
-- The commands of `mise.toml` are in 5 layers (`argo`, `kubernetes`, `security`, `infrastructure` and `development`), and each Python tool has a layer of its own.
+- The commands of `mise.toml` are in 5 layers (`argo`, `kubernetes`, `security`, `infrastructure` and `development`), and each Python tool has a layer of its own. An update of uv changes all Python layers, because uv writes its version into each environment.
 
 The apt step has no cache and no dated snapshot. It runs again in each build, so each release has the newest security fixes of sid, and its layer changes when a package of sid changes.
 

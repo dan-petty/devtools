@@ -25,6 +25,8 @@ Non-Goals:
    this value to the value.
    - Rejected: the time of the release commit, which is the usual value. It is different in each
      release, so each layer would get a new digest again.
+   - Rejected: a second copy of the constant in the workflow. The daily rebuild runs the workflow of `main`
+     on the `Dockerfile` of the newest release, so the two could be different.
    - Rejected: 0. The ZIP format cannot store a time before 1980, and the tools of the image can
      pack files of the image.
 2. **Python validates its bytecode by hash.** `py_compile` selects this form when

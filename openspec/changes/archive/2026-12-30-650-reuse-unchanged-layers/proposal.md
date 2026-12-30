@@ -9,7 +9,7 @@ includes the file times. New images for single languages would multiply this cos
 
 ## What Changes
 
-- The push job gives BuildKit a constant `SOURCE_DATE_EPOCH` and the output option
+- The `Dockerfile` has a constant `SOURCE_DATE_EPOCH`, and the push job gives BuildKit the output option
   `rewrite-timestamp=true`, so a layer with the same content keeps its digest.
 - The apt step and the step of the Python tools get `SOURCE_DATE_EPOCH`, so Python writes bytecode
   that it validates by hash. The new file times would make bytecode stale that Python validates by
@@ -50,8 +50,9 @@ None.
 Confirmed on 2026-12-30:
 
 - `skopeo inspect` of 1.20.9, 1.20.10 and 1.20.11: each update keeps 53 MB of 2,494 MB.
-- Podman builds one `COPY` two times with different digests. With `--source-date-epoch` and
-  `--rewrite-timestamp`, the two digests are the same.
+- BuildKit 0.35.2 with `rewrite-timestamp=true` builds one `COPY` two times with the same layer digest when
+  the `Dockerfile` has the global `ARG SOURCE_DATE_EPOCH`. With no such `ARG`, the two digests are different,
+  and BuildKit writes a warning only.
 - Two installs of `python/commitizen.txt` with no cache, in two new containers of devtools 1.20.0:
   424 of 1,009 files are different, and each one is a bytecode file. With `SOURCE_DATE_EPOCH` set, no
   file is different, and each bytecode file has the flag for the validation by hash.
@@ -66,5 +67,5 @@ Confirmed on 2026-12-30:
 ## Existing Tool Considered
 
 BuildKit has this function (`SOURCE_DATE_EPOCH` and `rewrite-timestamp`), and Python has the
-validation of bytecode by hash. The change builds one script of 45 lines for the report, with
+validation of bytecode by hash. The change builds one script of 43 lines for the report, with
 `docker buildx imagetools` and `jq`. It deletes no internal code.
