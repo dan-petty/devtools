@@ -212,7 +212,7 @@ The test job runs for each event, once for each platform, on a runner of that ar
 6. Build `test/copy-probe.Dockerfile`, which copies `gh` into `python:3.15-slim-trixie` and runs it.
 7. Scan the npm and Python lock files with osv-scanner. A finding fails the job.
 8. Scan the image with Trivy (`test/trivy.sh`), report-only. The SARIF goes to code scanning in the category `trivy-image-amd64` or `trivy-image-arm64`, and the job summary names the image size, the detected OS and the finding counts. The Trivy databases come from the cache that the newest run on `main` saved.
-9. Scan the Debian packages with Grype (`.github/actions/scan-packages`), report-only. Trivy has no advisories for sid, so it reports no Debian package. Grype uses the data of the Debian security tracker for sid. The SARIF goes to code scanning in the category `grype-image-amd64` or `grype-image-arm64`, and it holds only the findings that sid has fixed. The job summary also counts the CVEs with no fix in sid. The job fails when the report has no finding from the data for sid, because the scan does not work then.
+9. Scan the Debian packages with Grype (`.github/actions/scan-packages`), report-only. Trivy has no advisories for sid, so it reports no Debian package. Grype uses the data of the Debian security tracker for sid. The SARIF goes to code scanning in the category `grype-image-devtools-amd64` or `grype-image-devtools-arm64`, and it holds only the findings that sid has fixed. The job summary also counts the CVEs with no fix in sid. The job fails when the report has no finding from the data for sid, because the scan does not work then.
 
 For a release, when the two test jobs pass, the push job runs once for each platform, on a runner of that architecture. It builds the image again with the docker-container driver, and pushes it by digest with SBOM and provenance attestations. The label `org.opencontainers.image.version` of each platform image is the version `X.Y.Z` of the release, and the label `org.opencontainers.image.revision` is the commit of the release.
 
@@ -222,7 +222,7 @@ Then the verify job runs once for each platform, on a runner of that architectur
 2. Pull the pushed image into the image store of Docker.
 3. Build `test/tools.Dockerfile` and `test/copy-probe.Dockerfile` on the pushed image.
 4. Scan the pushed image with Trivy, report-only. The SARIF goes to code scanning in the category `trivy-pushed-amd64` or `trivy-pushed-arm64`.
-5. Scan the Debian packages of the pushed image with Grype, report-only. A scan that fails does not stop the release. The SARIF goes to code scanning in the category `grype-pushed-amd64` or `grype-pushed-arm64`.
+5. Scan the Debian packages of the pushed image with Grype, report-only. A scan that fails does not stop the release. The SARIF goes to code scanning in the category `grype-pushed-devtools-amd64` or `grype-pushed-devtools-arm64`.
 
 Then the publish job:
 

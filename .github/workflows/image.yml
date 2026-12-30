@@ -352,7 +352,7 @@ jobs:
         uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
         with:
           image: ${{ steps.pushed.outputs.image }}
-          category: grype-pushed-${{ matrix.arch }}
+          category: grype-pushed-devtools-${{ matrix.arch }}
 
   # For a release, after the checks of each pushed digest pass: one manifest list of the platform
   # digests, with the build provenance attestation of the list. The list gets the tag X.Y.Z, then

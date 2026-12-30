@@ -126,4 +126,4 @@ runs:
       uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
       with:
         image: devtools:test
-        category: grype-image-${{ inputs.arch }}
+        category: grype-image-devtools-${{ inputs.arch }}
