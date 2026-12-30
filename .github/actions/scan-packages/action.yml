@@ -1,0 +1,44 @@
+name: Scan the Debian packages of a devtools image
+description: Scan the Debian packages of an image with Grype, report-only, and upload the findings that sid has fixed.
+
+inputs:
+  image:
+    description: The image, in the image store of Docker.
+    required: true
+  category:
+    description: The category of the SARIF in code scanning.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # Grype finds the distribution and the packages in these files. Trivy scans the rest of the image,
+    # so no finding has two alerts.
+    - name: Copy the package list out of the image
+      shell: bash
+      env:
+        DEVTOOLS_IMAGE: ${{ inputs.image }}
+      run: |
+        mkdir -p grype/rootfs
+        docker run --rm "$DEVTOOLS_IMAGE" tar -c -C / etc/os-release usr/lib/os-release var/lib/dpkg/status \
+          | tar -x -C grype/rootfs
+
+    # The SARIF holds only the findings that sid has fixed: the next build of the image closes them.
+    # The JSON report holds the other findings also, as ignored matches. The job downloads the
+    # database (244 MB) each time, because a restore from the cache takes as long.
+    - name: Scan the package list with Grype
+      uses: docker://ghcr.io/anchore/grype:v0.124.0@sha256:4a04a5aa499cf7b31034a7a64adc098d642ab35b76535db878503dfacf8e9a77
+      env:
+        GRYPE_CHECK_FOR_APP_UPDATE: "false"
+      with:
+        args: dir:grype/rootfs --only-fixed -o json=grype/grype.json -o sarif=grype/grype.sarif
+
+    - name: Report the findings
+      shell: bash
+      run: bash test/grype.sh grype/grype.json
+
+    - name: Upload the Grype SARIF
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      with:
+        sarif_file: grype/grype.sarif
+        category: ${{ inputs.category }}
