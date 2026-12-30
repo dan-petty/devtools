@@ -82,7 +82,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read # Check out the repository.
-      security-events: write # Upload the Trivy SARIF to code scanning.
+      security-events: write # Upload the SARIF of the scans to code scanning.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 5
@@ -103,7 +103,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read # Check out the repository.
-      security-events: write # Upload the Trivy SARIF to code scanning.
+      security-events: write # Upload the SARIF of the scans to code scanning.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 5
@@ -245,7 +245,7 @@ jobs:
     permissions:
       contents: read # Check out the repository.
       packages: read # Pull the pushed image from GHCR.
-      security-events: write # Upload the Trivy SARIF to code scanning.
+      security-events: write # Upload the SARIF of the scans to code scanning.
     steps:
       # The commit of the release, or the commit of the event when the run publishes nothing.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -342,6 +342,14 @@ jobs:
         with:
           sarif_file: trivy.sarif
           category: trivy-pushed-${{ matrix.arch }}
+
+      # The action is in the commit of the release, as the test scripts are.
+      - name: Scan the Debian packages of the pushed image
+        timeout-minutes: 5
+        uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
+        with:
+          image: ${{ steps.pushed.outputs.image }}
+          category: grype-pushed-${{ matrix.arch }}
 
   # For a release, after the checks of each pushed digest pass: one manifest list of the platform
   # digests, with the build provenance attestation of the list. The list gets the tag X.Y.Z, then

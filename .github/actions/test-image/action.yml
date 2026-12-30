@@ -121,3 +121,9 @@ runs:
           ${{ runner.temp }}/trivy/db
           ${{ runner.temp }}/trivy/java-db
         key: ${{ steps.trivy-cache.outputs.cache-primary-key }}
+
+    - name: Scan the Debian packages
+      uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
+      with:
+        image: devtools:test
+        category: grype-image-${{ inputs.arch }}

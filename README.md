@@ -212,6 +212,7 @@ The test job runs for each event, once for each platform, on a runner of that ar
 6. Build `test/copy-probe.Dockerfile`, which copies `gh` into `python:3.15-slim-trixie` and runs it.
 7. Scan the npm and Python lock files with osv-scanner. A finding fails the job.
 8. Scan the image with Trivy (`test/trivy.sh`), report-only. The SARIF goes to code scanning in the category `trivy-image-amd64` or `trivy-image-arm64`, and the job summary names the image size, the detected OS and the finding counts. The Trivy databases come from the cache that the newest run on `main` saved.
+9. Scan the Debian packages with Grype (`.github/actions/scan-packages`), report-only. Trivy has no advisories for sid, so it reports no Debian package. Grype uses the data of the Debian security tracker for sid. The SARIF goes to code scanning in the category `grype-image-amd64` or `grype-image-arm64`, and it holds only the findings that sid has fixed. The job summary also counts the CVEs with no fix in sid. The job fails when the report has no finding from the data for sid, because the scan does not work then.
 
 For a release, when the two test jobs pass, the push job runs once for each platform, on a runner of that architecture. It builds the image again with the docker-container driver, and pushes it by digest with SBOM and provenance attestations. The label `org.opencontainers.image.version` of each platform image is the version `X.Y.Z` of the release, and the label `org.opencontainers.image.revision` is the commit of the release.
 
@@ -221,6 +222,7 @@ Then the verify job runs once for each platform, on a runner of that architectur
 2. Pull the pushed image into the image store of Docker.
 3. Build `test/tools.Dockerfile` and `test/copy-probe.Dockerfile` on the pushed image.
 4. Scan the pushed image with Trivy, report-only. The SARIF goes to code scanning in the category `trivy-pushed-amd64` or `trivy-pushed-arm64`.
+5. Scan the Debian packages of the pushed image with Grype, report-only. The SARIF goes to code scanning in the category `grype-pushed-amd64` or `grype-pushed-arm64`.
 
 Then the publish job:
 
@@ -240,7 +242,7 @@ gh attestation verify oci://ghcr.io/dan-petty/devtools:latest --owner dan-petty 
 
 The command exits 0, which proves that the attestation in the registry still reads after the copy, and the package page shows the description.
 
-The gate is on the lock files: osv-scanner fails the job on a finding in the npm and Python locks. The Trivy scan of the image is report-only (owner decision of 2026-11-19 in #1), because the Go binaries of upstream tools at their newest release hold HIGH and CRITICAL findings that no change here can fix. The weekly rebuild and the Renovate updates close the alerts in code scanning. Trivy finds no OS package findings on Debian sid, because sid has no security tracker data. The owner approved this gap on 2026-11-19.
+The gate is on the lock files: osv-scanner fails the job on a finding in the npm and Python locks. The Trivy scan of the image is report-only (owner decision of 2026-11-19 in #1), because the Go binaries of upstream tools at their newest release hold HIGH and CRITICAL findings that no change here can fix. The weekly rebuild and the Renovate updates close the alerts in code scanning. Trivy has no advisories for Debian sid, so Grype scans the Debian packages. An alert of Grype names a fix that sid has and the image does not have: the next release or the weekly rebuild closes it.
 
 An ignore of a finding that has no released fix has a reason, a tracking issue and an end date. `python/osv-scanner.toml` holds the ignores of the Python lock files.
 
