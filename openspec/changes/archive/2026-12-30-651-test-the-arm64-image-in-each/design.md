@@ -62,8 +62,8 @@ The job runs on `ubuntu-26.04` for every event, with `timeout-minutes: 5`, `perm
           image=false
           while IFS= read -r file; do
             case "$file" in
-              Dockerfile | mise.toml | mise.lock | npm/* | python/* | test/* | \
-                .github/workflows/image.yml | .github/actions/test-image/*)
+              Dockerfile | .dockerignore | mise.toml | mise.lock | npm/* | python/* | test/* | \
+                .github/workflows/image.yml | .github/actions/*)
                 image=true
                 break
                 ;;
@@ -81,9 +81,9 @@ Alternatives:
 - **`on.pull_request.paths` in the trigger of the workflow.** A pull request that changes no file of the image would then run no workflow at all, so the required check `CI gate` of the ruleset would never report on it and the pull request could not merge. Rejected.
 - **`github.event.pull_request.changed_files`, a count.** It gives no file names, so it cannot tell an image change from a documentation change. Rejected.
 
-### The trigger paths include the workflow and the test-image action
+### The trigger paths include `.dockerignore`, the workflow and the actions
 
-The paths of the issue are `Dockerfile`, `mise.toml`, `mise.lock`, `npm/`, `python/` and `test/`. The change adds `.github/workflows/image.yml` and `.github/actions/test-image/*`, because an edit of either changes what the arm64 job builds and runs; without them, the very change that adds the condition would not run the job it adds, and a later edit of the action would run on amd64 only. The list is the `case` patterns of the step, and `README.md` names the same paths.
+The paths of the issue are `Dockerfile`, `mise.toml`, `mise.lock`, `npm/`, `python/` and `test/`. The change adds `.dockerignore`, `.github/workflows/image.yml` and `.github/actions/*`, because an edit of each changes what the arm64 job builds and runs. The arm64 job uses the actions `test-image` and `test-stack`, and both use `scan-packages`; without them, the very change that adds the condition would not run the job it adds, and a later edit of the action would run on amd64 only. The list is the `case` patterns of the step, and `README.md` names the same paths.
 
 Alternative: only the six paths of the issue body. A change to the workflow or to the composite action would then skip the arm64 test, so the test of the change itself could not pass its own pull request. Rejected.
 

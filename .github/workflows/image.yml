@@ -99,8 +99,8 @@ jobs:
           image=false
           while IFS= read -r file; do
             case "$file" in
-              Dockerfile | mise.toml | mise.lock | npm/* | python/* | test/* | \
-                .github/workflows/image.yml | .github/actions/test-image/*)
+              Dockerfile | .dockerignore | mise.toml | mise.lock | npm/* | python/* | test/* | \
+                .github/workflows/image.yml | .github/actions/*)
                 image=true
                 break
                 ;;

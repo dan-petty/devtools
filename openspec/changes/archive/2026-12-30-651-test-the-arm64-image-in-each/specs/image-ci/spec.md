@@ -8,7 +8,7 @@ The GitHub Actions workflow that builds, tests, scans and publishes the devtools
 
 ### Requirement: The arm64 test job runs for a pull request that changes a file of the image
 
-The workflow `.github/workflows/image.yml` SHALL run the job `Build, test and scan (linux/arm64)` on a pull request that changes `Dockerfile`, `mise.toml`, `mise.lock`, a file under `npm/`, `python/` or `test/`, `.github/workflows/image.yml` or a file under `.github/actions/test-image/`, and on each event that publishes a release. It SHALL skip that job on a pull request that changes no such file.
+The workflow `.github/workflows/image.yml` SHALL run the job `Build, test and scan (linux/arm64)` on a pull request that changes `Dockerfile`, `.dockerignore`, `mise.toml`, `mise.lock`, a file under `npm/`, `python/` or `test/`, `.github/workflows/image.yml` or a file under `.github/actions/`, and on each event that publishes a release. It SHALL skip that job on a pull request that changes no such file.
 
 #### Scenario: A pull request changes a Dockerfile
 
