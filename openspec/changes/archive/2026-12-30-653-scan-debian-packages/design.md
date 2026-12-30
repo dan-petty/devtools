@@ -33,3 +33,5 @@ Non-Goals:
    - Rejected: debsecan. It writes no SARIF.
    - Rejected: Debian stable as the base, only to get more scanners. The owner rejected this on
      2026-12-30, because sid gets the fixes earlier.
+5. **A failed scan stops the test job, and not a release.** The scan depends on the download of its
+   database. A release can hold security fixes, so the verify job continues after a failed scan.

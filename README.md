@@ -222,7 +222,7 @@ Then the verify job runs once for each platform, on a runner of that architectur
 2. Pull the pushed image into the image store of Docker.
 3. Build `test/tools.Dockerfile` and `test/copy-probe.Dockerfile` on the pushed image.
 4. Scan the pushed image with Trivy, report-only. The SARIF goes to code scanning in the category `trivy-pushed-amd64` or `trivy-pushed-arm64`.
-5. Scan the Debian packages of the pushed image with Grype, report-only. The SARIF goes to code scanning in the category `grype-pushed-amd64` or `grype-pushed-arm64`.
+5. Scan the Debian packages of the pushed image with Grype, report-only. A scan that fails does not stop the release. The SARIF goes to code scanning in the category `grype-pushed-amd64` or `grype-pushed-arm64`.
 
 Then the publish job:
 
@@ -242,7 +242,7 @@ gh attestation verify oci://ghcr.io/dan-petty/devtools:latest --owner dan-petty 
 
 The command exits 0, which proves that the attestation in the registry still reads after the copy, and the package page shows the description.
 
-The gate is on the lock files: osv-scanner fails the job on a finding in the npm and Python locks. The Trivy scan of the image is report-only (owner decision of 2026-11-19 in #1), because the Go binaries of upstream tools at their newest release hold HIGH and CRITICAL findings that no change here can fix. The weekly rebuild and the Renovate updates close the alerts in code scanning. Trivy has no advisories for Debian sid, so Grype scans the Debian packages. An alert of Grype names a fix that sid has and the image does not have: the next release or the weekly rebuild closes it.
+The gate is on the lock files: osv-scanner fails the job on a finding in the npm and Python locks. The Trivy scan of the image is report-only (owner decision of 2026-11-19 in #1), because the Go binaries of upstream tools at their newest release hold HIGH and CRITICAL findings that no change here can fix. The weekly rebuild and the Renovate updates close the alerts in code scanning. Trivy has no advisories for Debian sid, so Grype scans the Debian packages. An alert of Grype names a fix that came to sid after the apt step of the scanned build, and the next build closes it. No job scans a published image again, so few alerts are normal.
 
 An ignore of a finding that has no released fix has a reason, a tracking issue and an end date. `python/osv-scanner.toml` holds the ignores of the Python lock files.
 

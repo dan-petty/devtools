@@ -343,9 +343,12 @@ jobs:
           sarif_file: trivy.sarif
           category: trivy-pushed-${{ matrix.arch }}
 
-      # The action is in the commit of the release, as the test scripts are.
+      # The action is in the commit of the release, as the test scripts are. A scan that fails, for
+      # example on the download of its database, must not stop a release that can hold security fixes.
+      # The test job fails on such a scan.
       - name: Scan the Debian packages of the pushed image
-        timeout-minutes: 5
+        timeout-minutes: 7
+        continue-on-error: true
         uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
         with:
           image: ${{ steps.pushed.outputs.image }}
