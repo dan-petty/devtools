@@ -21,9 +21,7 @@ Kind: workflows. Changes: `.github/workflows/image.yml`, `.github/actions/test-s
 
 ## 3. Documents
 
-Kind: documents. Changes: `README.md`, the archived change of #654.
+Kind: documents. Changes: `README.md`.
 
 - [x] 3.1 Describe the image, how a project adds a target, and the source of the toolchain.
   - Verification: `$ grep -c "devtools/rust" README.md`
-- [x] 3.2 Correct the visibility of a new package in the archived change of #654.
-  - Verification: `$ grep -c "visibility of its repository" openspec/changes/archive/2026-12-30-654-base-image/proposal.md`
