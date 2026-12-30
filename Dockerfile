@@ -8,6 +8,12 @@
 # The image is for linux/amd64 and linux/arm64, and the Dockerfile has no code for one platform. A
 # tool with no build for the platform stops the build.
 # The image has no login user: each consumer adds its own user.
+# A layer keeps its digest from one release to the next when its content is the same, so a consumer
+# downloads only the layers that changed. For that, SOURCE_DATE_EPOCH is a constant (2026-01-01).
+# BuildKit reads it here. In the push job of the CI, BuildKit sets each newer file time of a layer to
+# it. test/layer-reuse.sh reports the result of each release.
+
+ARG SOURCE_DATE_EPOCH=1767225600
 
 FROM debian:sid@sha256:b0f6e1fc2c96ae35458c7cb139100f2453c68977d8962bf7d25b0ab06dea6225 AS sid
 FROM jdxcode/mise:2026.12.22@sha256:e1f5580ab239e3eee23fddfcc3c0695c59e9de6a54607d73f9389d13fa73d455 AS mise
@@ -16,8 +22,9 @@ FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada
 # The binary tools of mise.toml. `mise install --locked` downloads each tool from the URL in
 # mise.lock and checks its checksum, with the retries of the mise `http_retries` setting
 # (`MISE_HTTP_RETRIES=4`). A tool whose command needs its whole install tree, as `go` does for its
-# `GOROOT`, goes to `/out/<tool>`, and each other command is copied as a real file to `/out/bin` so
-# that a consumer can `COPY --from` one command.
+# `GOROOT`, goes to `/out/<tool>`, and each other command is copied as a real file to
+# `/out/bin/<group>` so that a consumer can `COPY --from` one command. The last stage copies each
+# group to a layer of its own, so an update of one tool changes the layer of its group only.
 # An archive can hold more than its command (prometheus beside promtool), so the step copies the
 # commands by name, and test/manifests.sh checks that the loop names each tool of mise.toml.
 # The step makes no GitHub API request, so it gets no credential. The step mounts mise from the
@@ -35,15 +42,21 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
     --mount=type=bind,source=mise.lock,target=/src/mise.lock \
     export MISE_DATA_DIR=/tmp/mise MISE_CACHE_DIR=/tmp/mise/cache MISE_YES=1 \
     && mise install --locked \
-    && mkdir -p /out/bin \
     && for command in actionlint argo argocd cloudflared conftest gh gh-dash gitleaks go \
          golangci-lint hadolint helm k9s konmon kube-linter kubeconform kubectl \
          kubectl-argo-rollouts kustomize lychee minikube osv-scanner pint pluto polaris promtool pv-migrate restic rumdl sloth \
          tfcmt tflint tofu trivy tuicr untt vale weaver yq zizmor; do \
          case $command in \
-           go) cp -a "$(mise where go)" "/out/$command" ;; \
-           *) install -m 0755 "$(mise which "$command")" "/out/bin/$command" ;; \
-         esac || exit 1; \
+           go) mkdir -p /out && cp -a "$(mise where go)" /out/go || exit 1; continue ;; \
+           argo|argocd|kubectl-argo-rollouts) group=argo ;; \
+           helm|k9s|konmon|kubeconform|kubectl|kustomize|minikube|pluto|pv-migrate|untt) \
+             group=kubernetes ;; \
+           conftest|gitleaks|kube-linter|osv-scanner|polaris|trivy|zizmor) group=security ;; \
+           cloudflared|pint|promtool|restic|sloth|tfcmt|tflint|tofu|weaver) \
+             group=infrastructure ;; \
+           *) group=development ;; \
+         esac; \
+         install -D -m 0755 "$(mise which "$command")" "/out/bin/$group/$command" || exit 1; \
        done \
     && rm -rf /tmp/mise
 
@@ -59,10 +72,20 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
 # (#255). Debian testing holds only sets of packages that install together. With testing at priority
 # 100 and `--no-strict-pinning`, apt takes each package from sid, and takes one from testing only when
 # the sid version cannot install. The step removes the testing source, so a consumer has sid only.
+# Do not give this step a cache or a dated snapshot: it runs again for each release, so that a
+# release has the newest security fixes of sid.
+# The step removes the files that are different in each build: the logs, the cache of ldconfig and
+# the machine ID, which the last stage makes again. Python validates its bytecode by file time, and
+# the new file times of the layers would make the bytecode stale. With SOURCE_DATE_EPOCH set, Python
+# writes bytecode that it validates by hash when a package script compiles a module. An import does
+# not obey SOURCE_DATE_EPOCH, so PYTHONDONTWRITEBYTECODE stops the bytecode of the imports in these
+# scripts.
 FROM sid AS base
 ARG DEBIAN_FRONTEND=noninteractive
+ARG SOURCE_DATE_EPOCH
 # hadolint ignore=DL3008
-RUN printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian' 'Suites: testing' \
+RUN export PYTHONDONTWRITEBYTECODE=1 \
+    && printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian' 'Suites: testing' \
          'Components: main' 'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
          > /etc/apt/sources.list.d/testing.sources \
     && printf '%s\n' 'Package: *' 'Pin: release a=testing' 'Pin-Priority: 100' \
@@ -107,14 +130,18 @@ RUN printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian' 'Suites: tes
        yamllint \
        zsh \
     && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/testing.sources \
-         /etc/apt/preferences.d/testing
+         /etc/apt/preferences.d/testing /var/cache/ldconfig/aux-cache /etc/machine-id \
+         /var/lib/dbus/machine-id \
+    && find /var/log -type f -delete
 
 # The Python tools, each in a virtual environment of its own. `--require-hashes` refuses a
 # distribution that the requirement file does not name with its hash. `UV_NO_BUILD` refuses to
 # build a distribution from source, so a package with no wheel for the platform fails the build.
 # uv makes a .lock file in each environment that all users can write. The image does not use the
-# lock files after the sync, so the step removes them.
+# lock files after the sync, so the step removes them. SOURCE_DATE_EPOCH has the same purpose as in
+# the stage `base`.
 FROM base AS python-tools
+ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=bind,source=python,target=/tmp/python \
     --mount=type=cache,target=/root/.cache/uv \
@@ -216,20 +243,32 @@ COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
 RUN mkdir /usr/local/lib/mise \
     && printf 'message = "The devtools image installs mise. To get a newer mise, use a newer image."\n' \
        > /usr/local/lib/mise/mise-self-update-instructions.toml
-COPY --from=mise-tools /out/bin/ /usr/local/bin/
+COPY --from=mise-tools /out/bin/argo/ /usr/local/bin/
+COPY --from=mise-tools /out/bin/kubernetes/ /usr/local/bin/
+COPY --from=mise-tools /out/bin/security/ /usr/local/bin/
+COPY --from=mise-tools /out/bin/infrastructure/ /usr/local/bin/
+COPY --from=mise-tools /out/bin/development/ /usr/local/bin/
 COPY --from=mise-tools /out/go/ /usr/local/go/
 # /usr/local/go/bin goes first on PATH. `go` finds its GOROOT from the path of its own file, so the
 # image sets no GOROOT: a global GOROOT overrides the tree of a Go that a repository installs with its
 # own mise.toml. GOTOOLCHAIN=local stops `go` from the download of a different toolchain.
 ENV PATH=/usr/local/go/bin:$PATH \
     GOTOOLCHAIN=local
-COPY --from=python-tools /usr/local/lib/devtools/ /usr/local/lib/devtools/
+COPY --from=python-tools /usr/local/lib/devtools/semgrep/ /usr/local/lib/devtools/semgrep/
+COPY --from=python-tools /usr/local/lib/devtools/rendercv/ /usr/local/lib/devtools/rendercv/
+COPY --from=python-tools /usr/local/lib/devtools/ansible-lint/ /usr/local/lib/devtools/ansible-lint/
+COPY --from=python-tools /usr/local/lib/devtools/copier/ /usr/local/lib/devtools/copier/
+COPY --from=python-tools /usr/local/lib/devtools/commitizen/ /usr/local/lib/devtools/commitizen/
+COPY --from=python-tools /usr/local/lib/devtools/pre-commit/ /usr/local/lib/devtools/pre-commit/
+COPY --from=python-tools /usr/local/lib/devtools/check-jsonschema/ /usr/local/lib/devtools/check-jsonschema/
 COPY --from=npm-tools /usr/local/lib/devtools/npm/ /usr/local/lib/devtools/npm/
 # The step that renders sets XDG_CACHE_HOME to this folder. The image does not set the variable: each
 # other tool would then use the folder as its cache.
 COPY --from=typst-packages /out/ /usr/local/share/rendercv-cache/
 COPY --from=kubeconform-schemas /out/ /usr/local/share/kubeconform/
-# The commands of the Python and Node tools go on PATH.
+# The commands of the Python and Node tools go on PATH. The step also makes the machine ID,
+# because `dbus-launch` reports an error without one. The ID is different in each build, so it is in
+# this small layer.
 RUN ln -s ../lib/devtools/ansible-lint/bin/ansible-lint \
           ../lib/devtools/check-jsonschema/bin/check-jsonschema \
           ../lib/devtools/commitizen/bin/cz \
@@ -244,4 +283,6 @@ RUN ln -s ../lib/devtools/ansible-lint/bin/ansible-lint \
           ../lib/devtools/npm/node_modules/.bin/kilo \
           ../lib/devtools/npm/node_modules/.bin/openspec \
           ../lib/devtools/npm/node_modules/.bin/style-dictionary \
-          /usr/local/bin/
+          /usr/local/bin/ \
+    && dbus-uuidgen --ensure=/etc/machine-id \
+    && dbus-uuidgen --ensure
