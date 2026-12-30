@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.0](https://github.com/dan-petty/devtools/compare/v1.21.1...v1.22.0) (2026-12-30)
+
+
+### Features
+
+* **image:** publish a small base image ([#664](https://github.com/dan-petty/devtools/issues/664)) ([50afef0](https://github.com/dan-petty/devtools/commit/50afef09cfc1973699f339efc957e695a4ad9573))
+
 ## [1.21.1](https://github.com/dan-petty/devtools/compare/v1.21.0...v1.21.1) (2026-12-30)
 
 
