@@ -55,9 +55,9 @@ Each user has a cargo folder of its own, `~/.cargo`. A command that `cargo insta
 
 ### The Java image
 
-The JDK is a package of Debian sid, because sid gets each security release of the JDK first. Between two releases sid has a pre-release, so `java -version` can show `-ea`. The weekly rebuild takes each update.
+The JDK is a package of Debian sid. In 2026, sid had each JDK 25 release of the Docker official image of Temurin 2 to 37 days before that image. Between two releases sid has a pre-release, so `java -version` can show `-ea`. The weekly rebuild takes each update.
 
-The image has no Maven and no Gradle: `mvnw` or `gradlew` of a project gets the version that the project pins. A project that needs a different JDK installs it with mise, for example with `java = "temurin-21"` in the `[tools]` table of its `mise.toml`. The image sets no `JAVA_HOME`, because the wrappers read it before `PATH`.
+The image has no Maven and no Gradle: `mvnw` or `gradlew` of a project gets the version that the project pins. A project that needs a different JDK names it in its `mise.toml`, for example `java = "temurin-21"` in the table `[tools]`. Then run the build with `mise exec -- ./gradlew build`, or put `~/.local/share/mise/shims` first on `PATH`: without this, the wrapper uses the JDK of the image. The image sets no `JAVA_HOME`, because the wrappers read it before `PATH`.
 
 ## Use the image
 
@@ -263,7 +263,7 @@ The job `Build, test and scan (linux/amd64)` runs for each event on a runner of 
 7. Scan the npm and Python lock files with osv-scanner. A finding fails the job.
 8. Scan the image with Trivy (`test/trivy.sh`), report-only. The SARIF goes to code scanning in the category `trivy-image-amd64` or `trivy-image-arm64`, and the job summary names the image size, the detected OS and the finding counts. The Trivy databases come from the cache that the newest run on `main` saved.
 9. Scan the Debian packages with Grype (`.github/actions/scan-packages`), report-only. Trivy has no advisories for sid, so it reports no Debian package. Grype uses the data of the Debian security tracker for sid. The SARIF goes to code scanning in the category `grype-image-<image>-<architecture>`, and it holds only the findings that sid has fixed. The job summary also counts the CVEs with no fix in sid. The job fails when the report has no finding from the data for sid, because the scan does not work then.
-10. Build the images `base`, `rust` and `java` from the layers of step 3, and fail a pull request when one is larger than its limit (`max-size-mb` in `image.yml`). Then run `test/<image>.sh` in each one and scan its Debian packages (`.github/actions/test-stack`). Trivy does not scan them: it reads the tools of `base` in `devtools`, and it cannot find the version of a Rust toolchain. A security fix of Rust arrives as a new version, in a Renovate pull request of its own.
+10. Build the images `base`, `rust` and `java` from the layers of step 3, and fail a pull request when one is larger than its limit (`max-size-mb` in `image.yml`). Then run `test/<image>.sh` in each one and scan its Debian packages (`.github/actions/test-stack`). Trivy does not scan them: it reads the tools of `base` in `devtools`, and it cannot find the version of a Rust toolchain. The JDK of `java` is a Debian package, which Grype scans. A security fix of Rust arrives as a new version, in a Renovate pull request of its own.
 
 For a release, when the two test jobs pass, the push job runs once for each image and platform, on a runner of that architecture. It builds the image again with the docker-container driver, and pushes it by digest with SBOM and provenance attestations. The label `org.opencontainers.image.version` of each platform image is the version `X.Y.Z` of the release, and the label `org.opencontainers.image.revision` is the commit of the release.
 

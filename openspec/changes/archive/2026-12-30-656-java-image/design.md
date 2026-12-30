@@ -25,6 +25,7 @@ Non-Goals:
    | 25.0.4 | 22 July | 21 August |
    | 25.0.4.1 | 19 August | 25 September |
    | 25.0.5 | 22 October | 29 October |
+   | 25.0.5.0.3 | 29 October | no release |
    | 25.0.5.1 | 18 November | 20 November |
 
    - The Grype scan reads the packages of Debian, so it finds each open CVE of this JDK with no new step.
@@ -34,5 +35,5 @@ Non-Goals:
 2. **The image sets no `JAVA_HOME`.** `gradlew` and `mvnw` read `JAVA_HOME` before `PATH`, so the variable
    would hide a JDK that a project installs with mise and finds with the shims of mise.
 3. **The certificate store has a layer of its own.** The store is different in each build. In the layer of the
-   JDK, it would make each consumer download the JDK (356 MB) again for each release.
+   JDK, it would make each consumer download the JDK again for each release.
 4. **The JDK has no graphics libraries (`-headless`).** A project that needs them installs `openjdk-25-jdk`.

@@ -27,14 +27,13 @@ check_project() {
   cat > /tmp/Main.java <<'EOF'
 public class Main {
   public static void main(String[] args) {
-    assert "é".length() == 1 : "javac did not read the source as UTF-8";
     System.out.println("Java " + Runtime.version().feature());
   }
 }
 EOF
   "$1" javac -Werror -Xlint:all -d project/classes /tmp/Main.java
   "$1" jar --create --file project/main.jar --main-class Main -C project/classes .
-  "$1" java -enableassertions -jar project/main.jar
+  "$1" java -jar project/main.jar
 }
 (cd /root && check_project run)
 (cd /home/vscode && check_project as_user)

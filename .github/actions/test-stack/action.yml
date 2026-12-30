@@ -51,7 +51,7 @@ runs:
         --file test/tools.Dockerfile test
 
     # Trivy does not scan this image: it reads the tools of base in the devtools image, and it cannot find
-    # the version of a Rust toolchain.
+    # the version of a Rust toolchain. The JDK is a Debian package, which Grype scans.
     - name: Scan the Debian packages
       uses: ./.github/actions/scan-packages # zizmor: ignore[self-repository]
       with:

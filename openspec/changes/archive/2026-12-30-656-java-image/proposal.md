@@ -39,5 +39,5 @@ Confirmed on 2026-12-30 on the published image `devtools/base` 1.22.1:
 
 `mcr.microsoft.com/devcontainers/java` is maintained, but it is on Debian stable and does not hold the pinned
 tools of this repository. The change installs one package of Debian and uses the build, test and publish steps
-that the repository has. It writes no installer code, builds one test script of 45 lines, and deletes no
+that the repository has. It writes no installer code, builds one test script of 39 lines, and deletes no
 internal code.
