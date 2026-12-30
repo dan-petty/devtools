@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.21.1](https://github.com/dan-petty/devtools/compare/v1.21.0...v1.21.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** scan the Debian packages of the image with Grype ([#658](https://github.com/dan-petty/devtools/issues/658)) ([d33bbfe](https://github.com/dan-petty/devtools/commit/d33bbfe1afd0d389a351ec3da3078d31ab6e7f87))
+* **deps:** update github:guettli/konmon to v0.1.146 ([#668](https://github.com/dan-petty/devtools/issues/668)) ([eda8d59](https://github.com/dan-petty/devtools/commit/eda8d5947b985883ef22e8daaa697fe7f95d3a71))
+
 ## [1.21.0](https://github.com/dan-petty/devtools/compare/v1.20.12...v1.21.0) (2026-12-30)
 
 
