@@ -20,13 +20,13 @@ Kind: workflows. Reads: `.github/workflows/image.yml`. Changes: `.github/workflo
   - Verification: `$ pre-commit run check-yaml --all-files`
   - Verification: `$ grep -n 'pulls/\$PR/files' .github/workflows/image.yml` prints the endpoint line
   - Verification: `$ grep -n 'filename' .github/workflows/image.yml` prints the jq filter of the step
-- [ ] 2.2 Set `needs: [release, changes]` and `if: ${{ needs.release.outputs.version != '' || needs.changes.outputs.image == 'true' }}` on the job `test-arm64`.
+- [x] 2.2 Set `needs: [release, changes]` and `if: ${{ needs.release.outputs.version != '' || needs.changes.outputs.image == 'true' }}` on the job `test-arm64`.
   - Verification: `$ actionlint`
   - Verification: `$ grep -n -A 3 '^  test-arm64:' .github/workflows/image.yml` prints the two lines
-- [ ] 2.3 Add `changes` to `needs` of the job `gate` and set its `allowed-skips` to `${{ needs.release.outputs.version == '' && (needs.changes.outputs.image == 'true' && 'push, verify, publish' || 'test-arm64, push, verify, publish') || '' }}`.
+- [x] 2.3 Add `changes` to `needs` of the job `gate` and set its `allowed-skips` to `${{ needs.release.outputs.version == '' && (needs.changes.outputs.image == 'true' && 'push, verify, publish' || 'test-arm64, push, verify, publish') || '' }}`.
   - Verification: `$ actionlint`
   - Verification: `$ grep -n 'allowed-skips' .github/workflows/image.yml` prints the expression with `push, verify, publish` in both branches
-- [ ] 2.4 Rewrite the comment above the job `test` so that it states that a pull request which changes a file of the image runs both platforms, and that each other run that publishes nothing runs `linux/amd64` only.
+- [x] 2.4 Rewrite the comment above the job `test` so that it states that a pull request which changes a file of the image runs both platforms, and that each other run that publishes nothing runs `linux/amd64` only.
   - Verification: `$ zizmor --offline .github/workflows`
   - Verification: `$ pre-commit run --all-files`
 
@@ -34,10 +34,10 @@ Kind: workflows. Reads: `.github/workflows/image.yml`. Changes: `.github/workflo
 
 Kind: documents. Reads: `README.md`. Changes: `README.md`.
 
-- [ ] 3.1 Replace the sentence `The test job runs for each event, once for each platform, on a runner of that architecture.` in the section `CI` with the two platforms: `Build, test and scan (linux/amd64)` runs for each event; `Build, test and scan (linux/arm64)` runs for each event that publishes a release and for a pull request that changes `Dockerfile`, `mise.toml`, `mise.lock`, a file under `npm/`, `python/` or `test/`, `.github/workflows/image.yml` or a file under `.github/actions/test-image/`; each runs on a runner of its architecture. Name the job `Find the changed files` and its output in the list of jobs that follow the `release` job.
+- [x] 3.1 Replace the sentence `The test job runs for each event, once for each platform, on a runner of that architecture.` in the section `CI` with the two platforms: `Build, test and scan (linux/amd64)` runs for each event; `Build, test and scan (linux/arm64)` runs for each event that publishes a release and for a pull request that changes `Dockerfile`, `mise.toml`, `mise.lock`, a file under `npm/`, `python/` or `test/`, `.github/workflows/image.yml` or a file under `.github/actions/test-image/`; each runs on a runner of its architecture. Name the job `Find the changed files` and its output in the list of jobs that follow the `release` job.
   - Verification: `$ pre-commit run --all-files`
   - Verification: `$ grep -n 'linux/arm64' README.md` prints the new sentence and the existing platform lines
-- [ ] 3.2 Amend the paragraph about the check `CI gate` so that it states that a pull request which changes a file of the image must pass the `linux/arm64` test, and that each other run which publishes nothing passes with the push, verify and publish jobs skipped.
+- [x] 3.2 Amend the paragraph about the check `CI gate` so that it states that a pull request which changes a file of the image must pass the `linux/arm64` test, and that each other run which publishes nothing passes with the push, verify and publish jobs skipped.
   - Verification: `$ pre-commit run trailing-whitespace --all-files`
   - Verification: `$ grep -n 'allowed-skips' README.md` prints the paragraph
 
