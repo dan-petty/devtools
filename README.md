@@ -38,7 +38,7 @@ The user `vscode` can run `sudo` with no password. The image starts as root, bec
 
 ### The Rust image
 
-A project whose `rust-toolchain.toml` selects the channel `stable`, or the exact version of the image, builds with no download. For a different version, rustup downloads that toolchain. When Rust has a newer release than the image, a project on `stable` that needs one more target or component gets the newer toolchain with it.
+A project whose `rust-toolchain.toml` selects the channel `stable`, or the exact version of the image, builds with no download. For a different version, rustup downloads that toolchain. When Rust has a newer release than the image, a project on `stable` that needs one more target or component gets the newer toolchain with it. This toolchain replaces the one of the image, also for a project that selects the exact version.
 
 The image holds no target and no library of one project. Add them in an image of your project, and run rustup and cargo as `vscode`, so that this user can change the files later:
 
@@ -256,7 +256,7 @@ The job `Build, test and scan (linux/amd64)` runs for each event on a runner of 
 7. Scan the npm and Python lock files with osv-scanner. A finding fails the job.
 8. Scan the image with Trivy (`test/trivy.sh`), report-only. The SARIF goes to code scanning in the category `trivy-image-amd64` or `trivy-image-arm64`, and the job summary names the image size, the detected OS and the finding counts. The Trivy databases come from the cache that the newest run on `main` saved.
 9. Scan the Debian packages with Grype (`.github/actions/scan-packages`), report-only. Trivy has no advisories for sid, so it reports no Debian package. Grype uses the data of the Debian security tracker for sid. The SARIF goes to code scanning in the category `grype-image-<image>-<architecture>`, and it holds only the findings that sid has fixed. The job summary also counts the CVEs with no fix in sid. The job fails when the report has no finding from the data for sid, because the scan does not work then.
-10. Build the images `base` and `rust` from the layers of step 3, and fail a pull request when one is larger than its limit (`max-size-mb` in `image.yml`). Then run `test/<image>.sh` in each one and scan its Debian packages (`.github/actions/test-stack`). Trivy does not scan them: it reads the tools of `base` in `devtools`, and it has no data for a Rust toolchain. A security fix of Rust arrives as a new version, in a Renovate pull request of its own.
+10. Build the images `base` and `rust` from the layers of step 3, and fail a pull request when one is larger than its limit (`max-size-mb` in `image.yml`). Then run `test/<image>.sh` in each one and scan its Debian packages (`.github/actions/test-stack`). Trivy does not scan them: it reads the tools of `base` in `devtools`, and it cannot find the version of a Rust toolchain. A security fix of Rust arrives as a new version, in a Renovate pull request of its own.
 
 For a release, when the two test jobs pass, the push job runs once for each image and platform, on a runner of that architecture. It builds the image again with the docker-container driver, and pushes it by digest with SBOM and provenance attestations. The label `org.opencontainers.image.version` of each platform image is the version `X.Y.Z` of the release, and the label `org.opencontainers.image.revision` is the commit of the release.
 

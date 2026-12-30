@@ -397,7 +397,8 @@ jobs:
           docker buildx build --builder default --build-arg "DEVTOOLS=$PUSHED"
           --file test/copy-probe.Dockerfile test
 
-      # Trivy scans devtools only: each other image has the same binaries and lock files.
+      # Trivy scans devtools only: devtools holds the tools of base, and Trivy cannot find the version of a
+      # Rust toolchain.
       - name: Get the date for the Trivy cache key
         if: ${{ matrix.image == 'devtools' }}
         id: date

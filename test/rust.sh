@@ -14,6 +14,8 @@ run pkg-config --version
 run rust-analyzer --version
 # rust-analyzer reads the source of the standard library.
 run test -f "$(rustc --print sysroot)/lib/rustlib/src/rust/library/std/src/lib.rs"
+# With the self-update on, `rustup update` as root does its work and then exits 1.
+run grep 'auto_self_update = "disable"' "$RUSTUP_HOME/settings.toml"
 # A login bash sets PATH again.
 run bash -lc 'cargo --version'
 

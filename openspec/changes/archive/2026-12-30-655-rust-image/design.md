@@ -25,6 +25,7 @@ Non-Goals:
 2. **`stable` is a link to the toolchain, whose name is its version.** rustup compares names only.
    - Rejected: `RUSTUP_TOOLCHAIN` in the image. It overrides the `rust-toolchain.toml` of each project.
    - Rejected: `rustup toolchain install stable` in the build. The digest then does not pin the version.
+   - Cost: an update of `stable` replaces the toolchain of the image, also under the name of its version.
    - rustup does not document the link, so `test/rust.sh` builds a project on `stable` with no network.
 3. **The image sets no `CARGO_HOME`, and the commands are in `/usr/local/bin`.** Each user has `~/.cargo`.
    - Rejected: `/usr/local/cargo` for all users, as in the official image. After `cargo install` as root,
@@ -37,3 +38,6 @@ Non-Goals:
    rename of a folder of a lower layer fails on OverlayFS with "Invalid cross-device link".
 6. **rustup downloads one component at a time.** With more, it writes the list of the components in the order
    in which the downloads end, and the layer gets a new digest in each build.
+7. **rustup does not update itself.** A tool of the image gets a new version only with a new image. With the
+   self-update on, `rustup update` as root exits 1: rustup is in `/usr/local/bin`, and it looks for itself in
+   `~/.cargo`.

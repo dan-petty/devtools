@@ -274,9 +274,11 @@ RUN ln -s ../lib/devtools/pre-commit/bin/pre-commit /usr/local/bin/ \
 # channel `stable`: with no toolchain of that name, rustup downloads a second one. So `stable` is a link
 # to the toolchain. With one download at a time, rustup writes the list of the components in the same
 # order in each build. Each user can write to the folder, as in the official image, so that a project can
-# add a target.
+# add a target. A new rustup comes with a new image: with the self-update on, `rustup update` as root fails,
+# because it looks for rustup in ~/.cargo.
 FROM rust:1.101.0-slim@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 AS rust-toolchain
 RUN RUSTUP_CONCURRENT_DOWNLOADS=1 rustup component add clippy rust-analyzer rust-src rustfmt \
+    && rustup set auto-self-update disable \
     && toolchain=$(basename "$RUSTUP_HOME"/toolchains/*) \
     && ln -s "$toolchain" "$RUSTUP_HOME/toolchains/stable-${toolchain#*-}" \
     && chmod -R a+w "$RUSTUP_HOME" \
