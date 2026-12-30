@@ -60,6 +60,23 @@ The label `org.opencontainers.image.version` of each platform image is `X.Y.Z`, 
 
 The weekly rebuild builds the newest release again with the current sid packages, and moves its 4 tags to the new digest. When a newer release comes, the tags that only the older release has do not move again. So a tag names a release, and a digest names one build of it: pin the two. Renovate gives a pin a digest update after each weekly rebuild, and a version update after each release.
 
+### What an update downloads
+
+A layer whose content does not change keeps its digest from one build to the next, so an update downloads only the layers that changed. These rules make that work:
+
+- The push job sets each newer file time of a layer to one constant, `SOURCE_DATE_EPOCH` (2026-01-01), with the BuildKit option `rewrite-timestamp`. So the `created` field of an image is always that date. The label `org.opencontainers.image.created` holds the time of the build.
+- With `SOURCE_DATE_EPOCH` set, Python writes bytecode that it validates by hash. Bytecode that Python validates by file time is stale after the new file times. `test/tools.sh` fails when the image holds such bytecode.
+- The apt step keeps no file that is different in each build. The machine ID, which D-Bus reads, is in the small last layer.
+- The commands of `mise.toml` are in 5 layers (`argo`, `kubernetes`, `security`, `infrastructure` and `development`), and each Python tool has a layer of its own.
+
+The apt step has no cache and no dated snapshot. It runs again in each build, so each release has the newest security fixes of sid, and its layer changes when a package of sid changes.
+
+The verify job writes the size of the layers that the previous image has already to the job summary (`test/layer-reuse.sh`). To compare two releases:
+
+```sh
+bash test/layer-reuse.sh ghcr.io/dan-petty/devtools:X.Y.Z ghcr.io/dan-petty/devtools:latest linux/amd64
+```
+
 The tags `YYYYMMDD.<run>` of the images before release `1.0.0` stay in the registry. No new image gets such a tag.
 
 ## Platforms
@@ -135,8 +152,8 @@ The Node tools are in `/usr/local/lib/devtools/npm`. `npm ci --ignore-scripts` c
 ## Change a tool
 
 - **apt**: add the package to the apt step of the `Dockerfile` only if sid has a current version.
-- **mise**: run `mise use <tool>@<version>`, then `mise lock --platform linux-x64,linux-arm64`. Add the command name to the copy loop of the `Dockerfile` (for a tool that needs its whole tree, copy `mise where <tool>` into `/usr/local/<tool>`, as `/usr/local/go` does, in the `case` of the loop). If the command name is not the tool name of `mise.toml`, add the two names to `test/manifests.sh`.
-- **Python**: write `python/<tool>.in` with `<tool>==<version>`. In `python/`, run `uv pip compile --universal --generate-hashes --python-version=3.15 <tool>.in --output-file=<tool>.txt`. Add the tool to the loop of the `python-tools` stage and its command to the links of the last stage. Add `--lockfile requirements.txt:python/<tool>.txt` to the `osv-scanner` step of `.github/actions/test-image/action.yml`.
+- **mise**: run `mise use <tool>@<version>`, then `mise lock --platform linux-x64,linux-arm64`. Add the command name to the copy loop of the `Dockerfile`, and to the group of its layer in the `case` of the loop: a command with no group goes to `development` (for a tool that needs its whole tree, copy `mise where <tool>` into `/usr/local/<tool>`, as `/usr/local/go` does, in the `case` of the loop). If the command name is not the tool name of `mise.toml`, add the two names to `test/manifests.sh`.
+- **Python**: write `python/<tool>.in` with `<tool>==<version>`. In `python/`, run `uv pip compile --universal --generate-hashes --python-version=3.15 <tool>.in --output-file=<tool>.txt`. Add the tool to the loop of the `python-tools` stage, a `COPY` line for its folder and its command to the links of the last stage. Add `--lockfile requirements.txt:python/<tool>.txt` to the `osv-scanner` step of `.github/actions/test-image/action.yml`.
 - **npm**: in `npm/`, run `npm install --package-lock-only --ignore-scripts --save-exact <package>@<version>` with `HOME` set to an empty folder, so that your `~/.npmrc` cannot change the registry URLs of the lock file. Add the command to the links of the last stage. A library has no command: add no link, and make `test/tools.sh` import it.
 - **Typst package of RenderCV**: when an update of RenderCV imports a different version of `fontawesome`, the render of `test/tools.sh` fails. Write the new version and the sha256 checksum of its archive in the stage `typst-packages` of the `Dockerfile`. When RenderCV holds the package in its wheel, delete the stage.
 
@@ -161,7 +178,7 @@ docker run --rm -v "$PWD:/src:ro" -w /src devtools:test actionlint
 docker run --rm -v "$PWD:/src:ro" -w /src devtools:test shellcheck test/*.sh
 ```
 
-`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. `rendercv` also renders one PDF, and `kubeconform` checks manifests with the schemas of the image. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, and no lock file of `/usr/local/lib/devtools` is writable by all users.
+`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. `rendercv` also renders one PDF, and `kubeconform` checks manifests with the schemas of the image. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, no lock file of `/usr/local/lib/devtools` is writable by all users, and Python validates all bytecode by hash.
 
 ## CI
 
@@ -190,9 +207,10 @@ For a release, when the two test jobs pass, the push job runs once for each plat
 
 Then the verify job runs once for each platform, on a runner of that architecture. It runs the image checks of the test job again on the pushed digest, because the publish job tags these bytes:
 
-1. Pull the pushed image into the image store of Docker.
-2. Build `test/tools.Dockerfile` and `test/copy-probe.Dockerfile` on the pushed image.
-3. Scan the pushed image with Trivy, report-only. The SARIF goes to code scanning in the category `trivy-pushed-amd64` or `trivy-pushed-arm64`.
+1. Write the size of the layers that the previous image has already to the job summary (`test/layer-reuse.sh`), report-only.
+2. Pull the pushed image into the image store of Docker.
+3. Build `test/tools.Dockerfile` and `test/copy-probe.Dockerfile` on the pushed image.
+4. Scan the pushed image with Trivy, report-only. The SARIF goes to code scanning in the category `trivy-pushed-amd64` or `trivy-pushed-arm64`.
 
 Then the publish job:
 

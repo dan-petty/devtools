@@ -25,6 +25,10 @@ concurrency:
 
 env:
   IMAGE: ghcr.io/${{ github.repository }}
+  # The file time of the layers, 2026-01-01, as in the Dockerfile. It is a constant and not the time
+  # of the commit: a layer with the same content then keeps its digest from release to release. Only
+  # the build steps get it as SOURCE_DATE_EPOCH, so the label `created` keeps the time of the build.
+  LAYER_EPOCH: "1767225600"
 
 jobs:
   # The release that the run publishes. A release tag vX.Y.Z publishes its own commit. The daily
@@ -180,12 +184,14 @@ jobs:
         id: push
         timeout-minutes: 10
         continue-on-error: true
+        env:
+          SOURCE_DATE_EPOCH: ${{ env.LAYER_EPOCH }}
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.meta.outputs.labels }}
-          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true,rewrite-timestamp=true
           sbom: true
           provenance: mode=max
           pull: ${{ env.REBUILD }}
@@ -195,12 +201,14 @@ jobs:
         id: push-again
         if: ${{ steps.push.outcome == 'failure' }}
         timeout-minutes: 10
+        env:
+          SOURCE_DATE_EPOCH: ${{ env.LAYER_EPOCH }}
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.meta.outputs.labels }}
-          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true,rewrite-timestamp=true
           sbom: true
           provenance: mode=max
 
@@ -275,6 +283,14 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
+
+      # `latest` still names the previous build here: the publish job moves it later.
+      - name: Report the layers that the previous image has already
+        timeout-minutes: 2
+        env:
+          PUSHED: ${{ steps.pushed.outputs.image }}
+          PLATFORM: ${{ matrix.platform }}
+        run: bash test/layer-reuse.sh "$IMAGE:latest" "$PUSHED" "$PLATFORM"
 
       - name: Pull the pushed image
         timeout-minutes: 5
