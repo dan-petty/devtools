@@ -27,6 +27,7 @@ Each release publishes these images, with the same version, tags and attestation
 | `ghcr.io/dan-petty/devtools` | all tools of this page | root, and no login user |
 | `ghcr.io/dan-petty/devtools/base` | curl, git, jq, less, make, the SSH client, sudo, unzip, zsh, zstd, Python 3.15, uv, mise, the GitHub CLI, gitleaks and pre-commit | root, with the login user `vscode` (UID 1000) for a dev container |
 | `ghcr.io/dan-petty/devtools/rust` | `base`, and rustup with one Rust version, clippy, rustfmt, rust-src, rust-analyzer, gcc, g++ and pkg-config | the same as `base` |
+| `ghcr.io/dan-petty/devtools/java` | `base`, and the JDK 25 (LTS) of Debian sid, with no graphics libraries | the same as `base` |
 
 Use `base` for a project that needs none of the Kubernetes, OpenTofu or agent tools. mise and uv install the toolchain that the project pins. A dev container needs no `remoteUser`, because the label `devcontainer.metadata` of the image names the user:
 
@@ -51,6 +52,12 @@ USER root
 ```
 
 Each user has a cargo folder of its own, `~/.cargo`. A command that `cargo install` adds is in `~/.cargo/bin`, which is not on `PATH`: cargo finds its subcommands there, and you add the folder to `PATH` for each other command.
+
+### The Java image
+
+The JDK is a package of Debian sid, because sid gets each security release of the JDK first. Between two releases sid has a pre-release, so `java -version` can show `-ea`. The weekly rebuild takes each update.
+
+The image has no Maven and no Gradle: `mvnw` or `gradlew` of a project gets the version that the project pins. A project that needs a different JDK installs it with mise, for example with `java = "temurin-21"` in the `[tools]` table of its `mise.toml`. The image sets no `JAVA_HOME`, because the wrappers read it before `PATH`.
 
 ## Use the image
 
@@ -256,7 +263,7 @@ The job `Build, test and scan (linux/amd64)` runs for each event on a runner of 
 7. Scan the npm and Python lock files with osv-scanner. A finding fails the job.
 8. Scan the image with Trivy (`test/trivy.sh`), report-only. The SARIF goes to code scanning in the category `trivy-image-amd64` or `trivy-image-arm64`, and the job summary names the image size, the detected OS and the finding counts. The Trivy databases come from the cache that the newest run on `main` saved.
 9. Scan the Debian packages with Grype (`.github/actions/scan-packages`), report-only. Trivy has no advisories for sid, so it reports no Debian package. Grype uses the data of the Debian security tracker for sid. The SARIF goes to code scanning in the category `grype-image-<image>-<architecture>`, and it holds only the findings that sid has fixed. The job summary also counts the CVEs with no fix in sid. The job fails when the report has no finding from the data for sid, because the scan does not work then.
-10. Build the images `base` and `rust` from the layers of step 3, and fail a pull request when one is larger than its limit (`max-size-mb` in `image.yml`). Then run `test/<image>.sh` in each one and scan its Debian packages (`.github/actions/test-stack`). Trivy does not scan them: it reads the tools of `base` in `devtools`, and it cannot find the version of a Rust toolchain. A security fix of Rust arrives as a new version, in a Renovate pull request of its own.
+10. Build the images `base`, `rust` and `java` from the layers of step 3, and fail a pull request when one is larger than its limit (`max-size-mb` in `image.yml`). Then run `test/<image>.sh` in each one and scan its Debian packages (`.github/actions/test-stack`). Trivy does not scan them: it reads the tools of `base` in `devtools`, and it cannot find the version of a Rust toolchain. A security fix of Rust arrives as a new version, in a Renovate pull request of its own.
 
 For a release, when the two test jobs pass, the push job runs once for each image and platform, on a runner of that architecture. It builds the image again with the docker-container driver, and pushes it by digest with SBOM and provenance attestations. The label `org.opencontainers.image.version` of each platform image is the version `X.Y.Z` of the release, and the label `org.opencontainers.image.revision` is the commit of the release.
 

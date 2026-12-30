@@ -307,6 +307,22 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
 COPY --from=rust-toolchain --parents /usr/local/rustup /
 COPY --from=rust-toolchain /usr/local/cargo/bin/ /usr/local/bin/
 
+# The image devtools/java: the image base with the JDK of the current LTS version. The JDK comes from sid,
+# which had each security release of 2026 before the Docker official image of Temurin (2 to 37 days).
+# Between two releases, sid has a pre-release. The image sets no JAVA_HOME: the wrappers of Gradle and Maven
+# read it before PATH, so it would hide the JDK that a project installs with mise.
+FROM base AS java
+ARG DEBIAN_FRONTEND=noninteractive
+ARG SOURCE_DATE_EPOCH
+# hadolint ignore=DL3008
+RUN export PYTHONDONTWRITEBYTECODE=1 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends openjdk-25-jdk-headless \
+    && rm -rf /var/lib/apt/lists/* /var/cache/ldconfig/aux-cache /etc/ssl/certs/java/cacerts \
+    && find /var/log -type f -delete
+# The certificate store of the JDK is different in each build, so it has a small layer of its own.
+RUN update-ca-certificates --fresh
+
 FROM apt-tools AS devtools
 # The settings of the tools for each consumer image: no telemetry, no update notice and no
 # self-update. A tool of the image gets a new version only with a new image. DO_NOT_TRACK does not
