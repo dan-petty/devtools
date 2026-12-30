@@ -115,10 +115,12 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
        npm \
        passt \
        podman \
+       poppler-utils \
        python-is-python3 \
        python3-ansible-runner \
        python3.14 \
        python3.15 \
+       qpdf \
        shellcheck \
        skopeo \
        socat \

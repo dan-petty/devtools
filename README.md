@@ -125,6 +125,14 @@ XDG_CACHE_HOME=/usr/local/share/rendercv-cache rendercv render resume.yaml
 
 Without the variable, the Typst compiler looks in the cache folder of the user, and downloads the package from `packages.typst.org` when that folder does not hold it. RenderCV 2.8 has no setting for a different folder, and the Typst compiler of RenderCV does not read `TYPST_PACKAGE_CACHE_PATH`. The image does not set `XDG_CACHE_HOME`, because each other tool would then use the folder as its cache.
 
+For PDF files, the image has poppler-utils and qpdf. poppler-utils reads: `pdftotext` for the text, `pdftoppm` for an image of each page, `pdfimages` for the images, and `pdfinfo` for the metadata. qpdf changes: it merges, splits, rotates, encrypts and repairs a file. The image has no OCR, so a scanned file gives page images and no text:
+
+```sh
+pdftotext -layout report.pdf -
+pdftoppm -png -r 150 report.pdf page
+qpdf --empty --pages first.pdf second.pdf -- merged.pdf
+```
+
 `kubeconform` downloads its schemas unless each `-schema-location` names a local folder. The image holds the schemas in `/usr/local/share/kubeconform`, and with these two locations a check needs no network:
 
 ```sh
