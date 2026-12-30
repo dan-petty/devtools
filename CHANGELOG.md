@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.21.0](https://github.com/dan-petty/devtools/compare/v1.20.12...v1.21.0) (2026-12-30)
+
+
+### Features
+
+* **image:** add poppler-utils and qpdf for PDF files ([#660](https://github.com/dan-petty/devtools/issues/660)) ([67f809c](https://github.com/dan-petty/devtools/commit/67f809cc2f203c6e72e63b9dc77c3da88fc4d80a))
+
+
+### Bug Fixes
+
+* **image:** reuse unchanged layers between releases ([#652](https://github.com/dan-petty/devtools/issues/652)) ([2b96bd6](https://github.com/dan-petty/devtools/commit/2b96bd6a38cf4942bc988f36709e4b1e631e5351))
+
+
+### Performance Improvements
+
+* **image:** start from the slim variant of Debian sid ([#663](https://github.com/dan-petty/devtools/issues/663)) ([4a61472](https://github.com/dan-petty/devtools/commit/4a6147268d32a9ae99eb5c52c8d20cb0d45c5077))
+
 ## [1.20.12](https://github.com/dan-petty/devtools/compare/v1.20.11...v1.20.12) (2026-12-30)
 
 
