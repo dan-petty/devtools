@@ -10,7 +10,7 @@ container with a login user and for a CI job container.
 ### Requirement: A project gets the common tools without the tools of devtools
 
 The package `ghcr.io/dan-petty/devtools/base` SHALL hold curl, git, jq, less, make, the SSH client, sudo,
-unzip, zsh, Python 3.15, uv, mise, the GitHub CLI, gitleaks and pre-commit. It SHALL hold no Kubernetes,
+unzip, zsh, zstd, Python 3.15, uv, mise, the GitHub CLI, gitleaks and pre-commit. It SHALL hold no Kubernetes,
 OpenTofu or agent tool.
 
 #### Scenario: Each tool starts
@@ -36,8 +36,8 @@ user. The image SHALL start as root, because the `container:` of a GitHub job ne
 
 ### Requirement: The images of a release have one version
 
-Each release SHALL publish `devtools` and `devtools/base` from one commit, with the same version tags and
-a build provenance attestation for each one.
+Each release SHALL publish `devtools` and each image `devtools/<name>` from one commit, with the same version
+tags and a build provenance attestation for each one.
 
 #### Scenario: A consumer verifies the base image
 
