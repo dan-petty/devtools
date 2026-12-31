@@ -44,3 +44,12 @@ tags and a build provenance attestation for each one.
 - **WHEN** a release is published, and the attestation command of README.md runs for
   `ghcr.io/dan-petty/devtools/base:latest`
 - **THEN** it exits 0
+
+### Requirement: The SSH agent keeps its protection
+
+The image SHALL have the group bit on `/usr/bin/ssh-agent` that Debian gives it.
+
+#### Scenario: The test reads the mode of the agent
+
+- **WHEN** `test/base.sh` runs in the image
+- **THEN** `test -g /usr/bin/ssh-agent` exits 0

@@ -8,6 +8,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 
 check_bytecode
+check_no_machine_id
 
 run g++ --version
 run pkg-config --version
