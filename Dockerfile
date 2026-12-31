@@ -278,6 +278,38 @@ RUN ln -s ../lib/devtools/pre-commit/bin/pre-commit /usr/local/bin/ \
     && echo 'vscode ALL=(root) NOPASSWD:ALL' > /etc/sudoers.d/vscode \
     && chmod 0440 /etc/sudoers.d/vscode
 
+# The C and C++ compilers of the stacks that need them. The images of these stacks share this layer.
+FROM base AS compilers
+ARG DEBIAN_FRONTEND=noninteractive
+ARG SOURCE_DATE_EPOCH
+# hadolint ignore=DL3008
+RUN export PYTHONDONTWRITEBYTECODE=1 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+       g++ \
+       gcc \
+       libc6-dev \
+       pkg-config \
+    && rm -rf /var/lib/apt/lists/* /var/cache/ldconfig/aux-cache \
+    && find /var/log -type f -delete
+
+# The image devtools/python: the image base with the parts of Python 3.15 that a project needs to make an
+# environment and to build an extension. The package python3 of sid can be an older version, so python and
+# python3 are links to python3.15 in /usr/local/bin. uv downloads each other Python version.
+FROM compilers AS python
+ARG DEBIAN_FRONTEND=noninteractive
+ARG SOURCE_DATE_EPOCH
+# hadolint ignore=DL3008
+RUN export PYTHONDONTWRITEBYTECODE=1 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+       python3.15-dev \
+       python3.15-venv \
+    && ln -s /usr/bin/python3.15 /usr/local/bin/python3 \
+    && ln -s python3 /usr/local/bin/python \
+    && rm -rf /var/lib/apt/lists/* /var/cache/ldconfig/aux-cache \
+    && find /var/log -type f -delete
+
 # The Rust toolchain of the Docker official image. Its name is a version, and most projects select the
 # channel `stable`: with no toolchain of that name, rustup downloads a second one. So `stable` is a link
 # to the toolchain. With one download at a time, rustup writes the list of the components in the same
@@ -292,25 +324,13 @@ RUN RUSTUP_CONCURRENT_DOWNLOADS=1 rustup component add clippy rust-analyzer rust
     && chmod -R a+w "$RUSTUP_HOME" \
     && chmod 0755 "$CARGO_HOME/bin/rustup"
 
-# The image devtools/rust: the image base with the Rust toolchain, a C and a C++ compiler. Each user has a
+# The image devtools/rust: the image base with the compilers and the Rust toolchain. Each user has a
 # CARGO_HOME of its own, ~/.cargo: in a shared folder, the files that root writes stop the user vscode.
 # A rename of a folder that is in a layer of the image fails, so rustup copies it
 # (RUSTUP_PERMIT_COPY_RENAME).
-FROM base AS rust
-ARG DEBIAN_FRONTEND=noninteractive
-ARG SOURCE_DATE_EPOCH
+FROM compilers AS rust
 ENV RUSTUP_HOME=/usr/local/rustup \
     RUSTUP_PERMIT_COPY_RENAME=1
-# hadolint ignore=DL3008
-RUN export PYTHONDONTWRITEBYTECODE=1 \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends \
-       g++ \
-       gcc \
-       libc6-dev \
-       pkg-config \
-    && rm -rf /var/lib/apt/lists/* /var/cache/ldconfig/aux-cache \
-    && find /var/log -type f -delete
 # --parents keeps the mode of the folder.
 COPY --from=rust-toolchain --parents /usr/local/rustup /
 COPY --from=rust-toolchain /usr/local/cargo/bin/ /usr/local/bin/

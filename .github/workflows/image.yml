@@ -138,6 +138,11 @@ jobs:
           max-size-mb: 800
       - uses: ./.github/actions/test-stack # zizmor: ignore[self-repository]
         with:
+          stack: python
+          arch: amd64
+          max-size-mb: 1200
+      - uses: ./.github/actions/test-stack # zizmor: ignore[self-repository]
+        with:
           stack: rust
           arch: amd64
           max-size-mb: 2000
@@ -174,6 +179,11 @@ jobs:
           max-size-mb: 800
       - uses: ./.github/actions/test-stack # zizmor: ignore[self-repository]
         with:
+          stack: python
+          arch: arm64
+          max-size-mb: 1200
+      - uses: ./.github/actions/test-stack # zizmor: ignore[self-repository]
+        with:
           stack: rust
           arch: arm64
           max-size-mb: 2000
@@ -194,7 +204,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       matrix:
-        image: [devtools, base, rust, java]
+        image: [devtools, base, python, rust, java]
         platform: [linux/amd64, linux/arm64]
         include:
           - platform: linux/amd64
@@ -206,6 +216,9 @@ jobs:
           - image: base
             package: /base
             description: Debian sid with the tools that each project needs, for a dev container or a CI job.
+          - image: python
+            package: /python
+            description: The devtools base image with the parts of Python that build a project, for a dev container or a CI job.
           - image: rust
             package: /rust
             description: The devtools base image with the Rust toolchain, for a dev container or a CI job.
@@ -319,7 +332,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       matrix:
-        image: [devtools, base, rust, java]
+        image: [devtools, base, python, rust, java]
         platform: [linux/amd64, linux/arm64]
         include:
           - platform: linux/amd64
@@ -333,6 +346,9 @@ jobs:
           - image: base
             package: /base
             test-script: base.sh
+          - image: python
+            package: /python
+            test-script: python.sh
           - image: rust
             package: /rust
             test-script: rust.sh
@@ -476,11 +492,14 @@ jobs:
       # A failure for one image does not stop the tags of the others half way.
       fail-fast: false
       matrix:
-        image: [devtools, base, rust, java]
+        image: [devtools, base, python, rust, java]
         include:
           - image: base
             package: /base
             description: Debian sid with the tools that each project needs, for a dev container or a CI job.
+          - image: python
+            package: /python
+            description: The devtools base image with the parts of Python that build a project, for a dev container or a CI job.
           - image: rust
             package: /rust
             description: The devtools base image with the Rust toolchain, for a dev container or a CI job.
