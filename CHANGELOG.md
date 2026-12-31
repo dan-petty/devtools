@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.24.0](https://github.com/dan-petty/devtools/compare/v1.23.0...v1.24.0) (2026-12-31)
+
+
+### Features
+
+* **image:** publish a Java image ([#676](https://github.com/dan-petty/devtools/issues/676)) ([2f8ec13](https://github.com/dan-petty/devtools/commit/2f8ec13f12d613d45bf14e3c37c8cf603a86a51a))
+
 ## [1.23.0](https://github.com/dan-petty/devtools/compare/v1.22.1...v1.23.0) (2026-12-31)
 
 
