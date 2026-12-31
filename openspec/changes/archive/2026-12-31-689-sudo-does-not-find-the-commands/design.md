@@ -36,7 +36,12 @@ Non-Goals:
    exits 1 for invalid syntax.
    - Rejected: validate it only in a test script. A malformed drop-in breaks `sudo` for every command of the
      image, and the image build should not produce it.
-3. **Test the behavior through `sudo` in `test/base.sh` and `test/rust.sh`.**
+3. **Keep `RUSTUP_HOME` and `RUSTUP_PERMIT_COPY_RENAME` with `env_keep` in `/etc/sudoers.d/rust`.**
+   `sudo` clears the environment, so `cargo` of the image `rust` starts and then finds no toolchain:
+   `rustup could not choose a version of cargo to run`. The stage `rust` sets the two variables, so it also
+   writes the drop-in, and `visudo` checks it. `CARGO_HOME` is not set, so root has its own `~/.cargo`.
+   - Rejected: a default toolchain in `/root/.rustup`. It is a second copy or a link of the toolchain folder.
+4. **Test the behavior through `sudo` in `test/base.sh` and `test/rust.sh`.**
    `test/base.sh` adds `as_user sudo --non-interactive uv --version`, and `test/rust.sh` adds
    `as_user sudo --non-interactive cargo --version`. Both fail today with `command not found` and exit 1.
    - Rejected: read `/etc/sudoers.d/vscode` in a test. That asserts a value of a file and does not prove that

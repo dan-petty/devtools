@@ -332,6 +332,10 @@ RUN RUSTUP_CONCURRENT_DOWNLOADS=1 rustup component add clippy rust-analyzer rust
 FROM compilers AS rust
 ENV RUSTUP_HOME=/usr/local/rustup \
     RUSTUP_PERMIT_COPY_RENAME=1
+# sudo clears the environment, and without RUSTUP_HOME cargo and rustc find no toolchain.
+RUN echo 'Defaults env_keep += "RUSTUP_HOME RUSTUP_PERMIT_COPY_RENAME"' > /etc/sudoers.d/rust \
+    && chmod 0440 /etc/sudoers.d/rust \
+    && visudo --check -f /etc/sudoers.d/rust
 # --parents keeps the mode of the folder.
 COPY --from=rust-toolchain --parents /usr/local/rustup /
 COPY --from=rust-toolchain /usr/local/cargo/bin/ /usr/local/bin/

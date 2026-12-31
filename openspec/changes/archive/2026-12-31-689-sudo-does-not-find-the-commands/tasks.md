@@ -14,6 +14,10 @@ Kind: behavior. Changes: `test/base.sh`, `test/rust.sh`, `Dockerfile`.
   `vscode ALL=(root) NOPASSWD:ALL`, and after `chmod 0440 /etc/sudoers.d/vscode` run
   `visudo --check -f /etc/sudoers.d/vscode` in the same step.
   - Verification: `$ hadolint Dockerfile`
+- [x] 1.3 In the stage `rust` of `Dockerfile`, write `Defaults env_keep += "RUSTUP_HOME
+  RUSTUP_PERMIT_COPY_RENAME"` to `/etc/sudoers.d/rust`, with mode 0440 and `visudo --check`. Without it,
+  `sudo cargo` finds no toolchain.
+  - Verification: `$ hadolint Dockerfile`
 
 ## Workflow follow-up
 

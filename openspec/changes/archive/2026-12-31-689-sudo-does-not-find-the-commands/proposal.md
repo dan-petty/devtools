@@ -13,6 +13,8 @@ gitleaks, pre-commit and the Rust commands there. Without `sudo`, the commands w
   the image: `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`.
 - The build validates `/etc/sudoers.d/vscode` with `visudo --check -f /etc/sudoers.d/vscode` after it writes
   the file.
+- The build of the stage `rust` writes `Defaults env_keep` for `RUSTUP_HOME` and `RUSTUP_PERMIT_COPY_RENAME`
+  in `/etc/sudoers.d/rust`. `sudo` clears the environment, and without them `cargo` finds no toolchain.
 - `test/base.sh` runs `as_user sudo --non-interactive uv --version`, and `test/rust.sh` runs
   `as_user sudo --non-interactive cargo --version`. Both fail today.
 - Fits in one pull request.
