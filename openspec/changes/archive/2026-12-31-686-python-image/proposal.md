@@ -21,7 +21,8 @@
 
 ### Modified Capabilities
 
-None. The contents of `devtools/rust` stay the same.
+- `image-layer-reuse`: the rule for the machine ID applies to each image on top of `base`, so also to `python`. The
+  contents of `devtools/rust` stay the same.
 
 ## Impact
 
@@ -43,4 +44,4 @@ Confirmed on 2026-12-31 on linux/amd64, with the new stages on the published ima
 uv stays the tool for environments and for other Python versions. The Docker official image `python` compiles
 Python on Debian stable, and `mcr.microsoft.com/devcontainers/python` is on Debian stable too. The change
 installs packages of Debian and uses the build, test and publish steps that the repository has. It adds one test
-script of 53 lines and no installer code.
+script of 55 lines and no installer code.

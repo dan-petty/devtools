@@ -51,8 +51,9 @@ has already, and of the layers to download, to the job summary for each platform
 
 ### Requirement: The images of a release share the layers of base
 
-Two builds of the stage `base` with the same packages SHALL give the same layers. The images `base`, `rust` and
-`java` SHALL thus have no machine ID, and one process SHALL compile all files of a Python tool in sorted order.
+Two builds of the stage `base` with the same packages SHALL give the same layers. The image `base` and
+each image on top of it SHALL thus have no machine ID, and one process SHALL compile all files of a Python tool in
+sorted order.
 
 #### Scenario: The test compiles the bytecode again
 

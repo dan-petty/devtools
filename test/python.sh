@@ -16,6 +16,8 @@ for name in python python3; do
 done
 run test ! -e /usr/bin/python3
 
+run pkg-config --cflags python-3.15
+
 # Builds an extension module and imports it. $1 is the function that runs each command: `run` for root, and
 # `as_user` for the user vscode. The wheel of setuptools comes from the Debian package of `venv`.
 check_project() {
