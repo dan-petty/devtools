@@ -164,7 +164,7 @@ RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
     && uv pip sync --require-hashes --python /usr/local/lib/devtools/semgrep/bin/python \
          /tmp/python/semgrep.txt \
     && printf '%s\0' /usr/local/lib/devtools/* \
-       | xargs -0 -P 0 -I{} {}/bin/python -m compileall -q {}/lib \
+       | xargs -0 -P 0 -n 1 sh -c '"$1/bin/python" -m compileall -q "$1/lib"' sh \
     && rm -f /usr/local/lib/devtools/*/.lock
 
 # The Node tools. `npm ci` installs the lockfile, and npm checks the sha512 of each package.
