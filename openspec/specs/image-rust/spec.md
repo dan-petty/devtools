@@ -11,7 +11,8 @@ container and the CI jobs of a Rust project.
 
 The package `ghcr.io/dan-petty/devtools/rust` SHALL hold the tools of `devtools/base`, rustup, one version of
 the Rust toolchain with clippy, rustfmt, rust-src and rust-analyzer, gcc, g++ and pkg-config. A project whose
-`rust-toolchain.toml` selects the channel `stable` SHALL use that toolchain with no download.
+`rust-toolchain.toml` selects the channel `stable` SHALL use that toolchain with no download. The user
+`vscode` SHALL run the Rust commands of `/usr/local/bin` with `sudo`.
 
 #### Scenario: A project on the stable channel builds with no network
 
@@ -24,6 +25,11 @@ the Rust toolchain with clippy, rustfmt, rust-src and rust-analyzer, gcc, g++ an
 
 - **WHEN** the test job of a pull request adds the sizes of the uncompressed layers
 - **THEN** the job fails when the sum is more than the `max-size-mb` of the image
+
+#### Scenario: The user runs cargo with sudo
+
+- **WHEN** `test/rust.sh` runs `as_user sudo --non-interactive cargo --version` in the image with no network
+- **THEN** the command exits 0 and prints the version of cargo
 
 ### Requirement: A project can change the toolchain
 

@@ -19,6 +19,7 @@ run test -f "$(rustc --print sysroot)/lib/rustlib/src/rust/library/std/src/lib.r
 run grep 'auto_self_update = "disable"' "$RUSTUP_HOME/settings.toml"
 # A login bash sets PATH again.
 run bash -lc 'cargo --version'
+as_user sudo --non-interactive cargo --version
 
 # Checks a new project that has one test and no dependency. $1 is the function that runs each command:
 # `run` for root, and `as_user` for the user vscode. `stable` is the channel that most projects select.
