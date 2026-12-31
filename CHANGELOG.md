@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.24.1](https://github.com/dan-petty/devtools/compare/v1.24.0...v1.24.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update hadolint to v2.20.0 ([#680](https://github.com/dan-petty/devtools/issues/680)) ([9da0871](https://github.com/dan-petty/devtools/commit/9da0871390a0aa4212be9c460bfb86f9b04c3ede))
+
 ## [1.24.0](https://github.com/dan-petty/devtools/compare/v1.23.0...v1.24.0) (2026-12-31)
 
 
