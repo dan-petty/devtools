@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.24.2](https://github.com/dan-petty/devtools/compare/v1.24.1...v1.24.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **image:** give each build of base the same layers ([#681](https://github.com/dan-petty/devtools/issues/681)) ([f925a9b](https://github.com/dan-petty/devtools/commit/f925a9b0677f473ad446edaa095ac4891051184e))
+
 ## [1.24.1](https://github.com/dan-petty/devtools/compare/v1.24.0...v1.24.1) (2026-12-31)
 
 
