@@ -24,11 +24,9 @@ run unzip -v
 run uv --version
 run uvx --version
 run zsh --version
+run zstd --version
 
-# The user vscode works in its home folder. `env` sets HOME, because runuser keeps the one of root.
-as_user() {
-  run runuser -u vscode -- env HOME=/home/vscode "$@"
-}
+# The user vscode works in its home folder.
 cd /home/vscode
 as_user git init --quiet --initial-branch=main project
 as_user git -C project -c user.name=test -c user.email=test@example.com commit --quiet --allow-empty --message test

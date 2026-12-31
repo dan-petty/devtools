@@ -255,6 +255,7 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
        sudo \
        unzip \
        zsh \
+       zstd \
     && rm -rf /var/lib/apt/lists/* /var/cache/ldconfig/aux-cache \
     && find /var/log -type f -delete
 COPY --from=uv /uv /uvx /usr/local/bin/
@@ -268,6 +269,43 @@ RUN ln -s ../lib/devtools/pre-commit/bin/pre-commit /usr/local/bin/ \
     && useradd --create-home --uid 1000 --shell /usr/bin/zsh vscode \
     && echo 'vscode ALL=(root) NOPASSWD:ALL' > /etc/sudoers.d/vscode \
     && chmod 0440 /etc/sudoers.d/vscode
+
+# The Rust toolchain of the Docker official image. Its name is a version, and most projects select the
+# channel `stable`: with no toolchain of that name, rustup downloads a second one. So `stable` is a link
+# to the toolchain. With one download at a time, rustup writes the list of the components in the same
+# order in each build. Each user can write to the folder, as in the official image, so that a project can
+# add a target. A new rustup comes with a new image: with the self-update on, `rustup update` as root fails,
+# because it looks for rustup in ~/.cargo.
+FROM rust:1.101.0-slim@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 AS rust-toolchain
+RUN RUSTUP_CONCURRENT_DOWNLOADS=1 rustup component add clippy rust-analyzer rust-src rustfmt \
+    && rustup set auto-self-update disable \
+    && toolchain=$(basename "$RUSTUP_HOME"/toolchains/*) \
+    && ln -s "$toolchain" "$RUSTUP_HOME/toolchains/stable-${toolchain#*-}" \
+    && chmod -R a+w "$RUSTUP_HOME" \
+    && chmod 0755 "$CARGO_HOME/bin/rustup"
+
+# The image devtools/rust: the image base with the Rust toolchain, a C and a C++ compiler. Each user has a
+# CARGO_HOME of its own, ~/.cargo: in a shared folder, the files that root writes stop the user vscode.
+# A rename of a folder that is in a layer of the image fails, so rustup copies it
+# (RUSTUP_PERMIT_COPY_RENAME).
+FROM base AS rust
+ARG DEBIAN_FRONTEND=noninteractive
+ARG SOURCE_DATE_EPOCH
+ENV RUSTUP_HOME=/usr/local/rustup \
+    RUSTUP_PERMIT_COPY_RENAME=1
+# hadolint ignore=DL3008
+RUN export PYTHONDONTWRITEBYTECODE=1 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+       g++ \
+       gcc \
+       libc6-dev \
+       pkg-config \
+    && rm -rf /var/lib/apt/lists/* /var/cache/ldconfig/aux-cache \
+    && find /var/log -type f -delete
+# --parents keeps the mode of the folder.
+COPY --from=rust-toolchain --parents /usr/local/rustup /
+COPY --from=rust-toolchain /usr/local/cargo/bin/ /usr/local/bin/
 
 FROM apt-tools AS devtools
 # The settings of the tools for each consumer image: no telemetry, no update notice and no
