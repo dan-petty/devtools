@@ -26,6 +26,7 @@ Each release publishes these images, with the same version, tags and attestation
 | --- | --- | --- |
 | `ghcr.io/dan-petty/devtools` | all tools of this page | root, and no login user |
 | `ghcr.io/dan-petty/devtools/base` | curl, git, jq, less, make, the SSH client, sudo, unzip, zsh, zstd, Python 3.15, uv, mise, the GitHub CLI, gitleaks and pre-commit | root, with the login user `vscode` (UID 1000) for a dev container |
+| `ghcr.io/dan-petty/devtools/python` | `base`, and the commands `python3` and `python`, the modules `venv` and `ensurepip`, the headers of Python 3.15, gcc, g++ and pkg-config | the same as `base` |
 | `ghcr.io/dan-petty/devtools/rust` | `base`, and rustup with one Rust version, clippy, rustfmt, rust-src, rust-analyzer, gcc, g++ and pkg-config | the same as `base` |
 | `ghcr.io/dan-petty/devtools/java` | `base`, and the JDK 25 (LTS) of Debian sid, with no graphics libraries | the same as `base` |
 
@@ -36,6 +37,14 @@ Use `base` for a project that needs none of the Kubernetes, OpenTofu or agent to
 ```
 
 The user `vscode` can run `sudo` with no password. The image starts as root, because the `container:` of a GitHub job needs root. The rest of this page is about `devtools`, if it does not name a different image.
+
+### The Python image
+
+Python 3.15 is a package of Debian sid, and `python3` and `python` start it. uv is in the image too. Use `base` for a project that only runs `uv sync` and `uv run` and whose packages all have wheels: it is smaller. Use this image when a package needs a compiler, or when a script calls `python3` or makes an environment with `venv`.
+
+For a different Python version, name it in `.python-version`: uv downloads that version. The image has no ruff, no type checker and no pytest. Name them in the `dev` group of the project, so that its lock file pins them and `uv run` starts them.
+
+Install a Python library with uv, not with `apt-get`. A `python3-*` package of Debian also installs the default Python of sid, which can be an older version.
 
 ### The Rust image
 
@@ -263,7 +272,7 @@ The job `Build, test and scan (linux/amd64)` runs for each event on a runner of 
 7. Scan the npm and Python lock files with osv-scanner. A finding fails the job.
 8. Scan the image with Trivy (`test/trivy.sh`), report-only. The SARIF goes to code scanning in the category `trivy-image-amd64` or `trivy-image-arm64`, and the job summary names the image size, the detected OS and the finding counts. The Trivy databases come from the cache that the newest run on `main` saved.
 9. Scan the Debian packages with Grype (`.github/actions/scan-packages`), report-only. Trivy has no advisories for sid, so it reports no Debian package. Grype uses the data of the Debian security tracker for sid. The SARIF goes to code scanning in the category `grype-image-<image>-<architecture>`, and it holds only the findings that sid has fixed. The job summary also counts the CVEs with no fix in sid. The job fails when the report has no finding from the data for sid, because the scan does not work then.
-10. Build the images `base`, `rust` and `java` from the layers of step 3, and fail a pull request when one is larger than its limit (`max-size-mb` in `image.yml`). Then run `test/<image>.sh` in each one and scan its Debian packages (`.github/actions/test-stack`). Trivy does not scan them: it reads the tools of `base` in `devtools`, and it cannot find the version of a Rust toolchain. The JDK of `java` is a Debian package, which Grype scans. A security fix of Rust arrives as a new version, in a Renovate pull request of its own.
+10. Build the images `base`, `python`, `rust` and `java` from the layers of step 3, and fail a pull request when one is larger than its limit (`max-size-mb` in `image.yml`). Then run `test/<image>.sh` in each one and scan its Debian packages (`.github/actions/test-stack`). Trivy does not scan them: it reads the tools of `base` in `devtools`, and it cannot find the version of a Rust toolchain. The JDK of `java` is a Debian package, which Grype scans. A security fix of Rust arrives as a new version, in a Renovate pull request of its own.
 
 For a release, when the two test jobs pass, the push job runs once for each image and platform, on a runner of that architecture. It builds the image again with the docker-container driver, and pushes it by digest with SBOM and provenance attestations. The label `org.opencontainers.image.version` of each platform image is the version `X.Y.Z` of the release, and the label `org.opencontainers.image.revision` is the commit of the release.
 
