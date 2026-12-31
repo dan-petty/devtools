@@ -552,20 +552,20 @@ url = "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_
 url_api = "https://api.github.com/repos/restic/restic/releases/assets/767546139"
 
 [[tools.rumdl]]
-version = "v0.4.5"
+version = "v0.5.0"
 backend = "aqua:rvben/rumdl"
-specifiers = ["v0.4.5"]
+specifiers = ["v0.5.0"]
 
 [tools.rumdl."platforms.linux-arm64"]
-checksum = "sha256:b43172ec282dbdde1c63099bcd4f98dfa16f8d3f06c4e0b3e68b6a00b8196d59"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.5/rumdl-v0.4.5-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/966869588"
+checksum = "sha256:c5147629950087c186ad5f7f2fe983f9b468d6ba03c7813b15037c32811eeacb"
+url = "https://github.com/rvben/rumdl/releases/download/v0.5.0/rumdl-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/977996828"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64"]
-checksum = "sha256:a1122005179e4b12838d07b0efeb567cd9e554efd584b32817213b151270a9bf"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.5/rumdl-v0.4.5-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/966869572"
+checksum = "sha256:f591571e2916a23e4c4b6235d338e4a51b5502fd158c2831cb0dc908cc023f96"
+url = "https://github.com/rvben/rumdl/releases/download/v0.5.0/rumdl-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/977996822"
 provenance = "github-attestations"
 
 [[tools.sloth]]
