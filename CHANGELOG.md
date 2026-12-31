@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.25.3](https://github.com/dan-petty/devtools/compare/v1.25.2...v1.25.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update rumdl to v0.5.0 ([#697](https://github.com/dan-petty/devtools/issues/697)) ([506534b](https://github.com/dan-petty/devtools/commit/506534b78fb397625d9030afad7b231681881539))
+
 ## [1.25.2](https://github.com/dan-petty/devtools/compare/v1.25.1...v1.25.2) (2026-12-31)
 
 
