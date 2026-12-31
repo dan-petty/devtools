@@ -37,6 +37,7 @@ as_user project/.venv/bin/python -c 'import ssl'
 as_user pre-commit --version
 as_user mise --version
 as_user sudo --non-interactive true
+as_user sudo --non-interactive uv --version
 
 # Debian protects the memory of the agent, which holds the keys, with this bit. The installation of the
 # SSH client sets it only when the image has systemd-tmpfiles.

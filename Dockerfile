@@ -275,8 +275,9 @@ COPY --from=python-tools /usr/local/lib/devtools/pre-commit/ /usr/local/lib/devt
 RUN ln -s ../lib/devtools/pre-commit/bin/pre-commit /usr/local/bin/ \
     && cp /etc/zsh/newuser.zshrc.recommended /etc/skel/.zshrc \
     && useradd --create-home --uid 1000 --shell /usr/bin/zsh vscode \
-    && echo 'vscode ALL=(root) NOPASSWD:ALL' > /etc/sudoers.d/vscode \
-    && chmod 0440 /etc/sudoers.d/vscode
+    && printf 'Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"\nvscode ALL=(root) NOPASSWD:ALL\n' > /etc/sudoers.d/vscode \
+    && chmod 0440 /etc/sudoers.d/vscode \
+    && visudo --check -f /etc/sudoers.d/vscode
 
 # The C and C++ compilers of the stacks that need them. The images of these stacks share this layer.
 FROM base AS compilers
