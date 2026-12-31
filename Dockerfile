@@ -311,6 +311,18 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
     && rm -rf /var/lib/apt/lists/* /var/cache/ldconfig/aux-cache \
     && find /var/log -type f -delete
 
+# The image devtools/fullstack: the image devtools/python with Node and npm, for a project with a Python back end
+# and a web front end. Node comes from the Docker official image. In 2026, that image had each security release of
+# the LTS lines at most 2 days after Node. sid has one LTS line, and got Node 24 six months after it became LTS.
+# The image has no headers of Node: node-gyp downloads the headers of the Node version that runs it.
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
+FROM python AS fullstack
+ENV npm_config_update_notifier=false
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules/npm/ /usr/local/lib/node_modules/npm/
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+
 # The Rust toolchain of the Docker official image. Its name is a version, and most projects select the
 # channel `stable`: with no toolchain of that name, rustup downloads a second one. So `stable` is a link
 # to the toolchain. With one download at a time, rustup writes the list of the components in the same
