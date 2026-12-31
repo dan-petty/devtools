@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.25.0](https://github.com/dan-petty/devtools/compare/v1.24.2...v1.25.0) (2026-12-31)
+
+
+### Features
+
+* **image:** publish a Python image ([#687](https://github.com/dan-petty/devtools/issues/687)) ([edc263a](https://github.com/dan-petty/devtools/commit/edc263a1c9ed5d8400178f6fdbbee7191496d9ae))
+
 ## [1.24.2](https://github.com/dan-petty/devtools/compare/v1.24.1...v1.24.2) (2026-12-31)
 
 
