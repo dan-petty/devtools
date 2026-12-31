@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.23.0](https://github.com/dan-petty/devtools/compare/v1.22.1...v1.23.0) (2026-12-31)
+
+
+### Features
+
+* **image:** publish a Rust image ([#674](https://github.com/dan-petty/devtools/issues/674)) ([e9cb62f](https://github.com/dan-petty/devtools/commit/e9cb62fc8301b1a4a584436afee4dde7e4f893c6))
+
 ## [1.22.1](https://github.com/dan-petty/devtools/compare/v1.22.0...v1.22.1) (2026-12-30)
 
 
