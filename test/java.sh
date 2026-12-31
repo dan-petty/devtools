@@ -7,6 +7,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 
 check_bytecode
+check_no_machine_id
 
 # A login bash sets PATH again.
 run bash -lc 'java -version'

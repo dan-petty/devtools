@@ -7,6 +7,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 
 check_bytecode
+check_no_machine_id
 
 run curl --version
 run gh --version
@@ -37,7 +38,19 @@ as_user pre-commit --version
 as_user mise --version
 as_user sudo --non-interactive true
 
+# Debian protects the memory of the agent, which holds the keys, with this bit. The installation of the
+# SSH client sets it only when the image has systemd-tmpfiles.
+run test -g /usr/bin/ssh-agent
+
 # With no .zshrc, the first start of zsh in a terminal asks questions.
 as_user test -s /home/vscode/.zshrc
 
 run test "$(locale charmap)" = UTF-8
+
+# Compiles the bytecode of pre-commit again. With other bytes, each build gives the layer a new digest.
+bytecode_digest() {
+  find /usr/local/lib/devtools/pre-commit -name '*.pyc' -exec sha256sum {} + | sort | sha256sum
+}
+built=$(bytecode_digest)
+run env SOURCE_DATE_EPOCH=1 /usr/local/lib/devtools/pre-commit/bin/python -m compileall -q -f /usr/local/lib/devtools/pre-commit/lib
+run test "$(bytecode_digest)" = "$built"

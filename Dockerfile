@@ -144,13 +144,16 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
 # build a distribution from source, so a package with no wheel for the platform fails the build.
 # uv makes a .lock file in each environment that all users can write. The image does not use the
 # lock files after the sync, so the step removes them. SOURCE_DATE_EPOCH has the same purpose as in
-# the stage `apt-tools`.
+# the stage `apt-tools`. The files that a process compiled before can change the bytecode of a file, so
+# one process for each tool compiles all of its files in sorted order. uv divides the files between
+# processes, and its result can be different in each build.
 FROM apt-tools AS python-tools
 ARG SOURCE_DATE_EPOCH
+# hadolint ignore=DL4006
 RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=bind,source=python,target=/tmp/python \
     --mount=type=cache,target=/root/.cache/uv \
-    export UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1 UV_NO_BUILD=1 \
+    export UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy UV_NO_BUILD=1 \
     && for tool in ansible-lint check-jsonschema commitizen copier pre-commit rendercv; do \
          uv venv --python /usr/bin/python3.15 "/usr/local/lib/devtools/$tool" \
          && uv pip sync --require-hashes --python "/usr/local/lib/devtools/$tool/bin/python" \
@@ -160,6 +163,8 @@ RUN --mount=type=bind,from=uv,source=/uv,target=/usr/local/bin/uv \
     && uv venv --python /usr/bin/python3.14 /usr/local/lib/devtools/semgrep \
     && uv pip sync --require-hashes --python /usr/local/lib/devtools/semgrep/bin/python \
          /tmp/python/semgrep.txt \
+    && printf '%s\0' /usr/local/lib/devtools/* \
+       | xargs -0 -P 0 -I{} {}/bin/python -m compileall -q {}/lib \
     && rm -f /usr/local/lib/devtools/*/.lock
 
 # The Node tools. `npm ci` installs the lockfile, and npm checks the sha512 of each package.
@@ -226,7 +231,8 @@ RUN mkdir -p /out/crds \
 # The image devtools/base: the tools that each project needs, for a dev container or a CI job. It has no
 # Kubernetes, OpenTofu or agent tool. The step of the apt packages follows the rules of the stage
 # apt-tools. Each of these packages installs from sid, so the step has no testing source. python3.15
-# runs pre-commit.
+# runs pre-commit. The SSH client needs the two commands of the systemd-standalone packages. With no
+# such name in the list, apt installs all of systemd, which writes a random machine ID.
 FROM sid AS base
 ARG DEBIAN
 ARG DEBIAN_FRONTEND=noninteractive
@@ -253,6 +259,8 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
        openssh-client \
        python3.15 \
        sudo \
+       systemd-standalone-sysusers \
+       systemd-standalone-tmpfiles \
        unzip \
        zsh \
        zstd \
