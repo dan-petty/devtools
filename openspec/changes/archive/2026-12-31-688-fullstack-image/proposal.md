@@ -10,6 +10,7 @@ Node, and `devtools` has it with all Kubernetes, OpenTofu and agent tools.
 - The new stage `fullstack` of the `Dockerfile` makes the image `ghcr.io/dan-petty/devtools/fullstack` on top of
   `python`, with Node of the active LTS line and npm.
 - The test, push, verify and publish jobs run for the image too, with a size limit of 1,400 MB.
+- Renovate updates Node in a pull request of its own, as Rust.
 - Fits in one pull request.
 
 ## Capabilities
@@ -24,7 +25,7 @@ None.
 
 ## Impact
 
-- Code: `Dockerfile`, `.github/workflows/image.yml`, `test/fullstack.sh`, `README.md`.
+- Code: `Dockerfile`, `.github/workflows/image.yml`, `.github/renovate.json`, `test/fullstack.sh`, `README.md`.
 - Registry: one new package. A package that a workflow creates gets the visibility of its repository.
 - Size: Node and npm add 166 MB to the Python image. The limit of 1,200 MB in the design of the issue is too low,
   because the Python image has 1,067 MB in the CI.

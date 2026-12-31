@@ -95,9 +95,9 @@
       "groupName": "container images"
     },
     {
-      "description": "The Rust toolchain has a pull request of its own, so that no other image holds back a new Rust version.",
+      "description": "Node and the Rust toolchain each have a pull request of their own, so that no other image holds back a new version. No scan of the CI reads them.",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["rust"],
+      "matchPackageNames": ["node", "rust"],
       "groupName": null
     },
     {

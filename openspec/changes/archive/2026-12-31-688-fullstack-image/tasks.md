@@ -12,10 +12,12 @@ Kind: behavior. Changes: `test/fullstack.sh`, `Dockerfile`.
 
 ## 2. Publish the image
 
-Kind: workflows. Changes: `.github/workflows/image.yml`.
+Kind: workflows. Changes: `.github/workflows/image.yml`, `.github/renovate.json`.
 
 - [x] 2.1 Add the image to the test, push, verify and publish jobs, with a size limit.
   - Verification: `$ actionlint`
+- [x] 2.2 Give the updates of Node a pull request of their own.
+  - Verification: `$ jq '.packageRules[] | select(has("groupName") and .groupName == null) | .matchPackageNames' .github/renovate.json`
 
 ## 3. Documents
 
