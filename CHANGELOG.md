@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.25.2](https://github.com/dan-petty/devtools/compare/v1.25.1...v1.25.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **image:** sudo does not find the commands of /usr/local/bin ([#691](https://github.com/dan-petty/devtools/issues/691)) ([09b3d4c](https://github.com/dan-petty/devtools/commit/09b3d4c44581e03b87aceb923bef27dde6dc3ffe))
+
 ## [1.25.1](https://github.com/dan-petty/devtools/compare/v1.25.0...v1.25.1) (2026-12-31)
 
 
