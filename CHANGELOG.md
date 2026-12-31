@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.0](https://github.com/dan-petty/devtools/compare/v1.25.4...v1.26.0) (2026-12-31)
+
+
+### Features
+
+* **image:** publish a full stack image with Python and Node ([#701](https://github.com/dan-petty/devtools/issues/701)) ([4795a68](https://github.com/dan-petty/devtools/commit/4795a6898dc6f2bcf35d16c45755a88addd04535))
+
 ## [1.25.4](https://github.com/dan-petty/devtools/compare/v1.25.3...v1.25.4) (2026-12-31)
 
 
