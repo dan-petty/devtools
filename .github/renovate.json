@@ -80,6 +80,16 @@
       "matchStrings": ["# renovate: depName=(?<depName>\\S+) branch=(?<currentValue>\\S+)\\nARG \\w+=(?<currentDigest>[a-f0-9]{40})\\n"],
       "datasourceTemplate": "git-refs",
       "packageNameTemplate": "https://github.com/{{{depName}}}"
+    },
+    {
+      "customType": "regex",
+      "description": "The gitleaks release that the gitleaks-tools stage builds from source.",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["ARG GITLEAKS_VERSION=(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "github-releases",
+      "packageNameTemplate": "gitleaks/gitleaks",
+      "versioningTemplate": "semver",
+      "extractVersionTemplate": "^v?(?<version>.*)$"
     }
   ],
   "packageRules": [

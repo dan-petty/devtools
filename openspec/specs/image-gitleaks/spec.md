@@ -1,4 +1,4 @@
-# Spec Delta
+# image-gitleaks Specification
 
 ## Purpose
 
@@ -6,7 +6,7 @@ The gitleaks binary that the devtools and base images put on `PATH`, built from 
 release without the `gore2regex` tag so that every start stays within its processor-time budget while
 keeping the reported version, findings and Renovate updates.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: gitleaks is built without the gore2regex tag
 
@@ -57,7 +57,7 @@ value of each of six default rules.
   `stripe-access-token` and `npm-access-token`, scans it with `gitleaks detect` and writes a JSON
   report
 - **THEN** the report holds exactly six findings with those rule IDs, one file per rule, every
-  `StartLine` equal to 2 and every `StartColumn` equal to 1, and the script exits 0
+  `StartLine` equal to 2 and every `StartColumn` equal to 2, and the script exits 0
 
 ### Requirement: Mise no longer installs gitleaks
 

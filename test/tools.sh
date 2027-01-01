@@ -59,7 +59,6 @@ run cloudflared --version
 run conftest --version
 run gh --version
 run gh-dash --version
-run gitleaks version
 run go version
 run golangci-lint --version
 run hadolint --version
@@ -162,6 +161,101 @@ if grep -rlE '"[$]ref": *"[a-z]+://' "$schemas"; then
   echo "FAIL: these schemas name a URL in \$ref, and kubeconform downloads it" >&2
   exit 1
 fi
+
+# gitleaks is built from source without the gore2regex build tag. The released gitleaks 8.30.1
+# binary has that tag, which compiles a WebAssembly module at each start and uses about 3 s of
+# processor time. The version text comes from a linker flag, so it must equal the module version
+# that Go embeds in the binary.
+echo "+ go version -m $(command -v gitleaks)"
+gitleaks_metadata=$(timeout --kill-after=5s 60s go version -m "$(command -v gitleaks)")
+echo "$gitleaks_metadata"
+if [[ $gitleaks_metadata == *gore2regex* ]]; then
+  echo "FAIL: gitleaks has the gore2regex build tag" >&2
+  exit 1
+fi
+if [[ $gitleaks_metadata != *github.com/zricethezav/gitleaks/v8* ]]; then
+  echo "FAIL: gitleaks module metadata does not name github.com/zricethezav/gitleaks/v8" >&2
+  exit 1
+fi
+echo "+ gitleaks build has no gore2regex tag"
+module_version=$(printf '%s\n' "$gitleaks_metadata" \
+  | awk '$1 == "mod" && $2 == "github.com/zricethezav/gitleaks/v8" { print $3; exit }')
+echo "+ gitleaks version"
+gitleaks_version=$(timeout --kill-after=5s 60s gitleaks version)
+echo "module version: $module_version"
+echo "gitleaks version: $gitleaks_version"
+if [ -z "$module_version" ] || [ "${module_version#v}" != "$gitleaks_version" ]; then
+  echo "FAIL: gitleaks version '$gitleaks_version' does not equal module version '$module_version'" >&2
+  exit 1
+fi
+echo "+ gitleaks version processor time"
+TIMEFORMAT='%U %S'
+gitleaks_time=$( { time timeout --kill-after=5s 60s gitleaks version >/dev/null 2>&1; } 2>&1 )
+read -r gitleaks_user gitleaks_system <<< "$gitleaks_time"
+gitleaks_total=$(awk -v u="$gitleaks_user" -v s="$gitleaks_system" 'BEGIN { printf "%.3f", u + s }')
+echo "user plus system time: ${gitleaks_total}s"
+if ! awk -v t="$gitleaks_total" 'BEGIN { exit !(t < 0.5) }'; then
+  echo "FAIL: gitleaks version used ${gitleaks_total}s of processor time, expected below 0.5 s" >&2
+  exit 1
+fi
+# A temporary repository with one generated value for each of six default rules. The values are
+# generated at run time with a fixed seed, and each prefix is joined from two fragments, so the
+# repository holds no value with the form of a credential. Each value is on line 2 and nothing else
+# is on that line; gitleaks counts the column from the newline before the line, so StartColumn is 2.
+gitleaks_dir=$(mktemp -d)
+gitleaks_report=$(mktemp)
+trap 'rm -rf "$gitleaks_dir" "$gitleaks_report"' EXIT
+python3.15 - "$gitleaks_dir" <<'EOF'
+import pathlib
+import random
+import string
+import sys
+
+repo = pathlib.Path(sys.argv[1])
+rng = random.Random(7)
+alnum = string.ascii_letters + string.digits
+lower = string.ascii_lowercase + string.digits
+aws_chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+
+
+def pick(alphabet, count):
+    return "".join(rng.choice(alphabet) for _ in range(count))
+
+
+values = {
+    "aws-access-token": "AK" + "IA" + pick(aws_chars, 16),
+    "github-pat": "gh" + "p_" + pick(alnum, 36),
+    "gitlab-pat": "gl" + "pat-" + pick(alnum, 20),
+    "slack-bot-token": "xo" + "xb-" + pick(string.digits, 12) + "-" + pick(string.digits, 12) + "-" + pick(alnum, 12),
+    "stripe-access-token": "sk" + "_test_" + pick(alnum, 24),
+    "npm-access-token": "np" + "m_" + pick(lower, 36),
+}
+for rule, value in values.items():
+    (repo / (rule + ".txt")).write_text("\n" + value + "\n")
+EOF
+git -C "$gitleaks_dir" init --quiet --initial-branch=main
+git -C "$gitleaks_dir" add .
+git -C "$gitleaks_dir" -c user.name=test -c user.email=test@example.com commit --quiet --message test
+run gitleaks detect --no-banner --exit-code 0 --report-format json \
+  --report-path "$gitleaks_report" --source "$gitleaks_dir"
+gitleaks_count=$(jq 'length' "$gitleaks_report")
+echo "+ gitleaks findings: $gitleaks_count"
+gitleaks_expected=$(printf '%s\n' \
+  'aws-access-token aws-access-token.txt 2 2' \
+  'github-pat github-pat.txt 2 2' \
+  'gitlab-pat gitlab-pat.txt 2 2' \
+  'npm-access-token npm-access-token.txt 2 2' \
+  'slack-bot-token slack-bot-token.txt 2 2' \
+  'stripe-access-token stripe-access-token.txt 2 2' | sort)
+gitleaks_actual=$(jq -r 'sort_by(.RuleID)[] | "\(.RuleID) \(.File) \(.StartLine) \(.StartColumn)"' \
+  "$gitleaks_report" | sort)
+if [ "$gitleaks_count" -ne 6 ] || [ "$gitleaks_actual" != "$gitleaks_expected" ]; then
+  echo "FAIL: gitleaks reported these findings:" >&2
+  printf '%s\n' "$gitleaks_actual" >&2
+  exit 1
+fi
+rm -rf "$gitleaks_dir" "$gitleaks_report"
+trap - EXIT
 
 # Go toolchain and offline golangci-lint check
 echo "+ command -v gofmt"

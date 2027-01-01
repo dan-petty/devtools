@@ -45,16 +45,17 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
     --mount=type=bind,source=mise.lock,target=/src/mise.lock \
     export MISE_DATA_DIR=/tmp/mise MISE_CACHE_DIR=/tmp/mise/cache MISE_YES=1 \
     && mise install --locked \
-    && for command in actionlint argo argocd cloudflared conftest gh gh-dash gitleaks go \
+    && for command in actionlint argo argocd cloudflared conftest gh gh-dash go \
          golangci-lint hadolint helm k9s konmon kube-linter kubeconform kubectl \
-         kubectl-argo-rollouts kustomize lychee minikube osv-scanner pint pluto polaris promtool pv-migrate restic rumdl sloth \
-         tfcmt tflint tofu trivy tuicr untt vale weaver yq zizmor; do \
+         kubectl-argo-rollouts kustomize lychee minikube osv-scanner pint pluto polaris \
+         promtool pv-migrate restic rumdl sloth tfcmt tflint tofu trivy tuicr untt \
+         vale weaver yq zizmor; do \
          case $command in \
            go) mkdir -p /out && cp -a "$(mise where go)" /out/go || exit 1; continue ;; \
            argo|argocd|kubectl-argo-rollouts) group=argo ;; \
            helm|k9s|konmon|kubeconform|kubectl|kustomize|minikube|pluto|pv-migrate|untt) \
              group=kubernetes ;; \
-           conftest|gitleaks|kube-linter|osv-scanner|polaris|trivy|zizmor) group=security ;; \
+           conftest|kube-linter|osv-scanner|polaris|trivy|zizmor) group=security ;; \
            cloudflared|pint|promtool|restic|sloth|tfcmt|tflint|tofu|weaver) \
              group=infrastructure ;; \
            *) group=development ;; \
@@ -62,6 +63,26 @@ RUN --mount=type=bind,from=mise,source=/usr/local/bin/mise,target=/usr/local/bin
          install -D -m 0755 "$(mise which "$command")" "/out/bin/$group/$command" || exit 1; \
        done \
     && rm -rf /tmp/mise
+
+# gitleaks is built from source rather than installed from its release archive. The release binary
+# of gitleaks 8.30.1 has the gore2regex build tag, which compiles a WebAssembly module at each start
+# and uses about 3 s of processor time before it reads a file. This build has no tag and uses the
+# regular expressions of the Go standard library. The module path keeps its older name. `go install`
+# sets no version text, so the linker flag sets the version that `gitleaks version` prints. The Go
+# checksum database verifies the module source, and GOTOOLCHAIN=local uses the Go tree of mise.lock.
+FROM sid AS gitleaks-tools
+ARG SOURCE_DATE_EPOCH
+ARG GITLEAKS_VERSION=8.30.1
+COPY --from=mise /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=mise-tools /out/go/ /usr/local/go/
+ENV PATH=/usr/local/go/bin:$PATH \
+    GOTOOLCHAIN=local \
+    CGO_ENABLED=0 \
+    GOBIN=/out/bin/security \
+    GOPROXY=https://proxy.golang.org
+RUN go install -trimpath -buildvcs=false \
+    -ldflags "-s -w -X github.com/zricethezav/gitleaks/v8/version.Version=${GITLEAKS_VERSION}" \
+    github.com/zricethezav/gitleaks/v8@v${GITLEAKS_VERSION}
 
 # The apt packages. Each one floats with sid, and the scheduled rebuild takes their updates:
 # `apt-get upgrade` also updates the packages of the base image. The packages have no version pins
@@ -268,7 +289,8 @@ RUN export PYTHONDONTWRITEBYTECODE=1 \
     && find /var/log -type f -delete
 COPY --from=uv /uv /uvx /usr/local/bin/
 COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
-COPY --from=mise-tools /out/bin/development/gh /out/bin/security/gitleaks /usr/local/bin/
+COPY --from=mise-tools /out/bin/development/gh /usr/local/bin/
+COPY --from=gitleaks-tools /out/bin/security/gitleaks /usr/local/bin/
 COPY --from=python-tools /usr/local/lib/devtools/pre-commit/ /usr/local/lib/devtools/pre-commit/
 # The user of a dev container. The image starts as root, because the `container:` of a GitHub job needs
 # root. With no .zshrc, the first start of zsh asks questions, so the user gets the one of Debian.
@@ -397,6 +419,7 @@ RUN mkdir /usr/local/lib/mise \
 COPY --from=mise-tools /out/bin/argo/ /usr/local/bin/
 COPY --from=mise-tools /out/bin/kubernetes/ /usr/local/bin/
 COPY --from=mise-tools /out/bin/security/ /usr/local/bin/
+COPY --from=gitleaks-tools /out/bin/security/gitleaks /usr/local/bin/
 COPY --from=mise-tools /out/bin/infrastructure/ /usr/local/bin/
 COPY --from=mise-tools /out/bin/development/ /usr/local/bin/
 COPY --from=mise-tools /out/go/ /usr/local/go/

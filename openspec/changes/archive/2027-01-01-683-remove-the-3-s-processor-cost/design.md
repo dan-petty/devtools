@@ -80,11 +80,13 @@ The image already installs Go 1.27.5 from `mise.toml` and copies its tree to `/o
 
 5. **Keep the six-rule fixture free of credential-shaped literals.**
    `test/tools.sh` creates a temporary git repository, one file per rule, with the value on line 2
-   and no other text on that line so the expected `StartLine` is 2 and `StartColumn` is 1. Each value
-   is assembled at runtime from short fragments and repeated characters to match the rule regex from
-   the default configuration of gitleaks 8.30.1, so neither the test source nor this plan holds a
-   complete token-shaped string. The script runs `gitleaks detect --no-banner --exit-code 0
-   --report-format json --report-path <file> --source <repo>` and uses `jq` to compare the sorted
+   and no other text on that line, so the expected `StartLine` is 2 and `StartColumn` is 2: gitleaks
+   counts the column from the newline before the line. Each value is generated at run time with
+   `python3.15` and `random.Random(7)`, and each rule prefix is joined from two fragments, so neither
+   the test source nor this plan holds a complete token-shaped string. The values use mixed letters
+   and digits because four rules have a minimum entropy, and the AWS value uses the `A-Z2-7`
+   alphabet only. The script runs `gitleaks detect --no-banner --exit-code 0 --report-format json
+   --report-path <file> --source <repo>` and uses `jq` to compare the sorted
    `(RuleID, File, StartLine, StartColumn)` tuples with the six expected ones.
    - Rejected: committing literal made-up tokens in the test script. Secret scanners and the
      repository's own guard rails can report such a literal, and the test does not need it stored.

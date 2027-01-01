@@ -6,7 +6,7 @@ Kind: behavior. Reads: `Dockerfile`, `mise.toml`, `mise.lock`, `test/tools.sh`, 
 `test/lib.sh`, `test/manifests.sh`. Changes: `test/tools.sh`, `test/base.sh`, `mise.toml`,
 `mise.lock`, `Dockerfile`.
 
-- [ ] 1.1 Add the failing image checks first. In `test/tools.sh`, remove `run gitleaks version` from
+- [x] 1.1 Add the failing image checks first. In `test/tools.sh`, remove `run gitleaks version` from
   the `# The tools of mise.lock` block and add a `# gitleaks built from source` block that:
   - runs `go version -m "$(command -v gitleaks)"` with `timeout --kill-after=5s 60s`, fails when the
     output contains `gore2regex` or lacks `github.com/zricethezav/gitleaks/v8`, and echoes a line
@@ -20,27 +20,27 @@ Kind: behavior. Reads: `Dockerfile`, `mise.toml`, `mise.lock`, `test/tools.sh`, 
   - creates a temporary git repository with `git init --quiet --initial-branch=main`, writes one
     file per rule for `aws-access-token`, `github-pat`, `gitlab-pat`, `slack-bot-token`,
     `stripe-access-token` and `npm-access-token` with the rule-named file holding the synthetic
-    value on line 2 and nothing else on that line, assembles each value at runtime from short
-    fragments and repeated characters to match the default rule regex of gitleaks 8.30.1 so the
-    script contains no complete credential-shaped literal, commits with `git -c user.name=test -c
-    user.email=test@example.com`, runs `gitleaks detect --no-banner --exit-code 0 --report-format
+    value on line 2 and nothing else on that line, generates each value at runtime with `python3.15`
+    and `random.Random(7)` from mixed letters and digits, joins each rule prefix from two fragments
+    so the script contains no complete credential-shaped literal, uses the `A-Z2-7` alphabet for the
+    AWS value, commits with `git -c user.name=test -c user.email=test@example.com`, runs `gitleaks detect --no-banner --exit-code 0 --report-format
     json --report-path <report> --source <repo>`, and checks with `jq` that the report holds exactly
     six findings whose sorted `(RuleID, File, StartLine, StartColumn)` tuples equal the six expected
-    tuples with `StartLine: 2` and `StartColumn: 1` and file name `<rule-id>.txt`; remove the
+    tuples with `StartLine: 2` and `StartColumn: 2` and file name `<rule-id>.txt`; remove the
     temporary directory on exit and echo the finding count.
   - runs all checks with `timeout --kill-after=5s 60s` or the `run` helper and prints `FAIL:` to
     stderr and exits non-zero on any mismatch.
   In `test/base.sh`, keep `run gitleaks version`, capture the version, fail unless it matches
   `^[0-9]+\.[0-9]+\.[0-9]+$`, and echo the captured version.
   - Verification: `$ shellcheck test/tools.sh test/base.sh && bash -n test/tools.sh && bash -n test/base.sh`
-- [ ] 1.2 Remove `gitleaks = "8.30.1"` from `[tools]` in `mise.toml`. Delete the complete
+- [x] 1.2 Remove `gitleaks = "8.30.1"` from `[tools]` in `mise.toml`. Delete the complete
   `[[tools.gitleaks]]` block and its platform blocks from `mise.lock` (from `[[tools.gitleaks]]`
   through the `url_api` line of `linux-x64`, keeping no extra blank line before `[[tools.go]]`).
   In the copy loop of the `mise-tools` stage of `Dockerfile`, remove `gitleaks` from the `for
   command in` list and from the `conftest|gitleaks|...` alternative of the `security` case, and
   rewrap the list to lines of at most 100 characters.
   - Verification: `$ bash test/manifests.sh` exits 0 and prints `The copy loop of the Dockerfile names the 39 tools of mise.toml.`
-- [ ] 1.3 Add the `gitleaks-tools` stage to `Dockerfile`, after `mise-tools` and before `apt-tools`:
+- [x] 1.3 Add the `gitleaks-tools` stage to `Dockerfile`, after `mise-tools` and before `apt-tools`:
   `FROM sid AS gitleaks-tools`, `ARG SOURCE_DATE_EPOCH`, `ARG GITLEAKS_VERSION=8.30.1`,
   `COPY --from=mise /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt`,
   `COPY --from=mise-tools /out/go/ /usr/local/go/`, and an `ENV` with
@@ -60,7 +60,7 @@ Kind: behavior. Reads: `Dockerfile`, `mise.toml`, `mise.lock`, `test/tools.sh`, 
 
 Kind: manifests. Reads: `.github/renovate.json`, `Dockerfile`. Changes: `.github/renovate.json`.
 
-- [ ] 2.1 Add a second object to `customManagers` in `.github/renovate.json` with `"customType":
+- [x] 2.1 Add a second object to `customManagers` in `.github/renovate.json` with `"customType":
   "regex"`, a description that it tracks the gitleaks release that the `gitleaks-tools` stage builds,
   `"managerFilePatterns": ["/^Dockerfile$/"]`, `"matchStrings": ["ARG
   GITLEAKS_VERSION=(?<currentValue>\\d+\\.\\d+\\.\\d+)"]`, `"datasourceTemplate":
@@ -74,7 +74,7 @@ Kind: manifests. Reads: `.github/renovate.json`, `Dockerfile`. Changes: `.github
 
 Kind: documents. Reads: `README.md`, `Dockerfile`, `.github/renovate.json`. Changes: `README.md`.
 
-- [ ] 3.1 In the `Tool sources` section of `README.md`, add a row to the manifests table for
+- [x] 3.1 In the `Tool sources` section of `README.md`, add a row to the manifests table for
   gitleaks: its manifest is the `GITLEAKS_VERSION` ARG of the `gitleaks-tools` stage of `Dockerfile`,
   built from source without the `gore2regex` tag, and its update is Renovate `custom.regex`. Widen the
   sentence that names the kubeconform schema commits as the exception so it also names the gitleaks

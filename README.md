@@ -157,7 +157,7 @@ Tools with no `linux/arm64` build: none (2026-11-19). If a tool has no build for
 
 ## Tool sources
 
-Each tool comes from one source. No version of a tool is copied into code: a version is only in the standard file of its source, and Renovate updates that file with a built-in manager. The two commits of the kubeconform schemas are the exception: they are in the `Dockerfile`, and a custom manager of `.github/renovate.json` updates them.
+Each tool comes from one source. No version of a tool is copied into code: a version is only in the standard file of its source, and Renovate updates that file with a built-in manager. The two commits of the kubeconform schemas and the gitleaks release version are the exception: they are in the `Dockerfile`, and custom managers of `.github/renovate.json` update them.
 
 The rule for apt: **use apt only where sid is current.** If sid does not have a tool, or has an old version of it, or if a tool's version must match another tool of the image (as `go` must match the language version of `golangci-lint`), a different source of the table below installs the tool: mise for a binary tool, the hashed lock of `python/` for a Python tool, and npm for a Node tool. On 2026-11-19, sid had gh 2.46.0 (upstream 2.105.0), kubectl 1.36.4 (1.37.2), promtool 3.5.3 (3.16.0), kustomize 5.8.1 (5.8.3) and gitleaks 8.26.0 (8.30.1). On 2026-11-22, sid had no copier package (upstream 9.19.1). On 2026-11-27, sid had ansible-lint 26.4.0 (upstream 26.11.1). `restic` is the exception: sid had the current 0.20.0 on 2026-12-26, but the tests of devops-cli replay the answers of one version, so mise pins it and an update is a pull request.
 
@@ -177,6 +177,7 @@ The manifests are the full lists of the tools:
 | npm | `npm/package.json`, `npm/package-lock.json` | Renovate `npm` |
 | Typst package of RenderCV | the `ADD` line of the stage `typst-packages` in the `Dockerfile` | by hand, with RenderCV |
 | Schemas of kubeconform | the `ARG` lines of the stage `kubeconform-schemas` in the `Dockerfile` | Renovate `custom.regex`, each Monday |
+| gitleaks | the `GITLEAKS_VERSION` `ARG` of the stage `gitleaks-tools` in the `Dockerfile`, built from source without the `gore2regex` tag | Renovate `custom.regex` |
 
 `test/tools.sh` runs each command of the image. Podman takes the place of Docker. The image has no Docker engine.
 
@@ -255,7 +256,7 @@ docker run --rm -v "$PWD:/src:ro" -w /src devtools:test actionlint
 docker run --rm -v "$PWD:/src:ro" -w /src devtools:test shellcheck test/*.sh
 ```
 
-`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. `rendercv` also renders one PDF, and `kubeconform` checks manifests with the schemas of the image. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, no lock file of `/usr/local/lib/devtools` is writable by all users, and Python validates all bytecode by hash.
+`test/manifests.sh` checks that the copy loop of the `Dockerfile` and `mise.toml` name the same commands. `test/tools.Dockerfile` runs `test/tools.sh` in the image with no network. Each tool prints its version once, and each command has a timeout of 60 s. `rendercv` also renders one PDF, and `kubeconform` checks manifests with the schemas of the image. `test/tools.sh` also checks the gitleaks build for no `gore2regex` tag, its version against the module metadata, the startup processor time below 0.5 s, and six default rules on a temporary repository. Then the script checks the state of the image: apt marks the dependencies as automatic, no apt file names Debian testing, mise cannot update itself and sends no install report, no lock file of `/usr/local/lib/devtools` is writable by all users, and Python validates all bytecode by hash.
 
 ## CI
 
