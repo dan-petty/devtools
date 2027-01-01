@@ -12,7 +12,12 @@ check_no_machine_id
 run curl --version
 run gh --version
 run git --version
-run gitleaks version
+gitleaks_version=$(run gitleaks version | tail -n 1)
+if ! [[ $gitleaks_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo "FAIL: gitleaks version is '$gitleaks_version', expected X.Y.Z" >&2
+  exit 1
+fi
+echo "+ gitleaks version $gitleaks_version"
 run jq --version
 run less --version
 run make --version
