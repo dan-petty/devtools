@@ -11,7 +11,7 @@ argocd = "3.6.7"
 cloudflared = "2026.12.2"
 conftest = "0.71.1"
 gh = "2.108.0"
-"github:agavra/tuicr" = "v0.31.0"
+"github:agavra/tuicr" = "v0.32.0"
 "github:dlvhdr/gh-dash" = "v4.28.1"
 # konmon runs the orphaned check of `devops k8s doctor` of dan-petty/devops-cli.
 "github:guettli/konmon" = "v0.1.148"
