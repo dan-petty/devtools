@@ -226,7 +226,7 @@ values = {
     "aws-access-token": "AK" + "IA" + pick(aws_chars, 16),
     "github-pat": "gh" + "p_" + pick(alnum, 36),
     "gitlab-pat": "gl" + "pat-" + pick(alnum, 20),
-    "slack-bot-token": "xo" + "xb-" + pick(string.digits, 12) + "-" + pick(string.digits, 12) + "-" + pick(alnum, 12),
+    "slack-bot-token": "xo" + "xb-" + pick(string.digits, 12) + "-" + pick(string.digits, 12) + "-" + pick(alnum, 24),
     "stripe-access-token": "sk" + "_test_" + pick(alnum, 24),
     "npm-access-token": "np" + "m_" + pick(lower, 36),
 }
