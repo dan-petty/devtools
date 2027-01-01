@@ -122,21 +122,21 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606262"
 provenance = "github-attestations"
 
 [[tools."github:agavra/tuicr"]]
-version = "0.31.0"
+version = "0.32.0"
 backend = "github:agavra/tuicr"
-specifiers = ["v0.31.0"]
+specifiers = ["v0.32.0"]
 
 [tools."github:agavra/tuicr"."platforms.linux-arm64"]
-checksum = "sha256:214f5d51f3431347e8601398fc1611d3b68cde89c5238b06d4928c86a2d65718"
+checksum = "sha256:2cba4babd8ebc3507a336e990e4c50877a2294ea99d963f16cb90f1395381b6b"
 checksum_source = "mise-versions"
-url = "https://github.com/agavra/tuicr/releases/download/v0.31.0/tuicr-0.31.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agavra/tuicr/releases/assets/870464230"
+url = "https://github.com/agavra/tuicr/releases/download/v0.32.0/tuicr-0.32.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agavra/tuicr/releases/assets/982213383"
 
 [tools."github:agavra/tuicr"."platforms.linux-x64"]
-checksum = "sha256:6f2e455c621102e9266668c67859bf79c8d1494b588d68f3c3f509f8ccd0f2b1"
+checksum = "sha256:39afa5e0d6f019107933648a678b577927f88a075f0135697d7feb47cde14c6d"
 checksum_source = "mise-versions"
-url = "https://github.com/agavra/tuicr/releases/download/v0.31.0/tuicr-0.31.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agavra/tuicr/releases/assets/870469108"
+url = "https://github.com/agavra/tuicr/releases/download/v0.32.0/tuicr-0.32.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agavra/tuicr/releases/assets/982218261"
 
 [[tools."github:dlvhdr/gh-dash"]]
 version = "4.28.1"
