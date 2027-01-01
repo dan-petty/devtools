@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.4](https://github.com/dan-petty/devtools/compare/v1.26.3...v1.26.4) (2027-01-01)
+
+
+### Bug Fixes
+
+* **image:** remove the 3 s processor cost of each gitleaks ([#714](https://github.com/dan-petty/devtools/issues/714)) ([bafbca7](https://github.com/dan-petty/devtools/commit/bafbca7993e59b8b12f93ed15b08616942f3dc52))
+
 ## [1.26.3](https://github.com/dan-petty/devtools/compare/v1.26.2...v1.26.3) (2027-01-01)
 
 
