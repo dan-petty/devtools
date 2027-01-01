@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.5](https://github.com/dan-petty/devtools/compare/v1.26.4...v1.26.5) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update github:agavra/tuicr to v0.32.0 ([#718](https://github.com/dan-petty/devtools/issues/718)) ([43ff92a](https://github.com/dan-petty/devtools/commit/43ff92a776d4bc736fa99658d9a5249954bccc78))
+
 ## [1.26.4](https://github.com/dan-petty/devtools/compare/v1.26.3...v1.26.4) (2027-01-01)
 
 
