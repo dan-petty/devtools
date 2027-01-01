@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.6](https://github.com/dan-petty/devtools/compare/v1.26.5...v1.26.6) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update @kilocode/cli to v7.11.5 ([#721](https://github.com/dan-petty/devtools/issues/721)) ([d2a60f8](https://github.com/dan-petty/devtools/commit/d2a60f8dbd92d140f4a4933335961e0bda85def5))
+
 ## [1.26.5](https://github.com/dan-petty/devtools/compare/v1.26.4...v1.26.5) (2027-01-01)
 
 
