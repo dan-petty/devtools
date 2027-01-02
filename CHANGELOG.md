@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.10](https://github.com/dan-petty/devtools/compare/v1.26.9...v1.26.10) (2027-01-02)
+
+
+### Bug Fixes
+
+* **ci:** incident on required check CI gate ([#733](https://github.com/dan-petty/devtools/issues/733)) ([5c1b68a](https://github.com/dan-petty/devtools/commit/5c1b68a3881238ed2fc8441b534bbe846d270a9d))
+
 ## [1.26.9](https://github.com/dan-petty/devtools/compare/v1.26.8...v1.26.9) (2027-01-02)
 
 
