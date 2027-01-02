@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.8](https://github.com/dan-petty/devtools/compare/v1.26.7...v1.26.8) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update jdxcode/mise to v2027 ([#727](https://github.com/dan-petty/devtools/issues/727)) ([b70bcc0](https://github.com/dan-petty/devtools/commit/b70bcc01a07e576a0e7b5e60d0c9771792ecea62))
+
 ## [1.26.7](https://github.com/dan-petty/devtools/compare/v1.26.6...v1.26.7) (2027-01-01)
 
 
