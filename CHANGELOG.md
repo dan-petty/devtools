@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.9](https://github.com/dan-petty/devtools/compare/v1.26.8...v1.26.9) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update tar to v8.2.5 ([#730](https://github.com/dan-petty/devtools/issues/730)) ([c557bbd](https://github.com/dan-petty/devtools/commit/c557bbdd9453d7829a6e99ba584307244c6f5a16))
+
 ## [1.26.8](https://github.com/dan-petty/devtools/compare/v1.26.7...v1.26.8) (2027-01-02)
 
 
