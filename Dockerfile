@@ -19,7 +19,7 @@ ARG SOURCE_DATE_EPOCH=1767225600
 ARG DEBIAN=debian:sid-slim@sha256:519babd7eb8bea95d110bfcd2c322c1a4ddb453dcba0aec454073917eec5d28a
 
 FROM ${DEBIAN} AS sid
-FROM jdxcode/mise:2026.12.23@sha256:dd4b1599cfb3b0d7c06ce8bb91e1bae6d54a871c9734daab45143dfcd176f8b9 AS mise
+FROM jdxcode/mise:2027.1.0@sha256:e93fca4eaebca5204c284fb9b97e139154cc588829c9eb3ce86caab562fc3864 AS mise
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # The binary tools of mise.toml. `mise install --locked` downloads each tool from the URL in
